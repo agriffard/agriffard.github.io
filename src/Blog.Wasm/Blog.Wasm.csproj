@@ -74,6 +74,9 @@
     <Content Update="wwwroot\content\posts\2026\2026-05-02-naruto-land-of-waves.html">
       <DependentUpon>2026-05-02-naruto-land-of-waves.md</DependentUpon>
     </Content>
+    <Content Update="wwwroot\content\posts\2026\2026-08-06-microsoft-mvp-2026-2027.html">
+      <DependentUpon>2026-08-06-microsoft-mvp-2026-2027.md</DependentUpon>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>
