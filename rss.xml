@@ -4,6 +4,13 @@
     <link>https://antoinegriffard.com</link>
     <atom:link href="https://antoinegriffard.com/rss.xml" rel="self" type="application/rss+xml"/>
           <item>
+        <title><![CDATA[Microsoft MVP 2026-2027]]></title>
+        <link>https://antoinegriffard.com/posts/microsoft-mvp-2026-2027</link>
+        <guid isPermaLink="true">https://antoinegriffard.com/posts/microsoft-mvp-2026-2027</guid>
+        <pubDate>Thu, 06 Aug 2026 12:00:00 GMT</pubDate>
+        <description><![CDATA[Renewed as Microsoft MVP for 2026-2027.]]></description>
+        <category>MVP</category>
+      </item>      <item>
         <title><![CDATA[Les vendeurs de pelles]]></title>
         <link>https://antoinegriffard.com/posts/vendeurs-de-pelles</link>
         <guid isPermaLink="true">https://antoinegriffard.com/posts/vendeurs-de-pelles</guid>
