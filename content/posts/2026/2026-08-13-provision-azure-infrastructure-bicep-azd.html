@@ -1,0 +1,72 @@
+<p>The <a href="https://learn.microsoft.com/azure/developer/azure-developer-cli/">Azure Developer CLI (azd)</a> combined with <a href="https://learn.microsoft.com/azure/azure-resource-manager/bicep/">Bicep</a> lets you describe your Azure infrastructure as code and provision it with a single command.</p>
+<h2 id="project-structure">Project structure</h2>
+<p>An azd project expects an <code>azure.yaml</code> file at the root and an <code>infra</code> folder containing your Bicep templates:</p>
+<pre><code class="language-text">├── azure.yaml
+├── infra
+│   ├── main.bicep
+│   └── main.parameters.json
+└── src
+</code></pre>
+<h2 id="define-azure.yaml">Define azure.yaml</h2>
+<p>The <code>azure.yaml</code> file describes your application and its services:</p>
+<pre><code class="language-yaml">name: my-app
+services:
+  web:
+	project: ./src/Web
+	language: dotnet
+	host: appservice
+</code></pre>
+<h2 id="write-the-bicep-template">Write the Bicep template</h2>
+<p>The <code>infra/main.bicep</code> file is the entry point. azd provides standard parameters like <code>environmentName</code> and <code>location</code>:</p>
+<pre><code class="language-bicep">targetScope = 'subscription'
+
+param environmentName string
+param location string
+
+var tags = { 'azd-env-name': environmentName }
+
+resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
+  name: 'rg-${environmentName}'
+  location: location
+  tags: tags
+}
+
+module resources 'resources.bicep' = {
+  name: 'resources'
+  scope: rg
+  params: {
+	location: location
+	tags: tags
+  }
+}
+</code></pre>
+<p>Map the parameters in <code>infra/main.parameters.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#&quot;,
+  &quot;contentVersion&quot;: &quot;1.0.0.0&quot;,
+  &quot;parameters&quot;: {
+	&quot;environmentName&quot;: {
+	  &quot;value&quot;: &quot;${AZURE_ENV_NAME}&quot;
+	},
+	&quot;location&quot;: {
+	  &quot;value&quot;: &quot;${AZURE_LOCATION}&quot;
+	}
+  }
+}
+</code></pre>
+<h2 id="initialize-the-environment">Initialize the environment</h2>
+<p>Create a new azd environment and sign in:</p>
+<pre><code class="language-bash">azd auth login
+azd env new my-app-dev
+</code></pre>
+<h2 id="provision-the-infrastructure">Provision the infrastructure</h2>
+<p>Run the provision command to deploy the Bicep templates:</p>
+<pre><code class="language-bash">azd provision
+</code></pre>
+<p>azd creates the resource group and all resources defined in your templates. To provision <strong>and</strong> deploy your application code in one step, use:</p>
+<pre><code class="language-bash">azd up
+</code></pre>
+<h2 id="clean-up">Clean up</h2>
+<p>When you no longer need the resources, delete everything with:</p>
+<pre><code class="language-bash">azd down
+</code></pre>

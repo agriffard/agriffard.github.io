@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-20T09:39:20.4866839Z",
+  "generatedAt": "2026-08-20T13:17:13.6290294Z",
   "posts": [
     {
       "slug": "azure-principal-id-azd-deploy",
@@ -20,6 +20,26 @@
       "draft": false,
       "featured": false,
       "path": "content/posts/2026/2026-08-20-azure-principal-id-azd-deploy.md"
+    },
+    {
+      "slug": "provision-azure-infrastructure-bicep-azd",
+      "title": "How to provision Azure infrastructure with Bicep and azd",
+      "pubDatetime": "2026-08-13T12:00:00Z",
+      "author": "agriffard",
+      "categories": [
+        "HowTo"
+      ],
+      "tags": [
+        "Azure",
+        "Azd",
+        "Bicep"
+      ],
+      "description": "Provision Azure infrastructure as code with Bicep templates and the Azure Developer CLI (azd), from project initialization to deployment.",
+      "cover": "og/provision-azure-infrastructure-bicep-azd.svg",
+      "readingTime": 1,
+      "draft": false,
+      "featured": false,
+      "path": "content/posts/2026/2026-08-13-provision-azure-infrastructure-bicep-azd.md"
     },
     {
       "slug": "microsoft-mvp-2026-2027",
