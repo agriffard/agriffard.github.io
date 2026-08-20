@@ -11,6 +11,13 @@
         <description><![CDATA[Retrieve the Principal Id of the signed-in Azure user with the Azure CLI and use it to set environment variables for azd deployments.]]></description>
         <category>Azure</category><category>Azd</category><category>Cli</category>
       </item>      <item>
+        <title><![CDATA[How to provision Azure infrastructure with Bicep and azd]]></title>
+        <link>https://antoinegriffard.com/posts/provision-azure-infrastructure-bicep-azd</link>
+        <guid isPermaLink="true">https://antoinegriffard.com/posts/provision-azure-infrastructure-bicep-azd</guid>
+        <pubDate>Thu, 13 Aug 2026 12:00:00 GMT</pubDate>
+        <description><![CDATA[Provision Azure infrastructure as code with Bicep templates and the Azure Developer CLI (azd), from project initialization to deployment.]]></description>
+        <category>Azure</category><category>Azd</category><category>Bicep</category>
+      </item>      <item>
         <title><![CDATA[Microsoft MVP 2026-2027]]></title>
         <link>https://antoinegriffard.com/posts/microsoft-mvp-2026-2027</link>
         <guid isPermaLink="true">https://antoinegriffard.com/posts/microsoft-mvp-2026-2027</guid>
