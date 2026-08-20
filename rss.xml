@@ -4,6 +4,13 @@
     <link>https://antoinegriffard.com</link>
     <atom:link href="https://antoinegriffard.com/rss.xml" rel="self" type="application/rss+xml"/>
           <item>
+        <title><![CDATA[How to get your Principal Id from Azure to set variables for azd deploy]]></title>
+        <link>https://antoinegriffard.com/posts/azure-principal-id-azd-deploy</link>
+        <guid isPermaLink="true">https://antoinegriffard.com/posts/azure-principal-id-azd-deploy</guid>
+        <pubDate>Thu, 20 Aug 2026 12:00:00 GMT</pubDate>
+        <description><![CDATA[Retrieve the Principal Id of the signed-in Azure user with the Azure CLI and use it to set environment variables for azd deployments.]]></description>
+        <category>Azure</category><category>Azd</category><category>Cli</category>
+      </item>      <item>
         <title><![CDATA[Microsoft MVP 2026-2027]]></title>
         <link>https://antoinegriffard.com/posts/microsoft-mvp-2026-2027</link>
         <guid isPermaLink="true">https://antoinegriffard.com/posts/microsoft-mvp-2026-2027</guid>
@@ -892,6 +899,13 @@
         <pubDate>Tue, 31 Jan 2012 12:00:00 GMT</pubDate>
         <description><![CDATA[« Hello, World! » programs are often the first a student learns to write in a given language.]]></description>
         <category>Hello</category>
+      </item>      <item>
+        <title><![CDATA[2026-05-20-azure-principal-id-azd-deploy]]></title>
+        <link>https://antoinegriffard.com/posts/2026-05-20-azure-principal-id-azd-deploy</link>
+        <guid isPermaLink="true">https://antoinegriffard.com/posts/2026-05-20-azure-principal-id-azd-deploy</guid>
+        <pubDate>Mon, 01 Jan 0001 00:00:00 GMT</pubDate>
+        <description><![CDATA[]]></description>
+        
       </item>
   </channel>
 </rss>

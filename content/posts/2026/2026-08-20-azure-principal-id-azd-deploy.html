@@ -1,0 +1,29 @@
+<p>When deploying with the <a href="https://learn.microsoft.com/azure/developer/azure-developer-cli/">Azure Developer CLI (azd)</a>, some Bicep templates require the <strong>Principal Id</strong> of the signed-in user, for example to assign RBAC roles on resources like Key Vault or Storage.</p>
+<h2 id="get-the-principal-id">Get the Principal Id</h2>
+<p>Use the Azure CLI to get the object id of the currently signed-in user:</p>
+<pre><code class="language-bash">az ad signed-in-user show --query id -o tsv
+</code></pre>
+<p>This returns the Entra ID (Azure AD) object id, e.g. <code>00000000-0000-0000-0000-000000000000</code>.</p>
+<h2 id="set-it-as-an-azd-environment-variable">Set it as an azd environment variable</h2>
+<p>Pass the value to your azd environment:</p>
+<pre><code class="language-bash">azd env set AZURE_PRINCIPAL_ID $(az ad signed-in-user show --query id -o tsv)
+</code></pre>
+<p>On PowerShell:</p>
+<pre><code class="language-powershell">azd env set AZURE_PRINCIPAL_ID (az ad signed-in-user show --query id -o tsv)
+</code></pre>
+<h2 id="use-it-in-your-bicep-template">Use it in your Bicep template</h2>
+<p>Declare a parameter in <code>main.bicep</code> and map it in <code>main.parameters.json</code>:</p>
+<pre><code class="language-bicep">param principalId string
+</code></pre>
+<pre><code class="language-json">{
+  &quot;parameters&quot;: {
+	&quot;principalId&quot;: {
+	  &quot;value&quot;: &quot;${AZURE_PRINCIPAL_ID}&quot;
+	}
+  }
+}
+</code></pre>
+<p>Then run your deployment as usual:</p>
+<pre><code class="language-bash">azd up
+</code></pre>
+<p>The role assignments in your infrastructure will now target your own account, letting you access the provisioned resources right after deployment.</p>

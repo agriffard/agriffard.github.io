@@ -1,6 +1,26 @@
 {
-  "generatedAt": "2026-08-06T09:00:55.1548018Z",
+  "generatedAt": "2026-08-20T09:39:20.4866839Z",
   "posts": [
+    {
+      "slug": "azure-principal-id-azd-deploy",
+      "title": "How to get your Principal Id from Azure to set variables for azd deploy",
+      "pubDatetime": "2026-08-20T12:00:00Z",
+      "author": "agriffard",
+      "categories": [
+        "HowTo"
+      ],
+      "tags": [
+        "Azure",
+        "Azd",
+        "Cli"
+      ],
+      "description": "Retrieve the Principal Id of the signed-in Azure user with the Azure CLI and use it to set environment variables for azd deployments.",
+      "cover": "og/azure-principal-id-azd-deploy.svg",
+      "readingTime": 1,
+      "draft": false,
+      "featured": false,
+      "path": "content/posts/2026/2026-08-20-azure-principal-id-azd-deploy.md"
+    },
     {
       "slug": "microsoft-mvp-2026-2027",
       "title": "Microsoft MVP 2026-2027",
@@ -2338,6 +2358,20 @@
       "draft": false,
       "featured": false,
       "path": "content/posts/2012/2012-01-31-hello-world.md"
+    },
+    {
+      "slug": "2026-05-20-azure-principal-id-azd-deploy",
+      "title": "2026-05-20-azure-principal-id-azd-deploy",
+      "pubDatetime": "0001-01-01T00:00:00",
+      "author": "",
+      "categories": [],
+      "tags": [],
+      "description": "",
+      "cover": "og/2026-05-20-azure-principal-id-azd-deploy.svg",
+      "readingTime": 1,
+      "draft": false,
+      "featured": false,
+      "path": "content/posts/2026/2026-05-20-azure-principal-id-azd-deploy.md"
     }
   ],
   "pages": [
