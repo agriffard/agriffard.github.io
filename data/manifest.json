@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T08:52:19.5576436Z",
+  "generatedAt": "2026-08-24T08:54:58.7255587Z",
   "posts": [
     {
       "slug": "azure-principal-id-azd-deploy",
@@ -234,10 +234,9 @@
       "pubDatetime": "2026-04-04T12:00:00Z",
       "author": "agriffard",
       "categories": [
-        "Math"
+        "Maths"
       ],
       "tags": [
-        "math",
         "pemdas",
         "operator-precedence"
       ],
@@ -388,6 +387,27 @@
       "draft": false,
       "featured": false,
       "path": "content/posts/2026/2026-02-09-dependency-injection.md"
+    },
+    {
+      "slug": "information-theory-claude-shannon",
+      "title": "Information theory, Claude Shannon, and why Anthropic chose the name Claude",
+      "pubDatetime": "2026-02-02T12:00:00Z",
+      "author": "agriffard",
+      "categories": [
+        "AI"
+      ],
+      "tags": [
+        "ai",
+        "information-theory",
+        "claude-shannon",
+        "anthropic"
+      ],
+      "description": "An introduction to information theory, the pioneering work of Claude Shannon, and the likely reason why Anthropic named its AI assistant Claude.",
+      "cover": "og/information-theory-claude-shannon.svg",
+      "readingTime": 3,
+      "draft": false,
+      "featured": false,
+      "path": "content/posts/2026/2026-02-02-information-theory-claude-shannon.md"
     },
     {
       "slug": "cercle-360-degres",

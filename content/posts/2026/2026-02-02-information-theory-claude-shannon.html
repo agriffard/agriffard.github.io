@@ -1,0 +1,41 @@
+<p>If you have ever compressed a file, streamed a video, or chatted with an AI assistant, you have benefited from <strong>information theory</strong>. This mathematical framework, born in 1948, underpins virtually all of modern digital communication. And its creator, <strong>Claude Shannon</strong>, is very likely the reason Anthropic's AI assistant is called <em>Claude</em>.</p>
+<h2 id="who-was-claude-shannon">Who was Claude Shannon?</h2>
+<p>Claude Elwood Shannon (1916-2001) was an American mathematician and electrical engineer, often called the <strong>father of information theory</strong>. Two of his contributions changed the world:</p>
+<ul>
+<li>In his 1937 master's thesis at MIT, he showed that <strong>Boolean algebra could be implemented with electrical circuits</strong>, laying the theoretical foundation of digital computers.</li>
+<li>In 1948, while at Bell Labs, he published <em>A Mathematical Theory of Communication</em>, the paper that single-handedly created information theory.</li>
+</ul>
+<h2 id="what-is-information-theory">What is information theory?</h2>
+<p>Information theory answers a deceptively simple question: <strong>how do you measure information?</strong></p>
+<h3 id="the-bit">The bit</h3>
+<p>Shannon introduced the <strong>bit</strong> (binary digit) as the fundamental unit of information. One bit is the amount of information needed to answer a single yes/no question with equal probabilities.</p>
+<h3 id="entropy">Entropy</h3>
+<p>Shannon defined the <strong>entropy</strong> of a source as the average amount of information it produces:</p>
+<pre><code class="language-text">H(X) = -Σ p(x) · log₂ p(x)
+</code></pre>
+<p>Intuitively:</p>
+<ul>
+<li>A <strong>predictable</strong> message (a coin that always lands on heads) carries <strong>little information</strong>: low entropy.</li>
+<li>An <strong>unpredictable</strong> message (a fair coin flip) carries <strong>more information</strong>: high entropy.</li>
+</ul>
+<p>Entropy sets the theoretical limit of <strong>lossless compression</strong>: you cannot compress data below its entropy without losing information. ZIP, PNG, and FLAC all live under this law.</p>
+<h3 id="channel-capacity">Channel capacity</h3>
+<p>Shannon also proved that every noisy communication channel has a <strong>capacity</strong>: a maximum rate at which information can be transmitted with an arbitrarily small error probability. Error-correcting codes (used in Wi-Fi, 4G/5G, CDs, and deep-space probes) exist because Shannon proved they were possible.</p>
+<h2 id="why-does-this-matter-for-ai">Why does this matter for AI?</h2>
+<p>Information theory is deeply connected to modern machine learning:</p>
+<ul>
+<li><strong>Cross-entropy</strong> is the standard loss function used to train language models.</li>
+<li><strong>Perplexity</strong>, the classic metric for evaluating language models, is directly derived from Shannon entropy.</li>
+<li>Shannon himself experimented in 1951 with <strong>predicting the next letter in English text</strong>, estimating the entropy of the English language. Predicting the next token is exactly what large language models do today.</li>
+</ul>
+<p>In a very real sense, LLMs are the descendants of Shannon's experiments.</p>
+<h2 id="so-why-did-anthropic-choose-the-name-claude">So why did Anthropic choose the name Claude?</h2>
+<p>Anthropic has never given a single official explanation, but the most widely accepted one is a <strong>tribute to Claude Shannon</strong>. It makes sense:</p>
+<ul>
+<li>Shannon founded the theory that makes language modeling possible.</li>
+<li>His next-letter prediction experiments prefigure the core mechanism of LLMs.</li>
+<li>Naming an AI after the father of information theory is a fitting homage.</li>
+</ul>
+<p>Anthropic's co-founders have also joked that Claude is simply a <strong>friendly, human name</strong>, which aligns with their goal of building a helpful, harmless, and honest assistant. Both explanations probably coexist: a warm human name that doubles as a nod to a scientific giant.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Claude Shannon gave us the bit, entropy, and channel capacity: the mathematical bedrock of the digital age. Seventy-five years later, an AI assistant bearing his first name predicts tokens using loss functions built on his equations. Few tributes are more appropriate.</p>

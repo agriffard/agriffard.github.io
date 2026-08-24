@@ -93,7 +93,7 @@
         <guid isPermaLink="true">https://antoinegriffard.com/posts/pemdas-operator-precedence</guid>
         <pubDate>Sat, 04 Apr 2026 12:00:00 GMT</pubDate>
         <description><![CDATA[A refresher on math operator precedence with the PEMDAS mnemonic (My Dear Aunt Sally), a step-by-step calculation of 80-40/10*4, and examples with parentheses.]]></description>
-        <category>math</category><category>pemdas</category><category>operator-precedence</category>
+        <category>pemdas</category><category>operator-precedence</category>
       </item>      <item>
         <title><![CDATA[The 7 Stages of AI Grief: A Developer's Journey from Denial to Integration]]></title>
         <link>https://antoinegriffard.com/posts/stages-of-ai-grief</link>
@@ -143,6 +143,13 @@
         <pubDate>Mon, 09 Feb 2026 12:00:00 GMT</pubDate>
         <description><![CDATA[Master Dependency Injection in .NET with comprehensive coverage of lifetimes, composition root patterns, decorators, and common anti-patterns to avoid.]]></description>
         <category>AI</category><category>DependencyInjection</category><category>Design Patterns</category><category>SOLID</category>
+      </item>      <item>
+        <title><![CDATA[Information theory, Claude Shannon, and why Anthropic chose the name Claude]]></title>
+        <link>https://antoinegriffard.com/posts/information-theory-claude-shannon</link>
+        <guid isPermaLink="true">https://antoinegriffard.com/posts/information-theory-claude-shannon</guid>
+        <pubDate>Mon, 02 Feb 2026 12:00:00 GMT</pubDate>
+        <description><![CDATA[An introduction to information theory, the pioneering work of Claude Shannon, and the likely reason why Anthropic named its AI assistant Claude.]]></description>
+        <category>ai</category><category>information-theory</category><category>claude-shannon</category><category>anthropic</category>
       </item>      <item>
         <title><![CDATA[Pourquoi un cercle est-il divisé en 360 degrés ?]]></title>
         <link>https://antoinegriffard.com/posts/cercle-360-degres</link>
