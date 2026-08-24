@@ -77,6 +77,9 @@
     <Content Update="wwwroot\content\posts\2026\2026-08-06-microsoft-mvp-2026-2027.html">
       <DependentUpon>2026-08-06-microsoft-mvp-2026-2027.md</DependentUpon>
     </Content>
+    <Content Update="wwwroot\content\posts\2026\2026-04-04-pemdas-operator-precedence.html">
+      <DependentUpon>2026-04-04-pemdas-operator-precedence.md</DependentUpon>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>
