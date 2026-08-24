@@ -1,0 +1,107 @@
+<p>Quick question: what is the result of <code>80-40/10*4</code>?</p>
+<p>If you answered 16, you fell into the classic operator precedence trap. The correct answer is <strong>64</strong>. Let's see why.</p>
+<h2 id="the-pemdas-mnemonic">The PEMDAS mnemonic</h2>
+<p>Mathematical operators are not evaluated from left to right blindly. They follow a priority order, easy to remember with <strong>PEMDAS</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Operation</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P</strong></td>
+<td>Parentheses</td>
+<td>1 (highest)</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>Exponents</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>MD</strong></td>
+<td>Multiplication and Division</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>AS</strong></td>
+<td>Addition and Subtraction</td>
+<td>4 (lowest)</td>
+</tr>
+</tbody>
+</table>
+<p>A popular phrase to memorize it: <strong>&quot;Please Excuse My Dear Aunt Sally&quot;</strong>.</p>
+<p>Two important details:</p>
+<ul>
+<li><strong>Multiplication and division have the same priority.</strong> They are evaluated from <strong>left to right</strong>.</li>
+<li><strong>Addition and subtraction have the same priority.</strong> They are also evaluated from <strong>left to right</strong>.</li>
+</ul>
+<h2 id="step-by-step-80-40104">Step by step: 80-40/10*4</h2>
+<p>Division and multiplication come before subtraction, evaluated left to right:</p>
+<ol>
+<li><code>40 / 10</code> → <code>4</code></li>
+<li><code>4 * 4</code> → <code>16</code></li>
+<li><code>80 - 16</code> → <code>64</code></li>
+</ol>
+<p>So <code>80 - 40 / 10 * 4 = 64</code>.</p>
+<p>The common mistakes:</p>
+<ul>
+<li>Computing left to right: <code>80 - 40 = 40</code>, then <code>40 / 10 = 4</code>, then <code>4 * 4 = 16</code>. Wrong.</li>
+<li>Doing the multiplication before the division: <code>10 * 4 = 40</code>, then <code>40 / 40 = 1</code>, then <code>80 - 1 = 79</code>. Wrong too: division and multiplication share the same priority, so left to right wins.</li>
+</ul>
+<h2 id="changing-the-result-with-parentheses">Changing the result with parentheses</h2>
+<p>Parentheses always win. The same numbers can produce very different results:</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Evaluation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>80 - 40 / 10 * 4</code></td>
+<td><code>80 - (4 * 4)</code></td>
+<td><strong>64</strong></td>
+</tr>
+<tr>
+<td><code>(80 - 40) / 10 * 4</code></td>
+<td><code>40 / 10 * 4</code> → <code>4 * 4</code></td>
+<td><strong>16</strong></td>
+</tr>
+<tr>
+<td><code>80 - 40 / (10 * 4)</code></td>
+<td><code>80 - 40 / 40</code> → <code>80 - 1</code></td>
+<td><strong>79</strong></td>
+</tr>
+<tr>
+<td><code>(80 - 40) / (10 * 4)</code></td>
+<td><code>40 / 40</code></td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td><code>80 - (40 / 10 * 4)</code></td>
+<td><code>80 - 16</code></td>
+<td><strong>64</strong> (explicit, same as default)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="more-examples">More examples</h2>
+<p>A few classics that circulate on social media:</p>
+<ul>
+<li><code>2 + 3 * 4</code> → <code>2 + 12</code> = <strong>14</strong> (not 20)</li>
+<li><code>10 - 2 + 3</code> → <code>8 + 3</code> = <strong>11</strong> (left to right, not <code>10 - 5 = 5</code>)</li>
+<li><code>6 / 2 * 3</code> → <code>3 * 3</code> = <strong>9</strong> (not <code>6 / 6 = 1</code>)</li>
+<li><code>2 ^ 3 * 2</code> → <code>8 * 2</code> = <strong>16</strong> (exponent first)</li>
+<li><code>(2 + 3) * (4 - 1)</code> → <code>5 * 3</code> = <strong>15</strong></li>
+</ul>
+<h2 id="takeaway">Takeaway</h2>
+<ul>
+<li>Remember <strong>My Dear Aunt Sally</strong>: Multiplication/Division before Addition/Subtraction.</li>
+<li>Operators with the same priority are evaluated <strong>left to right</strong>.</li>
+<li>When in doubt, <strong>add parentheses</strong>. They cost nothing and make the intent explicit, both in math and in code.</li>
+</ul>

@@ -88,6 +88,13 @@
         <description><![CDATA[A quick tour of lawsofsoftwareengineering.com and five laws that help teams make better technical and product decisions.]]></description>
         <category>software-engineering</category><category>architecture</category><category>teams</category>
       </item>      <item>
+        <title><![CDATA[PEMDAS, or why 80-40/10*4 is not 16]]></title>
+        <link>https://antoinegriffard.com/posts/pemdas-operator-precedence</link>
+        <guid isPermaLink="true">https://antoinegriffard.com/posts/pemdas-operator-precedence</guid>
+        <pubDate>Sat, 04 Apr 2026 12:00:00 GMT</pubDate>
+        <description><![CDATA[A refresher on math operator precedence with the PEMDAS mnemonic (My Dear Aunt Sally), a step-by-step calculation of 80-40/10*4, and examples with parentheses.]]></description>
+        <category>math</category><category>pemdas</category><category>operator-precedence</category>
+      </item>      <item>
         <title><![CDATA[The 7 Stages of AI Grief: A Developer's Journey from Denial to Integration]]></title>
         <link>https://antoinegriffard.com/posts/stages-of-ai-grief</link>
         <guid isPermaLink="true">https://antoinegriffard.com/posts/stages-of-ai-grief</guid>

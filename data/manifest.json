@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-20T13:17:13.6290294Z",
+  "generatedAt": "2026-08-24T08:52:19.5576436Z",
   "posts": [
     {
       "slug": "azure-principal-id-azd-deploy",
@@ -227,6 +227,26 @@
       "draft": false,
       "featured": false,
       "path": "content/posts/2026/2026-04-19-laws-of-software-engineering.md"
+    },
+    {
+      "slug": "pemdas-operator-precedence",
+      "title": "PEMDAS, or why 80-40/10*4 is not 16",
+      "pubDatetime": "2026-04-04T12:00:00Z",
+      "author": "agriffard",
+      "categories": [
+        "Math"
+      ],
+      "tags": [
+        "math",
+        "pemdas",
+        "operator-precedence"
+      ],
+      "description": "A refresher on math operator precedence with the PEMDAS mnemonic (My Dear Aunt Sally), a step-by-step calculation of 80-40/10*4, and examples with parentheses.",
+      "cover": "og/pemdas-operator-precedence.svg",
+      "readingTime": 2,
+      "draft": false,
+      "featured": false,
+      "path": "content/posts/2026/2026-04-04-pemdas-operator-precedence.md"
     },
     {
       "slug": "stages-of-ai-grief",
