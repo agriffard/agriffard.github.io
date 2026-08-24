@@ -3,8 +3,8 @@ title: PEMDAS, or why 80-40/10*4 is not 16
 slug: pemdas-operator-precedence
 author: agriffard
 pubDatetime: 2026-04-04T12:00:00Z
-categories: [Math]
-tags: [math, pemdas, operator-precedence]
+categories: [Maths]
+tags: [pemdas, operator-precedence]
 description: A refresher on math operator precedence with the PEMDAS mnemonic (My Dear Aunt Sally), a step-by-step calculation of 80-40/10*4, and examples with parentheses.
 ---
 
