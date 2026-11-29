@@ -1,6 +1,24 @@
 {
-  "generatedAt": "2026-08-24T08:57:00.3678905Z",
+  "generatedAt": "2026-11-29T10:38:03.1258161Z",
   "posts": [
+    {
+      "slug": "union-types-csharp-15-dotnet-11",
+      "title": "Union Types in C# 15 and .NET 11",
+      "pubDatetime": "2026-11-29T12:00:00Z",
+      "author": "agriffard",
+      "categories": [
+        ".NET"
+      ],
+      "tags": [
+        "C#"
+      ],
+      "description": "C# 15 adds union types to represent values that belong to several existing types, with pattern matching and type-safe construction.",
+      "cover": "og/union-types-csharp-15-dotnet-11.svg",
+      "readingTime": 4,
+      "draft": false,
+      "featured": false,
+      "path": "content/posts/2026/2026-11-29-union-types-csharp-15-dotnet-11.md"
+    },
     {
       "slug": "azure-principal-id-azd-deploy",
       "title": "How to get your Principal Id from Azure to set variables for azd deploy",
