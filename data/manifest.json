@@ -1,10 +1,32 @@
 {
-  "generatedAt": "2026-11-29T11:14:09.5363181Z",
+  "generatedAt": "2026-11-29T11:19:29.8717382Z",
   "posts": [
+    {
+      "slug": "when-to-use-a-union-instead-of-interface-or-inheritance",
+      "title": "When to Use a Union Instead of an Interface or Inheritance",
+      "pubDatetime": "2026-11-29T13:00:00Z",
+      "author": "agriffard",
+      "categories": [
+        "Architecture"
+      ],
+      "tags": [
+        "C#",
+        "C# 15",
+        ".NET 11",
+        "Inheritance",
+        "Interfaces"
+      ],
+      "description": "Compare C# union types with interfaces and inheritance, and choose the right abstraction for closed variants, shared behavior, and extensible models.",
+      "cover": "og/when-to-use-a-union-instead-of-interface-or-inheritance.svg",
+      "readingTime": 6,
+      "draft": false,
+      "featured": false,
+      "path": "content/posts/2026/2026-11-29-when-to-use-a-union-instead-of-interface-or-inheritance.md"
+    },
     {
       "slug": "union-types-csharp-15-dotnet-11",
       "title": "Union Types in C# 15 and .NET 11",
-      "pubDatetime": "2026-11-29T12:00:00Z",
+      "pubDatetime": "2026-11-15T12:00:00Z",
       "author": "agriffard",
       "categories": [
         ".NET"
@@ -17,7 +39,7 @@
       "readingTime": 4,
       "draft": false,
       "featured": false,
-      "path": "content/posts/2026/2026-11-29-union-types-csharp-15-dotnet-11.md"
+      "path": "content/posts/2026/2026-11-15-union-types-csharp-15-dotnet-11.md"
     },
     {
       "slug": "vertical-slices-versus-clean-architecture",

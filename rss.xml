@@ -4,10 +4,17 @@
     <link>https://antoinegriffard.com</link>
     <atom:link href="https://antoinegriffard.com/rss.xml" rel="self" type="application/rss+xml"/>
           <item>
+        <title><![CDATA[When to Use a Union Instead of an Interface or Inheritance]]></title>
+        <link>https://antoinegriffard.com/posts/when-to-use-a-union-instead-of-interface-or-inheritance</link>
+        <guid isPermaLink="true">https://antoinegriffard.com/posts/when-to-use-a-union-instead-of-interface-or-inheritance</guid>
+        <pubDate>Sun, 29 Nov 2026 13:00:00 GMT</pubDate>
+        <description><![CDATA[Compare C# union types with interfaces and inheritance, and choose the right abstraction for closed variants, shared behavior, and extensible models.]]></description>
+        <category>C#</category><category>C# 15</category><category>.NET 11</category><category>Inheritance</category><category>Interfaces</category>
+      </item>      <item>
         <title><![CDATA[Union Types in C# 15 and .NET 11]]></title>
         <link>https://antoinegriffard.com/posts/union-types-csharp-15-dotnet-11</link>
         <guid isPermaLink="true">https://antoinegriffard.com/posts/union-types-csharp-15-dotnet-11</guid>
-        <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
+        <pubDate>Sun, 15 Nov 2026 12:00:00 GMT</pubDate>
         <description><![CDATA[C# 15 adds union types to represent values that belong to several existing types, with pattern matching and type-safe construction.]]></description>
         <category>C#</category>
       </item>      <item>

@@ -2,7 +2,7 @@
 title: "Union Types in C# 15 and .NET 11"
 slug: union-types-csharp-15-dotnet-11
 author: agriffard
-pubDatetime: 2026-11-29T12:00:00Z
+pubDatetime: 2026-11-15T12:00:00Z
 categories: [.NET]
 tags: [C#]
 description: "C# 15 adds union types to represent values that belong to several existing types, with pattern matching and type-safe construction."

@@ -1,0 +1,350 @@
+<p>C# 15 union types give us a third important modeling option alongside interfaces and inheritance.</p>
+<p>They solve a similar problem—working with several related forms—but from a different perspective:</p>
+<ul>
+<li><strong>An interface</strong> defines behavior that any implementation can provide.</li>
+<li><strong>Inheritance</strong> defines an &quot;is-a&quot; relationship and can share implementation.</li>
+<li><strong>A union</strong> enumerates the known forms that a value may have.</li>
+</ul>
+<p>The question is not which abstraction is most powerful. It is which relationship the application is modeling.</p>
+<h2 id="the-core-distinction">The core distinction</h2>
+<p>An interface answers:</p>
+<blockquote>
+<p>What operations can this value support?</p>
+</blockquote>
+<p>Inheritance answers:</p>
+<blockquote>
+<p>Which implementation and behavior does this type derive from?</p>
+</blockquote>
+<p>A union answers:</p>
+<blockquote>
+<p>Which complete set of values may this value contain?</p>
+</blockquote>
+<p>This distinction is easiest to see with a payment workflow.</p>
+<p>An interface is appropriate when the application only needs a payment operation:</p>
+<pre><code class="language-csharp">public interface IPayment
+{
+    Task&lt;PaymentResult&gt; PayAsync(
+        Money amount,
+        CancellationToken cancellationToken);
+}
+</code></pre>
+<p>A union is appropriate when the application must distinguish the actual kinds of payment:</p>
+<pre><code class="language-csharp">public sealed record CreditCard(string LastFourDigits);
+public sealed record BankTransfer(string Iban);
+public sealed record Invoice(string CustomerReference);
+
+public union PaymentMethod(CreditCard, BankTransfer, Invoice);
+</code></pre>
+<p>The first model opens the system to new implementations. The second explicitly describes what the system knows.</p>
+<h2 id="use-unions-for-closed-variants">Use unions for closed variants</h2>
+<p>Unions are strongest when the set of cases is deliberately closed and all call sites need to understand it.</p>
+<p>For example:</p>
+<pre><code class="language-csharp">public sealed record Downloaded(byte[] Content);
+public sealed record DownloadFailed(HttpStatusCode StatusCode);
+public sealed record DownloadCancelled;
+
+public union DownloadResult(
+    Downloaded,
+    DownloadFailed,
+    DownloadCancelled);
+</code></pre>
+<p>The result can now be matched exhaustively:</p>
+<pre><code class="language-csharp">string Describe(DownloadResult result) =&gt; result switch
+{
+    Downloaded downloaded =&gt;
+        $&quot;Received {downloaded.Content.Length} bytes&quot;,
+    DownloadFailed failed =&gt;
+        $&quot;Download failed with HTTP {(int)failed.StatusCode}&quot;,
+    DownloadCancelled =&gt;
+        &quot;Download was cancelled&quot;,
+    null =&gt;
+        &quot;The result was not initialized&quot;
+};
+</code></pre>
+<p>Adding a new download result produces a warning in switch expressions that are no longer exhaustive. That is useful when the application must deliberately handle a new outcome.</p>
+<p>Use a union when adding a variant should be a code-review-visible change across all consumers.</p>
+<h2 id="use-interfaces-for-open-behavior">Use interfaces for open behavior</h2>
+<p>An interface is preferable when implementation is intentionally open.</p>
+<p>For example, a notification application may support email, SMS, push, and future channels:</p>
+<pre><code class="language-csharp">public interface INotificationChannel
+{
+    Task SendAsync(
+        Notification notification,
+        CancellationToken cancellationToken);
+}
+</code></pre>
+<p>New implementations do not require changing every consumer:</p>
+<pre><code class="language-csharp">public sealed class EmailChannel : INotificationChannel
+{
+    public Task SendAsync(
+        Notification notification,
+        CancellationToken cancellationToken)
+    {
+        // Send the email.
+        return Task.CompletedTask;
+    }
+}
+</code></pre>
+<p>The consumer depends on behavior, not on a finite list of channel classes:</p>
+<pre><code class="language-csharp">public sealed class NotificationSender
+{
+    private readonly INotificationChannel _channel;
+
+    public NotificationSender(INotificationChannel channel)
+    {
+        _channel = channel;
+    }
+
+    public Task SendAsync(
+        Notification notification,
+        CancellationToken cancellationToken)
+    {
+        return _channel.SendAsync(notification, cancellationToken);
+    }
+}
+</code></pre>
+<p>Use an interface when the system should accept implementations it does not know today.</p>
+<h2 id="use-inheritance-for-shared-identity-and-implementation">Use inheritance for shared identity and implementation</h2>
+<p>Inheritance makes sense when derived types are genuinely members of a family and share identity and behavior.</p>
+<pre><code class="language-csharp">public abstract class Account
+{
+    public Guid Id { get; protected init; }
+
+    public abstract decimal ApplyInterest(decimal balance);
+}
+
+public sealed class SavingsAccount : Account
+{
+    public override decimal ApplyInterest(decimal balance)
+    {
+        return balance * 1.02m;
+    }
+}
+
+public sealed class CheckingAccount : Account
+{
+    public override decimal ApplyInterest(decimal balance)
+    {
+        return balance;
+    }
+}
+</code></pre>
+<p>Every savings account and checking account is an account. They share identity and inherited rules, and code can operate on the common base type.</p>
+<p>Inheritance becomes a poor default when it is used only to share utility behavior or to create artificial families of unrelated types.</p>
+<p>Prefer composition or interfaces when the relationship is &quot;can do this&quot; instead of &quot;is this kind of thing.&quot;</p>
+<h2 id="union-versus-interface">Union versus interface</h2>
+<p>Both unions and interfaces can represent alternatives, but they emphasize different concerns.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Union</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Are variants known at compile time?</td>
+<td>Yes</td>
+<td>Usually no</td>
+</tr>
+<tr>
+<td>Is new implementation expected?</td>
+<td>No or rarely</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Is exhaustive matching useful?</td>
+<td>Yes</td>
+<td>Not normally</td>
+</tr>
+<tr>
+<td>Do variants share behavior?</td>
+<td>Optional</td>
+<td>Required by the contract</td>
+</tr>
+<tr>
+<td>Is polymorphism open?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Is a type family easier to inspect?</td>
+<td>Yes</td>
+<td>Through implementations</td>
+</tr>
+</tbody>
+</table>
+<p>Consider an API result:</p>
+<pre><code class="language-csharp">public union ApiResult&lt;T&gt;(T, ValidationProblem, ServiceUnavailable);
+</code></pre>
+<p>This describes the complete set of possible outcomes for a particular operation.</p>
+<p>An interface:</p>
+<pre><code class="language-csharp">public interface IValidator
+{
+    Task&lt;ValidationResult&gt; ValidateAsync(
+        object value,
+        CancellationToken cancellationToken);
+}
+</code></pre>
+<p>allows several implementations of validation. The union describes what validation may return; the interface describes how validation may be performed.</p>
+<h2 id="union-versus-inheritance">Union versus inheritance</h2>
+<p>Inheritance assumes that derived types extend a common model.</p>
+<pre><code class="language-csharp">public abstract record Shape;
+
+public sealed record Circle(double Radius) : Shape;
+public sealed record Rectangle(double Width, double Height) : Shape;
+</code></pre>
+<p>This model is open unless sealed at another point. A future plugin or library can introduce another <code>Shape</code>.</p>
+<p>A union is closed:</p>
+<pre><code class="language-csharp">public union Shape(Circle, Rectangle);
+</code></pre>
+<p>Using an existing union avoids inventing a base type for unrelated result values:</p>
+<pre><code class="language-csharp">public sealed record Circle(double Radius);
+public sealed record Rectangle(double Width, double Height);
+</code></pre>
+<p>The union type owns the closed set. The individual types do not need to inherit from a marker class or implement a marker interface.</p>
+<p>Inheritance can be better when a base type owns common invariants and behavior:</p>
+<pre><code class="language-csharp">public abstract class Document
+{
+    public Guid Id { get; protected init; }
+    public DateTimeOffset CreatedAt { get; protected init; }
+
+    public abstract string GetContent();
+}
+</code></pre>
+<p>A union can be better when the types are semantically independent and only need to appear as alternative cases.</p>
+<h2 id="combining-union-types-and-interfaces">Combining union types and interfaces</h2>
+<p>The abstractions are compatible.</p>
+<p>A union case can implement an interface:</p>
+<pre><code class="language-csharp">public interface IMessage
+{
+    string Body { get; }
+}
+
+public sealed record TextMessage(string Body) : IMessage;
+public sealed record ImageMessage(string Url) : IMessage;
+
+public union Message(TextMessage, ImageMessage);
+</code></pre>
+<p>The union gives callers an exhaustive list of concrete variants. The interface gives shared behavior where needed.</p>
+<p>This is useful when:</p>
+<ul>
+<li>variants are closed;</li>
+<li>variants share only a few operations;</li>
+<li>different code handles the variants differently;</li>
+<li>common code consumes them through an abstraction.</li>
+</ul>
+<p>Avoid adding an interface only because all union cases happen to share a property. A union may already make the type relationship clearer.</p>
+<h2 id="combining-union-types-and-inheritance">Combining union types and inheritance</h2>
+<p>A union can contain derived or unrelated types:</p>
+<pre><code class="language-csharp">public abstract class PaymentError;
+
+public sealed class DeclinedError : PaymentError;
+public sealed class InvalidAccountError : PaymentError;
+
+public union PaymentResult(
+    PaymentCompleted,
+    DeclinedError,
+    InvalidAccountError);
+</code></pre>
+<p>Inheritance can model a family of payment errors. The union models the complete operation result.</p>
+<p>The two layers answer different questions:</p>
+<pre><code class="language-text">PaymentResult
+├── Completed
+└── PaymentError
+    ├── Declined
+    └── Invalid account
+</code></pre>
+<p>This is not a hierarchy for every possible payment outcome. It is a hierarchy where it represents a real shared family.</p>
+<h2 id="when-unions-are-a-poor-fit">When unions are a poor fit</h2>
+<p>A union is difficult to use when the set of implementations is open:</p>
+<pre><code class="language-csharp">public union DataSource(SqlServer, PostgreSql, ???);
+</code></pre>
+<p>The question mark is important. Plugins, packages, extensions, and third-party implementations require openness.</p>
+<p>Avoid unions when:</p>
+<ul>
+<li>third parties must add implementations;</li>
+<li>variants are discovered at runtime;</li>
+<li>the list is likely to grow continuously;</li>
+<li>callers only need shared behavior;</li>
+<li>serialization becomes the primary model rather than domain semantics;</li>
+<li>a common base type already owns stable shared behavior.</li>
+</ul>
+<p>An interface or class hierarchy may be a better fit than forcing every future implementation into a central declaration.</p>
+<h2 id="when-interfaces-are-a-poor-fit">When interfaces are a poor fit</h2>
+<p>Interfaces can hide the fact that a method is really handling several distinct outcomes.</p>
+<p>Compare:</p>
+<pre><code class="language-csharp">public interface ILookupResult
+{
+}
+
+public sealed class FoundResult : ILookupResult;
+public sealed class MissingResult : ILookupResult;
+public sealed class InvalidQueryResult : ILookupResult;
+</code></pre>
+<p>The interface communicates almost nothing. Callers still need to test the implementation type or expose members on the interface.</p>
+<p>A union communicates all three alternatives directly:</p>
+<pre><code class="language-csharp">public union LookupResult(
+    Found,
+    Missing,
+    InvalidQuery);
+</code></pre>
+<p>Do not introduce an empty marker interface or a large interface that forces every implementation to support unrelated operations.</p>
+<h2 id="a-decision-checklist">A decision checklist</h2>
+<p>Choose a union when:</p>
+<ul>
+<li>the variants are known and finite;</li>
+<li>new variants should require consumer review;</li>
+<li>callers need exhaustive handling;</li>
+<li>variants do not share a meaningful implementation;</li>
+<li>the operation has a closed set of outcomes.</li>
+</ul>
+<p>Choose an interface when:</p>
+<ul>
+<li>implementations are open;</li>
+<li>behavior is the primary concern;</li>
+<li>consumers should not know concrete types;</li>
+<li>dependency replacement or test doubles are required;</li>
+<li>extension by third-party code is expected.</li>
+</ul>
+<p>Choose inheritance when:</p>
+<ul>
+<li>derived types are genuine members of a family;</li>
+<li>common state or implementation belongs on the base type;</li>
+<li>polymorphic behavior is part of an established hierarchy;</li>
+<li>substitutability is guaranteed.</li>
+</ul>
+<h2 id="a-practical-example">A practical example</h2>
+<p>An order workflow may combine all three:</p>
+<pre><code class="language-csharp">public interface IOrderCalculator
+{
+    Money Calculate(Order order);
+}
+
+public abstract class OrderDiscount
+{
+    public abstract Money Apply(Money total);
+}
+
+public sealed record DiscountApplied(OrderDiscount Discount);
+public sealed record DiscountRejected(string Reason);
+
+public union DiscountResult(DiscountApplied, DiscountRejected);
+</code></pre>
+<ul>
+<li><code>IOrderCalculator</code> allows open calculator implementations.</li>
+<li><code>OrderDiscount</code> models one shared family with polymorphic behavior.</li>
+<li><code>DiscountResult</code> describes the closed outcome of applying a discount.</li>
+</ul>
+<p>Each abstraction models a different kind of relationship.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Union types do not replace interfaces or inheritance.</p>
+<p>They are useful when the code needs to enumerate a known set of possible values and ensure that all cases are handled. Interfaces are useful when behavior must remain open to implementations. Inheritance is useful when derived types share identity, state, or implementation in a genuine hierarchy.</p>
+<p>Before choosing, state the relationship in plain language:</p>
+<ul>
+<li><strong>Can be implemented by...</strong> suggests an interface.</li>
+<li><strong>Is a kind of...</strong> suggests inheritance.</li>
+<li><strong>Must be one of...</strong> suggests a union.</li>
+</ul>
+<p>That sentence is often a better architecture decision than a diagram.</p>
