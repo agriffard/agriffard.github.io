@@ -18,6 +18,13 @@
         <description><![CDATA[C# 15 adds union types to represent values that belong to several existing types, with pattern matching and type-safe construction.]]></description>
         <category>C#</category>
       </item>      <item>
+        <title><![CDATA[What Changed in .NET 11: A Practical Developer Overview]]></title>
+        <link>https://antoinegriffard.com/posts/what-changed-in-dotnet-11-practical-overview</link>
+        <guid isPermaLink="true">https://antoinegriffard.com/posts/what-changed-in-dotnet-11-practical-overview</guid>
+        <pubDate>Wed, 11 Nov 2026 12:00:00 GMT</pubDate>
+        <description><![CDATA[A practical guide to the .NET 11 runtime, SDK, ASP.NET Core, Blazor, Native AOT, security, and migration changes that matter to application developers.]]></description>
+        <category>.NET 11</category><category>CSharp</category><category>ASP.NET Core</category><category>SDK</category>
+      </item>      <item>
         <title><![CDATA[Vertical Slices versus Clean Architecture]]></title>
         <link>https://antoinegriffard.com/posts/vertical-slices-versus-clean-architecture</link>
         <guid isPermaLink="true">https://antoinegriffard.com/posts/vertical-slices-versus-clean-architecture</guid>

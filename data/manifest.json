@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T11:24:25.3677815Z",
+  "generatedAt": "2026-11-29T11:34:56.2364266Z",
   "posts": [
     {
       "slug": "when-to-use-a-union-instead-of-interface-or-inheritance",
@@ -40,6 +40,27 @@
       "draft": false,
       "featured": false,
       "path": "content/posts/2026/2026-11-15-union-types-csharp-15-dotnet-11.md"
+    },
+    {
+      "slug": "what-changed-in-dotnet-11-practical-overview",
+      "title": "What Changed in .NET 11: A Practical Developer Overview",
+      "pubDatetime": "2026-11-11T12:00:00Z",
+      "author": "agriffard",
+      "categories": [
+        ".NET"
+      ],
+      "tags": [
+        ".NET 11",
+        "CSharp",
+        "ASP.NET Core",
+        "SDK"
+      ],
+      "description": "A practical guide to the .NET 11 runtime, SDK, ASP.NET Core, Blazor, Native AOT, security, and migration changes that matter to application developers.",
+      "cover": "og/what-changed-in-dotnet-11-practical-overview.svg",
+      "readingTime": 8,
+      "draft": false,
+      "featured": false,
+      "path": "content/posts/2026/2026-11-11-what-changed-in-dotnet-11-practical-overview.md"
     },
     {
       "slug": "vertical-slices-versus-clean-architecture",
