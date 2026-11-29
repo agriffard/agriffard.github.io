@@ -11,12 +11,12 @@
         <description><![CDATA[C# 15 adds union types to represent values that belong to several existing types, with pattern matching and type-safe construction.]]></description>
         <category>C#</category>
       </item>      <item>
-        <title><![CDATA[Human-in-the-Loop Patterns for Agentic Applications]]></title>
-        <link>https://antoinegriffard.com/posts/human-in-the-loop-patterns-for-agentic-applications</link>
-        <guid isPermaLink="true">https://antoinegriffard.com/posts/human-in-the-loop-patterns-for-agentic-applications</guid>
-        <pubDate>Tue, 20 Oct 2026 12:00:00 GMT</pubDate>
-        <description><![CDATA[Design agentic applications that know when to ask, approve, interrupt, resume, or defer to people instead of relying on human review as an afterthought.]]></description>
-        <category>AI</category><category>Agents</category><category>Architecture</category><category>HITL</category>
+        <title><![CDATA[Domain-Driven Design in a Small .NET Application]]></title>
+        <link>https://antoinegriffard.com/posts/domain-driven-design-in-a-small-net-application</link>
+        <guid isPermaLink="true">https://antoinegriffard.com/posts/domain-driven-design-in-a-small-net-application</guid>
+        <pubDate>Fri, 30 Oct 2026 12:00:00 GMT</pubDate>
+        <description><![CDATA[A practical guide to applying Domain-Driven Design selectively in a small .NET application without adding ceremony or premature abstractions.]]></description>
+        <category>DDD</category><category>CSharp</category><category>.NET</category><category>DomainModeling</category>
       </item>      <item>
         <title><![CDATA[Vertical Slices versus Clean Architecture]]></title>
         <link>https://antoinegriffard.com/posts/vertical-slices-versus-clean-architecture</link>
