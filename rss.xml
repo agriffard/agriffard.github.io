@@ -11,6 +11,13 @@
         <description><![CDATA[C# 15 adds union types to represent values that belong to several existing types, with pattern matching and type-safe construction.]]></description>
         <category>C#</category>
       </item>      <item>
+        <title><![CDATA[Vertical Slices versus Clean Architecture]]></title>
+        <link>https://antoinegriffard.com/posts/vertical-slices-versus-clean-architecture</link>
+        <guid isPermaLink="true">https://antoinegriffard.com/posts/vertical-slices-versus-clean-architecture</guid>
+        <pubDate>Mon, 21 Sep 2026 12:00:00 GMT</pubDate>
+        <description><![CDATA[Compare vertical slice architecture and Clean Architecture, understand their tradeoffs, and learn how to combine them in a maintainable .NET application.]]></description>
+        <category>CleanArchitecture</category><category>VerticalSlices</category><category>Design</category>
+      </item>      <item>
         <title><![CDATA[How to get your Principal Id from Azure to set variables for azd deploy]]></title>
         <link>https://antoinegriffard.com/posts/azure-principal-id-azd-deploy</link>
         <guid isPermaLink="true">https://antoinegriffard.com/posts/azure-principal-id-azd-deploy</guid>

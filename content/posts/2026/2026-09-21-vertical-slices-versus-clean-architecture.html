@@ -1,0 +1,256 @@
+<p>Teams often treat <strong>vertical slices</strong> and <strong>Clean Architecture</strong> as competing approaches. They solve different problems.</p>
+<p>Clean Architecture organizes code around dependency rules and stable domain boundaries. A vertical slice organizes code around a feature and keeps its request, validation, behavior, and persistence together. They are not mutually exclusive: the real choice is how much structure a feature needs and how each boundary evolves.</p>
+<h2 id="clean-architecture">Clean Architecture</h2>
+<p>Clean Architecture separates an application into concentric layers:</p>
+<pre><code class="language-text">Presentation
+Application
+Domain
+Infrastructure
+</code></pre>
+<p>Dependencies point toward the domain. Infrastructure depends on application abstractions, and the presentation layer depends on application use cases.</p>
+<p>A typical request flow may look like this:</p>
+<pre><code class="language-text">Controller -&gt; Application Service -&gt; Domain -&gt; Repository Interface
+                                             ^
+                                             |
+                                     Infrastructure
+</code></pre>
+<p>For example:</p>
+<pre><code class="language-csharp">public interface ICustomerRepository
+{
+    Task&lt;Customer?&gt; FindAsync(
+        Guid id,
+        CancellationToken cancellationToken);
+}
+
+public sealed class GetCustomerHandler
+{
+    private readonly ICustomerRepository _customers;
+
+    public GetCustomerHandler(ICustomerRepository customers)
+    {
+        _customers = customers;
+    }
+
+    public async Task&lt;Customer?&gt; HandleAsync(
+        Guid id,
+        CancellationToken cancellationToken)
+    {
+        return await _customers.FindAsync(id, cancellationToken);
+    }
+}
+</code></pre>
+<p>The infrastructure project can implement <code>ICustomerRepository</code> with Entity Framework, Dapper, or another data access technology.</p>
+<h3 id="benefits">Benefits</h3>
+<ul>
+<li>Dependencies remain explicit.</li>
+<li>Domain code stays independent from frameworks and databases.</li>
+<li>Shared business rules can be reused across use cases.</li>
+<li>Substituting infrastructure is straightforward.</li>
+<li>The architecture communicates a consistent organization.</li>
+</ul>
+<h3 id="costs">Costs</h3>
+<ul>
+<li>A single feature crosses several folders and projects.</li>
+<li>Small changes can require edits in handlers, interfaces, implementations, DTOs, mappings, and controllers.</li>
+<li>Teams can create abstractions before they understand what varies.</li>
+<li>The application can be harder to navigate in a large repository.</li>
+<li>Boilerplate can obscure the actual behavior.</li>
+</ul>
+<p>Clean Architecture is valuable when a domain is complex, infrastructure changes are likely, or several applications must share stable business rules.</p>
+<h2 id="vertical-slice-architecture">Vertical slice architecture</h2>
+<p>A vertical slice contains all the code required for one feature:</p>
+<pre><code class="language-text">Features/
+  Customers/
+    Create/
+      CreateCustomer.cs
+      CreateCustomerTests.cs
+    GetById/
+      GetCustomer.cs
+      GetCustomerTests.cs
+    List/
+      ListCustomers.cs
+      ListCustomersTests.cs
+</code></pre>
+<p>Each feature owns its command or query, validation, handler, and response. Features can use shared abstractions, but they do not have to share one large application service.</p>
+<pre><code class="language-csharp">public sealed record GetCustomerQuery(Guid Id);
+
+public sealed record GetCustomerResponse(
+    Guid Id,
+    string Name,
+    string Email);
+
+public sealed class GetCustomerHandler
+{
+    private readonly AppDbContext _db;
+
+    public GetCustomerHandler(AppDbContext db)
+    {
+        _db = db;
+    }
+
+    public async Task&lt;GetCustomerResponse?&gt; HandleAsync(
+        GetCustomerQuery query,
+        CancellationToken cancellationToken)
+    {
+        return await _db.Customers
+            .Where(customer =&gt; customer.Id == query.Id)
+            .Select(customer =&gt; new GetCustomerResponse(
+                customer.Id,
+                customer.Name,
+                customer.Email))
+            .SingleOrDefaultAsync(cancellationToken);
+    }
+}
+</code></pre>
+<p>In ASP.NET Core, the endpoint can call the handler directly or dispatch it through a mediator:</p>
+<pre><code class="language-csharp">app.MapGet(&quot;/customers/{id:guid}&quot;, async (
+    Guid id,
+    GetCustomerHandler handler,
+    CancellationToken cancellationToken) =&gt;
+{
+    var customer = await handler.HandleAsync(
+        new GetCustomerQuery(id),
+        cancellationToken);
+
+    return customer is null
+        ? Results.NotFound()
+        : Results.Ok(customer);
+});
+</code></pre>
+<h3 id="benefits-1">Benefits</h3>
+<ul>
+<li>The complete behavior of a feature is easy to locate.</li>
+<li>A developer usually does not need to understand unrelated features.</li>
+<li>Response-specific models avoid unnecessary coupling.</li>
+<li>Changes remain contained inside one slice.</li>
+<li>New features can follow an established but small template.</li>
+</ul>
+<h3 id="costs-1">Costs</h3>
+<ul>
+<li>Similar logic can be duplicated across slices.</li>
+<li>Database access can become inconsistent.</li>
+<li>Domain rules can move into handlers when no discipline is applied.</li>
+<li>Shared behavior needs an explicit extraction strategy.</li>
+<li>Too many small files can appear disorganized without naming conventions.</li>
+</ul>
+<p>Vertical slices are especially effective for CRUD, APIs, workflows, and applications where product features change independently.</p>
+<h2 id="the-same-feature-in-each-style">The same feature in each style</h2>
+<p>Suppose the application must return the details of a customer for an order screen.</p>
+<p>In Clean Architecture, the code is usually organized by technical role:</p>
+<pre><code class="language-text">Domain/
+  Customer.cs
+Application/
+  Customers/
+    GetCustomerQuery.cs
+    GetCustomerHandler.cs
+    ICustomerRepository.cs
+Infrastructure/
+  CustomerRepository.cs
+Presentation/
+  CustomersController.cs
+</code></pre>
+<p>In vertical slices, the code is usually organized by use case:</p>
+<pre><code class="language-text">Features/
+  Customers/
+    GetCustomer/
+      GetCustomerQuery.cs
+      GetCustomerHandler.cs
+      GetCustomerResponse.cs
+      GetCustomerEndpoint.cs
+      GetCustomerTests.cs
+</code></pre>
+<p>The first organization optimizes for dependency direction and reuse. The second optimizes for feature isolation and implementation speed.</p>
+<h2 id="when-vertical-slices-are-a-better-fit">When vertical slices are a better fit</h2>
+<p>Choose a vertical slice approach when:</p>
+<ul>
+<li>A feature is the unit of planning and delivery.</li>
+<li>The team spends more time changing features than swapping frameworks.</li>
+<li>Multiple features have different workflows or response models.</li>
+<li>The application has a small or growing domain model.</li>
+<li>The team needs to add many endpoints or use cases quickly.</li>
+</ul>
+<p>Vertical slices do not forbid abstractions. They delay them until duplication or a cross-cutting concern is proven.</p>
+<h2 id="when-clean-architecture-is-a-better-fit">When Clean Architecture is a better fit</h2>
+<p>Choose Clean Architecture when:</p>
+<ul>
+<li>The domain contains complex rules.</li>
+<li>Business behavior must be independent of delivery and persistence technologies.</li>
+<li>Several entry points share the same application services.</li>
+<li>Infrastructure changes are frequent or foreseeable.</li>
+<li>Stability and explicit dependency direction are more important than local convenience.</li>
+</ul>
+<p>A clean domain model can be used inside a vertical slice. It is not necessary to replace clean domain boundaries with a handler that calls the database directly.</p>
+<h2 id="combining-the-approaches">Combining the approaches</h2>
+<p>The most practical architecture often combines the organization of vertical slices with the dependency discipline of Clean Architecture:</p>
+<pre><code class="language-text">src/
+  Domain/
+  Application/
+    Abstractions/
+    Features/
+      Customers/
+        Get/
+        Create/
+        Archive/
+  Infrastructure/
+  Web/
+</code></pre>
+<p>Each feature can contain its command or query and handler, while the domain and infrastructure boundaries remain explicit.</p>
+<pre><code class="language-csharp">public interface ICustomerWriter
+{
+    Task AddAsync(Customer customer, CancellationToken cancellationToken);
+}
+
+public sealed class CreateCustomerHandler
+{
+    private readonly ICustomerWriter _customers;
+
+    public CreateCustomerHandler(ICustomerWriter customers)
+    {
+        _customers = customers;
+    }
+
+    public async Task&lt;Guid&gt; HandleAsync(
+        CreateCustomerCommand command,
+        CancellationToken cancellationToken)
+    {
+        var customer = Customer.Create(command.Name, command.Email);
+
+        await _customers.AddAsync(customer, cancellationToken);
+
+        return customer.Id;
+    }
+}
+</code></pre>
+<p>The feature remains independent, but domain creation and persistence remain behind meaningful boundaries.</p>
+<h2 id="avoiding-false-choices">Avoiding false choices</h2>
+<p>Several popular rules should not be treated as architecture itself:</p>
+<ul>
+<li>Controllers do not determine whether a design is clean.</li>
+<li>Direct database access does not automatically make it a vertical-slice application.</li>
+<li>Moving every interface into a separate folder does not improve dependency direction.</li>
+<li>Sharing every DTO does not create reusable domain behavior.</li>
+<li>Adding CQRS to every operation does not make a system more maintainable.</li>
+</ul>
+<p>Architecture should reduce the cost of change. The right structure is the one that makes the next likely change easier to understand and test.</p>
+<h2 id="a-practical-decision-framework">A practical decision framework</h2>
+<p>Ask the following questions before choosing a structure:</p>
+<ol>
+<li>How large is the domain?</li>
+<li>What is likely to change: features, frameworks, or business rules?</li>
+<li>Are read and write models genuinely different?</li>
+<li>How independent are feature teams?</li>
+<li>Is direct infrastructure access acceptable in selected application code?</li>
+<li>Can the team maintain one consistent set of boundaries?</li>
+</ol>
+<p>For a new ASP.NET Core application, a useful starting point is:</p>
+<ul>
+<li>Start with vertical slices.</li>
+<li>Keep domain rules in explicit types.</li>
+<li>Define interfaces for infrastructure only when swapping or testing requires it.</li>
+<li>Extract shared slices only after repeated duplication appears.</li>
+<li>Preserve dependency direction inside the application.</li>
+</ul>
+<p>Do not design for every possible future change. Design enough that adding the second and third feature reveals a pattern rather than forcing every feature into it.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Clean Architecture and vertical slices do not represent opposite ends of a spectrum. Clean Architecture describes <strong>dependency direction</strong> and <strong>domain boundaries</strong>. Vertical slices describe <strong>feature organization</strong> and <strong>request flow</strong>.</p>
+<p>A well-designed application can use both: vertical slices for localizing use cases and clean boundaries for protecting domain behavior and infrastructure.</p>

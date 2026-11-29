@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T10:38:03.1258161Z",
+  "generatedAt": "2026-11-29T10:44:56.3414289Z",
   "posts": [
     {
       "slug": "union-types-csharp-15-dotnet-11",
@@ -18,6 +18,26 @@
       "draft": false,
       "featured": false,
       "path": "content/posts/2026/2026-11-29-union-types-csharp-15-dotnet-11.md"
+    },
+    {
+      "slug": "vertical-slices-versus-clean-architecture",
+      "title": "Vertical Slices versus Clean Architecture",
+      "pubDatetime": "2026-09-21T12:00:00Z",
+      "author": "agriffard",
+      "categories": [
+        "Architecture"
+      ],
+      "tags": [
+        "CleanArchitecture",
+        "VerticalSlices",
+        "Design"
+      ],
+      "description": "Compare vertical slice architecture and Clean Architecture, understand their tradeoffs, and learn how to combine them in a maintainable .NET application.",
+      "cover": "og/vertical-slices-versus-clean-architecture.svg",
+      "readingTime": 5,
+      "draft": false,
+      "featured": false,
+      "path": "content/posts/2026/2026-09-21-vertical-slices-versus-clean-architecture.md"
     },
     {
       "slug": "azure-principal-id-azd-deploy",
