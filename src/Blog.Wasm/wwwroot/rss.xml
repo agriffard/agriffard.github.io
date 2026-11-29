@@ -4,19 +4,26 @@
     <link>https://antoinegriffard.com</link>
     <atom:link href="https://antoinegriffard.com/rss.xml" rel="self" type="application/rss+xml"/>
           <item>
-        <title><![CDATA[Vertical Slices versus Clean Architecture]]></title>
-        <link>https://antoinegriffard.com/posts/vertical-slices-versus-clean-architecture</link>
-        <guid isPermaLink="true">https://antoinegriffard.com/posts/vertical-slices-versus-clean-architecture</guid>
-        <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-        <description><![CDATA[Compare vertical slice architecture and Clean Architecture, understand their tradeoffs, and learn how to combine them in a maintainable .NET application.]]></description>
-        <category>CSharp</category><category>CleanArchitecture</category><category>VerticalSlices</category><category>Design</category>
-      </item>      <item>
         <title><![CDATA[Union Types in C# 15 and .NET 11]]></title>
         <link>https://antoinegriffard.com/posts/union-types-csharp-15-dotnet-11</link>
         <guid isPermaLink="true">https://antoinegriffard.com/posts/union-types-csharp-15-dotnet-11</guid>
         <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
         <description><![CDATA[C# 15 adds union types to represent values that belong to several existing types, with pattern matching and type-safe construction.]]></description>
         <category>C#</category>
+      </item>      <item>
+        <title><![CDATA[Human-in-the-Loop Patterns for Agentic Applications]]></title>
+        <link>https://antoinegriffard.com/posts/human-in-the-loop-patterns-for-agentic-applications</link>
+        <guid isPermaLink="true">https://antoinegriffard.com/posts/human-in-the-loop-patterns-for-agentic-applications</guid>
+        <pubDate>Tue, 20 Oct 2026 12:00:00 GMT</pubDate>
+        <description><![CDATA[Design agentic applications that know when to ask, approve, interrupt, resume, or defer to people instead of relying on human review as an afterthought.]]></description>
+        <category>AI</category><category>Agents</category><category>Architecture</category><category>HITL</category>
+      </item>      <item>
+        <title><![CDATA[Vertical Slices versus Clean Architecture]]></title>
+        <link>https://antoinegriffard.com/posts/vertical-slices-versus-clean-architecture</link>
+        <guid isPermaLink="true">https://antoinegriffard.com/posts/vertical-slices-versus-clean-architecture</guid>
+        <pubDate>Mon, 21 Sep 2026 12:00:00 GMT</pubDate>
+        <description><![CDATA[Compare vertical slice architecture and Clean Architecture, understand their tradeoffs, and learn how to combine them in a maintainable .NET application.]]></description>
+        <category>CleanArchitecture</category><category>VerticalSlices</category><category>Design</category>
       </item>      <item>
         <title><![CDATA[How to get your Principal Id from Azure to set variables for azd deploy]]></title>
         <link>https://antoinegriffard.com/posts/azure-principal-id-azd-deploy</link>
