@@ -6,6 +6,7 @@ pubDatetime: 2026-11-11T12:00:00Z
 categories: [.NET]
 tags: [.NET 11, CSharp, ASP.NET Core, SDK]
 description: "A practical guide to the .NET 11 runtime, SDK, ASP.NET Core, Blazor, Native AOT, security, and migration changes that matter to application developers."
+featured: true
 ---
 
 .NET 11 became generally available on November 10, 2026. It is a standard-term support release with two years of support, so teams can use it in applications but should plan a later migration sooner than they would for an LTS release.

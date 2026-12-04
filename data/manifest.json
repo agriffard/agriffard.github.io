@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T15:19:53.2604862Z",
+  "generatedAt": "2026-12-04T15:30:04.4240195Z",
   "posts": [
     {
       "slug": "when-to-use-a-union-instead-of-interface-or-inheritance",
@@ -59,7 +59,7 @@
       "cover": "og/what-changed-in-dotnet-11-practical-overview.svg",
       "readingTime": 8,
       "draft": false,
-      "featured": false,
+      "featured": true,
       "path": "content/posts/2026/2026-11-11-what-changed-in-dotnet-11-practical-overview.md"
     },
     {
@@ -173,7 +173,7 @@
       "cover": "og/shovel-sellers.svg",
       "readingTime": 3,
       "draft": false,
-      "featured": true,
+      "featured": false,
       "path": "content/posts/2026/2026-07-13-shovel-sellers.md"
     },
     {
