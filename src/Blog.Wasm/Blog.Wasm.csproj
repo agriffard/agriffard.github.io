@@ -25,7 +25,7 @@
   <!-- Étape 2 : générer manifest.json + search-index.json + rss.xml -->
   <Target Name="GenerateContentManifest" BeforeTargets="BeforeBuild" DependsOnTargets="BuildManifestGenerator">
     <PropertyGroup>
-      <_GenDir>$(MSBuildThisFileDirectory)..\..\tools\Blog.ManifestGenerator\bin\$(Configuration)\net10.0\</_GenDir>
+      <_GenDir>$(MSBuildThisFileDirectory)..\..\tools\Blog.ManifestGenerator\bin\$(Configuration)\net11.0\</_GenDir>
       <_GenExe Condition=" $([MSBuild]::IsOSPlatform('Windows'))">$(_GenDir)Blog.ManifestGenerator.exe</_GenExe>
       <_GenExe Condition="!$([MSBuild]::IsOSPlatform('Windows'))">$(_GenDir)Blog.ManifestGenerator</_GenExe>
     </PropertyGroup>
