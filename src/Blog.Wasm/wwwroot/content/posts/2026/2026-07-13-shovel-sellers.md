@@ -6,7 +6,6 @@ pubDatetime: 2026-07-13T12:00:00Z
 categories: [AI]
 tags: [Opinion]
 description: "You've been digging with a pickaxe for years? Good news: here comes a revolutionary machine. You just need to rent it, pay for the energy, the training... Any resemblance to an existing technology would be purely coincidental."
-featured: true
 ---
 
 Imagine. You have been digging with a shovel and a pickaxe for years. You know your terrain, your tools, your moves. It is tiring, sometimes slow, but it works.
