@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% if title %}{{ title }} — {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description | default: site.description }}" />
+  <link rel="canonical" href="{{ url | replace: "index.html", "" | absolute_url }}" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/rss.xml" />
+  <meta property="og:title" content="{% if title %}{{ title }}{% else %}{{ site.title }}{% endif %}" />
+  <meta property="og:description" content="{{ description | default: site.description }}" />
+  <meta property="og:type" content="{{ ogType | default: "website" }}" />
+  <meta property="og:url" content="{{ url | replace: "index.html", "" | absolute_url }}" />
+  <meta property="og:image" content="{{ site.url }}/assets/og_default_antoinegriffard.svg" />
+  <meta property="og:site_name" content="{{ site.title }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="site-wrapper">
+    {% include "header.html" %}
+    <main class="main-content">{{ content }}</main>
+    {% include "footer.html" %}
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
+</body>
+</html>

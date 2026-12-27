@@ -1,0 +1,56 @@
+steps:
+  site-data:
+    inputs: "_data/**/*.{yml,yaml,json,xml}"
+    uses: data
+    with:
+      scope: site
+  folder-data:
+    inputs: "_content/**/*.{yml,yaml,json,xml}"
+    uses: data
+    with:
+      scope: folder
+      root: _content
+  pages:
+    inputs: ["_content/**", "!_content/**/*.{yml,yaml,json,xml}"]
+    needs: [site-data, folder-data]
+    uses: frontmatter
+  permalink:
+    needs: pages
+    uses: permalink
+    with:
+      root: _content
+  collections:
+    needs: permalink
+    uses: collect
+  paginate:
+    needs: [permalink, collections]
+    uses: paginate
+  render:
+    needs: paginate
+    uses: liquid
+  markdown:
+    needs: render
+    uses: markdown
+  headings:
+    needs: markdown
+    uses: headings
+    with:
+      skip-classes: no-heading-anchors
+  highlight:
+    needs: headings
+    uses: highlight
+    with:
+      themes: [github-light, github-dark]
+      stylesheet: css/highlight.css
+      aliases:
+        cshtml: csharp
+  layout:
+    needs: highlight
+    uses: layout
+  write:
+    needs: layout
+    uses: write
+  search:
+    needs: write
+    tool: pagefind
+    run: "{{ tool }} --site {{ site }}"

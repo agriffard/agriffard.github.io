@@ -1,0 +1,15 @@
+---
+title: Skills
+permalink: /skills/
+---
+<section class="skills-page">
+  <h1 class="page-title">Skills</h1>
+  <div class="skill-grid-flat">
+    {% for skill in skills %}
+    <div class="skill-card">
+      {% if skill.icon %}<img src="/{{ skill.icon }}" alt="{{ skill.name }}" class="skill-card-icon" loading="lazy" />{% endif %}
+      <span class="skill-card-name">{{ skill.name }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,4 @@
+layout: post.html
+collection: post
+permalink: /posts/{{ slug }}/
+ogType: article

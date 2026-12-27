@@ -1,0 +1,21 @@
+---
+title: Archives
+permalink: /archives/
+---
+<section class="archives">
+  <h1 class="page-title">Archives</h1>
+  {% assign years = collections.post | group_by: "date", "%Y" | reverse %}
+  {% for year in years %}
+  <div class="archive-year no-heading-anchors">
+    <h2>{{ year.name }} <span class="count">({{ year.size }})</span></h2>
+    <ul class="archive-list">
+      {% for post in year.items reversed %}
+      <li>
+        <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%d/%m" }}</time>
+        <a href="{{ post.url | replace: "index.html", "" }}">{{ post.data.title }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</section>

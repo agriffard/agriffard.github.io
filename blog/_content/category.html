@@ -1,0 +1,17 @@
+---
+title: "Articles dans « {{ pagination.group.label }} »"
+pagination:
+  data: collections.post
+  by: categories
+  size: 5
+  reverse: true
+  alias: posts
+permalink: /categories/{{ pagination.group.slug }}/
+---
+<section class="posts-list" id="posts-list">
+  <h1 class="page-title">{{ title }}</h1>
+  {% for post in pagination.items %}
+    {% include "article-card.html" %}
+  {% endfor %}
+  {% include "pagination.html" %}
+</section>
