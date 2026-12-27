@@ -4,6 +4,13 @@
     <link>https://antoinegriffard.com</link>
     <atom:link href="https://antoinegriffard.com/rss.xml" rel="self" type="application/rss+xml"/>
           <item>
+        <title><![CDATA[Turning Your ASP.NET Core API into an MCP Server]]></title>
+        <link>https://antoinegriffard.com/posts/turning-your-aspnet-core-api-into-an-mcp-server</link>
+        <guid isPermaLink="true">https://antoinegriffard.com/posts/turning-your-aspnet-core-api-into-an-mcp-server</guid>
+        <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+        <description><![CDATA[Learn what to expose when turning an ASP.NET Core API into an MCP server, which operations to keep private, and how to protect tools with authentication and authorization.]]></description>
+        <category>MCP</category><category>ASP.NET Core</category><category>CSharp</category><category>AI</category><category>Security</category>
+      </item>      <item>
         <title><![CDATA[When to Use a Union Instead of an Interface or Inheritance]]></title>
         <link>https://antoinegriffard.com/posts/when-to-use-a-union-instead-of-interface-or-inheritance</link>
         <guid isPermaLink="true">https://antoinegriffard.com/posts/when-to-use-a-union-instead-of-interface-or-inheritance</guid>

@@ -1,6 +1,28 @@
 {
-  "generatedAt": "2026-12-04T15:30:04.4240195Z",
+  "generatedAt": "2026-12-27T17:04:24.3383597Z",
   "posts": [
+    {
+      "slug": "turning-your-aspnet-core-api-into-an-mcp-server",
+      "title": "Turning Your ASP.NET Core API into an MCP Server",
+      "pubDatetime": "2026-12-27T12:00:00Z",
+      "author": "agriffard",
+      "categories": [
+        "Development"
+      ],
+      "tags": [
+        "MCP",
+        "ASP.NET Core",
+        "CSharp",
+        "AI",
+        "Security"
+      ],
+      "description": "Learn what to expose when turning an ASP.NET Core API into an MCP server, which operations to keep private, and how to protect tools with authentication and authorization.",
+      "cover": "og/turning-your-aspnet-core-api-into-an-mcp-server.svg",
+      "readingTime": 7,
+      "draft": false,
+      "featured": false,
+      "path": "content/posts/2026/2026-12-27-turning-your-aspnet-core-api-into-an-mcp-server.md"
+    },
     {
       "slug": "when-to-use-a-union-instead-of-interface-or-inheritance",
       "title": "When to Use a Union Instead of an Interface or Inheritance",
