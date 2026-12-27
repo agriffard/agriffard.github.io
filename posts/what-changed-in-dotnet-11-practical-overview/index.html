@@ -1,23 +1,424 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>What Changed in .NET 11: A Practical Developer Overview — Antoine Griffard</title>
   <meta name="description" content="A practical guide to the .NET 11 runtime, SDK, ASP.NET Core, Blazor, Native AOT, security, and migration changes that matter to application developers." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/what-changed-in-dotnet-11-practical-overview/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
   <meta property="og:title" content="What Changed in .NET 11: A Practical Developer Overview" />
   <meta property="og:description" content="A practical guide to the .NET 11 runtime, SDK, ASP.NET Core, Blazor, Native AOT, security, and migration changes that matter to application developers." />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://antoinegriffard.com/posts/what-changed-in-dotnet-11-practical-overview" />
-  <meta property="og:image" content="https://antoinegriffard.com/og/what-changed-in-dotnet-11-practical-overview.svg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/what-changed-in-dotnet-11-practical-overview/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
   <meta property="og:site_name" content="Antoine Griffard" />
-  <meta name="keywords" content=".NET 11, CSharp, ASP.NET Core, SDK" />
-  <link rel="canonical" href="https://antoinegriffard.com/posts/what-changed-in-dotnet-11-practical-overview" />
-  <script>sessionStorage.setItem('spa-redirect', window.location.pathname); window.location.replace('/');</script>
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
 </head>
 <body>
-  <p>Redirecting to <a href="/">What Changed in .NET 11: A Practical Developer Overview</a>…</p>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>What Changed in .NET 11: A Practical Developer Overview</h1>
+    <p class="post-meta">
+      <time datetime="2026-11-11">11/11/2026</time>
+       · agriffard
+    </p>
+    
+    <div class="post-tags">
+      <a href="/tags/net-11/" class="tag">.NET 11</a><a href="/tags/csharp/" class="tag">CSharp</a><a href="/tags/asp-net-core/" class="tag">ASP.NET Core</a><a href="/tags/sdk/" class="tag">SDK</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#start-with-the-target-framework">Start with the target framework</a></li><li><a href="#runtime-performance-improvements">Runtime performance improvements</a></li><li><a href="#updated-hardware-requirements">Updated hardware requirements</a></li><li><a href="#runtime-async-remains-preview">Runtime Async remains preview</a></li><li><a href="#sdk-and-cli-improvements">SDK and CLI improvements</a></li><li><a href="#aspnet-core-11">ASP.NET Core 11</a></li><li><a href="#openapi-32-is-the-default">OpenAPI 3.2 is the default</a></li><li><a href="#automatic-csrf-protection">Automatic CSRF protection</a></li><li><a href="#signalr-authentication-refresh">SignalR authentication refresh</a></li><li><a href="#blazor-improvements">Blazor improvements</a></li><li><a href="#systemtextjson-changes">System.Text.Json changes</a></li><li><a href="#linq-and-library-additions">LINQ and library additions</a></li><li><a href="#process-execution">Process execution</a></li><li><a href="#diagnostics-and-opentelemetry">Diagnostics and OpenTelemetry</a></li><li><a href="#native-aot-and-containers">Native AOT and containers</a></li><li><a href="#cryptography">Cryptography</a></li><li><a href="#breaking-changes-worth-checking">Breaking changes worth checking</a></li><li><a href="#a-migration-checklist">A migration checklist</a></li><li><a href="#conclusion">Conclusion</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>.NET 11 became generally available on November 10, 2026. It is a standard-term support release with two years of support, so teams can use it in applications but should plan a later migration sooner than they would for an LTS release.</p>
+<p>The release contains more than one category of change. Some features are stable and ready for normal use. Others are experimental or preview, even though the .NET 11 release itself is supported.</p>
+<p>This overview concentrates on changes that affect application code, deployment, and migration.</p>
+<h2 id="start-with-the-target-framework">Start with the target framework</h2>
+<p>The first migration step is normally to update the SDK and target framework:</p>
+<figure class="code code-code" data-language="xml"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">TargetFramework</span><span style="--0:#24292E;--1:#E1E4E8">&gt;net11.0&lt;/</span><span style="--0:#1E7734;--1:#85E89D">TargetFramework</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&lt;TargetFramework&gt;net11.0&lt;/TargetFramework&gt;">Copy</button></figure>
+<p>With <code>global.json</code>, pin an SDK when the repository needs reproducible builds:</p>
+<figure class="code code-code" data-language="json"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;sdk&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;version&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;11.0.100&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;rollForward&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;latestPatch&quot;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="{&#xA;  &quot;sdk&quot;: {&#xA;    &quot;version&quot;: &quot;11.0.100&quot;,&#xA;    &quot;rollForward&quot;: &quot;latestPatch&quot;&#xA;  }&#xA;}">Copy</button></figure>
+<p>Update Microsoft extension, ASP.NET Core, Entity Framework Core, and testing packages to compatible 11.0 releases. Package and framework versions should then be validated as a set, not upgraded piecemeal.</p>
+<p>The main migration sequence is:</p>
+<ol>
+<li>Install and pin .NET 11.</li>
+<li>Retarget projects.</li>
+<li>Update framework-aligned packages.</li>
+<li>Build and test against the new runtime.</li>
+<li>Run representative benchmarks.</li>
+<li>Review breaking changes.</li>
+<li>Validate deployment hosts and containers.</li>
+</ol>
+<p>The official <a href="https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/">.NET 11 release announcement</a> and <a href="https://learn.microsoft.com/dotnet/core/compatibility/11">.NET 11 compatibility index</a> are useful starting points.</p>
+<h2 id="runtime-performance-improvements">Runtime performance improvements</h2>
+<p>The runtime includes JIT improvements in:</p>
+<ul>
+<li>bounds-check elimination;</li>
+<li>devirtualization;</li>
+<li>redundant branch removal;</li>
+<li>constant folding;</li>
+<li>SIMD cost modeling;</li>
+<li><code>Math.BigMul</code> performance.</li>
+</ul>
+<p>Native AOT also benefits from improved interface dispatch and shared helpers that reduce generated call-site code.</p>
+<p>These changes can improve real applications, but they do not guarantee a measurable gain. Compare before and after with representative workloads:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Baseline p95: 84 ms</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">.NET 11 p95: 79 ms</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Memory: similar</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Result: modest improvement</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Baseline p95: 84 ms&#xA;.NET 11 p95: 79 ms&#xA;Memory: similar&#xA;Result: modest improvement">Copy</button></figure>
+<p>Do not migrate a production environment based only on microbenchmarks. Measure the application's endpoints, serialization, database access, startup, memory, and p95 or p99 latency.</p>
+<p>The <a href="https://learn.microsoft.com/dotnet/core/whats-new/dotnet-11/runtime">.NET 11 runtime overview</a> documents the runtime changes and hardware requirements.</p>
+<h2 id="updated-hardware-requirements">Updated hardware requirements</h2>
+<p>.NET 11 raises the minimum x86/x64 requirement to x86-64-v2. Windows Arm64 deployments require Arm64 LSE support.</p>
+<p>ReadyToRun-style deployment targets can require hardware beyond the minimum runtime baseline. This matters for:</p>
+<ul>
+<li>older virtual machines;</li>
+<li>development images;</li>
+<li>container hosts;</li>
+<li>build agents;</li>
+<li>cloud autoscaling groups.</li>
+</ul>
+<p>Before deploying, verify the CPU feature set for the actual image and host. A container using a compatible SDK does not guarantee that every deployment node can execute the published runtime.</p>
+<h2 id="runtime-async-remains-preview">Runtime Async remains preview</h2>
+<p>.NET 11 includes Runtime Async work for applications that need to reduce managed async overhead and improve live execution stacks.</p>
+<p>Runtime Async is opt-in:</p>
+<figure class="code code-code" data-language="xml"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">PropertyGroup</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">Features</span><span style="--0:#24292E;--1:#E1E4E8">&gt;runtime-async=on&lt;/</span><span style="--0:#1E7734;--1:#85E89D">Features</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">PropertyGroup</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&lt;PropertyGroup&gt;&#xA;  &lt;Features&gt;runtime-async=on&lt;/Features&gt;&#xA;&lt;/PropertyGroup&gt;">Copy</button></figure>
+<p>It can be disabled explicitly:</p>
+<figure class="code code-code" data-language="xml"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">PropertyGroup</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">UseRuntimeAsync</span><span style="--0:#24292E;--1:#E1E4E8">&gt;false&lt;/</span><span style="--0:#1E7734;--1:#85E89D">UseRuntimeAsync</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">PropertyGroup</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&lt;PropertyGroup&gt;&#xA;  &lt;UseRuntimeAsync&gt;false&lt;/UseRuntimeAsync&gt;&#xA;&lt;/PropertyGroup&gt;">Copy</button></figure>
+<p>The feature remained preview in the November 11 timeframe. It should not be enabled in an application library without compatibility testing in the hosting application.</p>
+<p>Test debugger stacks, exception handling, cancellation, third-party async APIs, source-link tooling, and profiler integration. Async behavior that passes unit tests can still fail to integrate correctly with deployment diagnostics.</p>
+<h2 id="sdk-and-cli-improvements">SDK and CLI improvements</h2>
+<p>The .NET 11 SDK adds several practical workflow improvements.</p>
+<p>File-based applications support additional includes and references:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">#:</span><span style="--0:#BF3441;--1:#F97583">include</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">helpers.cs</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">#:</span><span style="--0:#BF3441;--1:#F97583">include</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">./libs/MyLibrary.dll</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="#:include helpers.cs&#xA;#:include ./libs/MyLibrary.dll">Copy</button></figure>
+<p>Environment variables can be supplied directly:</p>
+<figure class="code code-terminal" data-language="bash"><figcaption class="code-title"></figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">run</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">-e</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">ASPNETCORE_ENVIRONMENT=Development</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">-e</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">LOG_LEVEL=Debug</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="dotnet run -e ASPNETCORE_ENVIRONMENT=Development -e LOG_LEVEL=Debug">Copy</button></figure>
+<p>Solution filter support is useful in larger repositories:</p>
+<figure class="code code-terminal" data-language="bash"><figcaption class="code-title"></figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">slnf</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--parent-solution</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">MySolution.slnx</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--name</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Tests</span></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">sln</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Tests.slnf</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">add</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">tests/Tests/Tests.csproj</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="dotnet new slnf --parent-solution MySolution.slnx --name Tests&#xA;dotnet sln Tests.slnf add tests/Tests/Tests.csproj">Copy</button></figure>
+<p>The SDK also contains native hosting improvements and an MSBuild server to reduce repeated startup overhead. These behaviors can be disabled for troubleshooting:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">DOTNET_CLI_ENABLEAOT=false</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">DOTNET_CLI_USE_MSBUILD_SERVER=false</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">MSBUILDUSESERVER=0</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="DOTNET_CLI_ENABLEAOT=false&#xA;DOTNET_CLI_USE_MSBUILD_SERVER=false&#xA;MSBUILDUSESERVER=0">Copy</button></figure>
+<p>Microsoft.Testing.Platform users gain run-level controls such as test timeouts and failed-test limits:</p>
+<figure class="code code-terminal" data-language="bash"><figcaption class="code-title"></figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">test</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--timeout</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">90s</span></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">test</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--maximum-failed-tests</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">5</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="dotnet test --timeout 90s&#xA;dotnet test --maximum-failed-tests 5">Copy</button></figure>
+<p>These options are MTP-specific. Do not assume that every VSTest-only argument is supported.</p>
+<p>The <a href="https://learn.microsoft.com/dotnet/core/whats-new/dotnet-11/sdk">.NET 11 SDK release notes</a> cover these additions and the expected CLI behavior.</p>
+<h2 id="aspnet-core-11">ASP.NET Core 11</h2>
+<p>ASP.NET Core 11 adds async validation for Minimal APIs and Blazor forms.</p>
+<p>The framework can now coordinate validation implementations that use asynchronous dependencies:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.</span><span style="--0:#6F42C1;--1:#B392F0">MapPost</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;/accounts&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">async</span><span style="--0:#24292E;--1:#E1E4E8"> (</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">AccountRequest account,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">IAccountValidator validator) =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var result </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> validator.</span><span style="--0:#6F42C1;--1:#B392F0">ValidateAsync</span><span style="--0:#24292E;--1:#E1E4E8">(account);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">return result.IsValid</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">?</span><span style="--0:#24292E;--1:#E1E4E8"> Results.</span><span style="--0:#6F42C1;--1:#B392F0">Ok</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> Results.</span><span style="--0:#6F42C1;--1:#B392F0">ValidationProblem</span><span style="--0:#24292E;--1:#E1E4E8">(result.Errors);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="app.MapPost(&quot;/accounts&quot;, async (&#xA;    AccountRequest account,&#xA;    IAccountValidator validator) =&gt;&#xA;{&#xA;    var result = await validator.ValidateAsync(account);&#xA;&#xA;    return result.IsValid&#xA;        ? Results.Ok()&#xA;        : Results.ValidationProblem(result.Errors);&#xA;});">Copy</button></figure>
+<p>The exact API available for the implementation should be verified against the <a href="https://learn.microsoft.com/aspnet/core/release-notes/aspnetcore-11">.NET 11 ASP.NET Core release notes</a>.</p>
+<h2 id="openapi-32-is-the-default">OpenAPI 3.2 is the default</h2>
+<p>ASP.NET Core 11 defaults OpenAPI generation to OpenAPI 3.2.</p>
+<p>Applications that require 3.1 must explicitly select it. <code>Microsoft.OpenApi</code> moved to a 3.x API in the ecosystem, so custom transformers and package integrations may require migration.</p>
+<p>A service should verify:</p>
+<ul>
+<li>generated document shape;</li>
+<li>SDK compatibility;</li>
+<li>transformer behavior;</li>
+<li>client generation;</li>
+<li>existing JSON examples;</li>
+<li>API metadata annotations.</li>
+</ul>
+<p>Do not assume that a generated document is compatible simply because the application builds.</p>
+<p>The <a href="https://learn.microsoft.com/aspnet/core/migration/100-to-110">.NET 11 ASP.NET Core migration guide</a> documents the OpenAPI and security migrations.</p>
+<h2 id="automatic-csrf-protection">Automatic CSRF protection</h2>
+<p>ASP.NET Core 11 expands automatic CSRF protection for eligible endpoints.</p>
+<p>Form-bound endpoints and Blazor Server-Side Rendering endpoints can receive protection automatically. JSON endpoints continue to require a protection review appropriate to their authentication model.</p>
+<p>Applications with custom antiforgery configuration should test:</p>
+<ul>
+<li>form submissions;</li>
+<li>antiforgery token rendering;</li>
+<li>AJAX requests;</li>
+<li>Blazor SSR components;</li>
+<li>redirect and error flows;</li>
+<li>reverse-proxy header handling.</li>
+</ul>
+<p>Do not disable automatic protection solely to make existing tests pass. Update the request and test environment to match the protected application.</p>
+<h2 id="signalr-authentication-refresh">SignalR authentication refresh</h2>
+<p>SignalR can now refresh authentication without reconnecting.</p>
+<p>This is useful for Blazor Server applications that need to react to an updated claims principal or token state. It also means an application may change authorization without replacing the entire connection.</p>
+<p>Review:</p>
+<ul>
+<li>token lifetime;</li>
+<li>claims refresh frequency;</li>
+<li>authorization on hub methods;</li>
+<li>circuit state;</li>
+<li>disconnected and reconnected users.</li>
+</ul>
+<p>Refreshing the claims does not remove the need to authorize each operation.</p>
+<h2 id="blazor-improvements">Blazor improvements</h2>
+<p>Blazor 11 adds several useful features:</p>
+<ul>
+<li>virtualized lists gain <code>InitialItemIndex</code> and <code>ScrollToItemAsync</code>;</li>
+<li>rendered component subtrees can use <code>CacheView</code>;</li>
+<li>temporary/session data can persist across navigation;</li>
+<li>inactive server circuits can be paused with an opt-in package;</li>
+<li>static SSR gains client-side validation.</li>
+</ul>
+<p>The virtualized API is useful for retaining a scroll position:</p>
+<figure class="code code-code" data-language="razor"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">Virtualize</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">TItem</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Product&quot;</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#6F42C1;--1:#B392F0">Items</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;</span><span style="--0:#BF3441;--1:#F97583">@</span><span style="--0:#24292E;--1:#E1E4E8">Products</span><span style="--0:#032F62;--1:#9ECBFF">&quot;</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#6F42C1;--1:#B392F0">InitialItemIndex</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;500&quot;</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#6F42C1;--1:#B392F0">@ref</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;_list&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> /&gt;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&lt;Virtualize TItem=&quot;Product&quot;&#xA;            Items=&quot;@Products&quot;&#xA;            InitialItemIndex=&quot;500&quot;&#xA;            @ref=&quot;_list&quot; /&gt;">Copy</button></figure>
+<p>Blazor Server circuit pausing should be tested for large shared applications. The feature is opt-in and requires <code>Microsoft.AspNetCore.Components.Server.AutoPause</code>.</p>
+<p>Blazor AI components remain preview or experimental. They should not be treated as stable framework contracts in a production application.</p>
+<h2 id="systemtextjson-changes">System.Text.Json changes</h2>
+<p>.NET 11 expands <code>System.Text.Json</code> support for union types, streaming, polymorphism, and generic APIs.</p>
+<p>Union values serialize as their active value instead of a wrapper:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">union</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">LookupResult</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">Product</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">NotFound</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">JsonSerializer.</span><span style="--0:#6F42C1;--1:#B392F0">Serialize</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">LookupResult</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(result);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public union LookupResult(Product, NotFound);&#xA;&#xA;JsonSerializer.Serialize&lt;LookupResult&gt;(result);">Copy</button></figure>
+<p>Ambiguous JSON cases require a documented classifier rather than relying on shape alone.</p>
+<p>Async enumerable serialization can emit JSON Lines:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> JsonSerializer.</span><span style="--0:#6F42C1;--1:#B392F0">SerializeAsyncEnumerable</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">stream,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">events,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">topLevelValues</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="await JsonSerializer.SerializeAsyncEnumerable(&#xA;    stream,&#xA;    events,&#xA;    topLevelValues: true);">Copy</button></figure>
+<p>The default remains a JSON array. JSON Lines use newline-delimited compact values and need a compatible reader or API contract.</p>
+<p>F# discriminated unions also gain reflection support, but source generation, trimming, and Native AOT support remain limitations.</p>
+<p>See the <a href="https://learn.microsoft.com/dotnet/core/whats-new/dotnet-11/libraries">.NET 11 library overview</a> for the complete JSON and library change list.</p>
+<h2 id="linq-and-library-additions">LINQ and library additions</h2>
+<p>.NET 11 adds <code>LeftJoin</code>, <code>RightJoin</code>, and <code>FullJoin</code> to LINQ:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">var</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">items</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> customers.</span><span style="--0:#6F42C1;--1:#B392F0">FullJoin</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">orders,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">customer</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> customer.Id,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">order</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> order.CustomerId,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">customer</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">order</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">customer,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">order</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="var items = customers.FullJoin(&#xA;    orders,&#xA;    customer =&gt; customer.Id,&#xA;    order =&gt; order.CustomerId,&#xA;    (customer, order) =&gt; new&#xA;    {&#xA;        customer,&#xA;        order&#xA;    });">Copy</button></figure>
+<p>Other new APIs include:</p>
+<ul>
+<li>Zstandard compression;</li>
+<li>additional memory stream adapters;</li>
+<li>process execution helpers;</li>
+<li>generic numeric generation;</li>
+<li>generic and open converter support;</li>
+<li>decimal and complex numeric types;</li>
+<li>reusable JSON writer state.</li>
+</ul>
+<p>These APIs are convenient, but each needs a compatibility and package-policy check before replacing established application abstractions.</p>
+<h2 id="process-execution">Process execution</h2>
+<p>.NET 11 simplifies process execution and text capture:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">ProcessTextOutput</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">result</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> Process.</span><span style="--0:#6F42C1;--1:#B392F0">RunAndCaptureTextAsync</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#032F62;--1:#9ECBFF">&quot;git&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#032F62;--1:#9ECBFF">&quot;status&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;--porcelain&quot;</span><span style="--0:#24292E;--1:#E1E4E8">]);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Console.</span><span style="--0:#6F42C1;--1:#B392F0">WriteLine</span><span style="--0:#24292E;--1:#E1E4E8">(result.StandardOutput);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Console.</span><span style="--0:#6F42C1;--1:#B392F0">WriteLine</span><span style="--0:#24292E;--1:#E1E4E8">(result.ExitStatus.ExitCode);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="ProcessTextOutput result =&#xA;    await Process.RunAndCaptureTextAsync(&#xA;        &quot;git&quot;,&#xA;        [&quot;status&quot;, &quot;--porcelain&quot;]);&#xA;&#xA;Console.WriteLine(result.StandardOutput);&#xA;Console.WriteLine(result.ExitStatus.ExitCode);">Copy</button></figure>
+<p>This API should not be used for shell interpretation or arbitrary user-supplied commands. Argument injection and platform differences still require explicit validation.</p>
+<h2 id="diagnostics-and-opentelemetry">Diagnostics and OpenTelemetry</h2>
+<p>Linux and macOS gain in-process crash-report logging. It can be enabled with:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">DOTNET_EnableCrashReport=1</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">DOTNET_EnableCrashReportOnly=1</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="DOTNET_EnableCrashReport=1&#xA;DOTNET_EnableCrashReportOnly=1">Copy</button></figure>
+<p>ASP.NET Core also emits OpenTelemetry HTTP semantic-convention tags by default. Existing observability configuration should be checked for duplicate spans or attributes.</p>
+<p><code>MemoryCache</code> can expose OpenTelemetry metrics when statistics tracking is enabled. Enable the feature deliberately in applications that need cache observability.</p>
+<p>These additions improve diagnosis, but crash reports and telemetry can contain sensitive process or request data. Review retention and redaction policies.</p>
+<h2 id="native-aot-and-containers">Native AOT and containers</h2>
+<p>Native AOT remains a deliberate application deployment choice.</p>
+<p>For an AOT application:</p>
+<figure class="code code-code" data-language="xml"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">PropertyGroup</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">PublishAot</span><span style="--0:#24292E;--1:#E1E4E8">&gt;true&lt;/</span><span style="--0:#1E7734;--1:#85E89D">PublishAot</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">UseOptimizedPublish</span><span style="--0:#24292E;--1:#E1E4E8">&gt;true&lt;/</span><span style="--0:#1E7734;--1:#85E89D">UseOptimizedPublish</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">PropertyGroup</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&lt;PropertyGroup&gt;&#xA;  &lt;PublishAot&gt;true&lt;/PublishAot&gt;&#xA;  &lt;UseOptimizedPublish&gt;true&lt;/UseOptimizedPublish&gt;&#xA;&lt;/PropertyGroup&gt;">Copy</button></figure>
+<p>Validate trimming, reflection, serialization, dependency injection, source generation, and native platform dependencies.</p>
+<p>The container publishing workflow gains multi-architecture support and reproducible image metadata.</p>
+<p><code>SOURCE_DATE_EPOCH</code> can make image metadata reproducible:</p>
+<figure class="code code-terminal" data-language="bash"><figcaption class="code-title"></figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">publish</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">/t:PublishContainer</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">\</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">-p:ContainerRegistry=registry.example.com</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">\</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">-p:SOURCE_DATE_EPOCH=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;$(</span><span style="--0:#6F42C1;--1:#B392F0">git</span><span style="--0:#032F62;--1:#9ECBFF"> log </span><span style="--0:#005CC5;--1:#79B8FF">-1</span><span style="--0:#032F62;--1:#9ECBFF"> </span><span style="--0:#005CC5;--1:#79B8FF">--pretty=%ct</span><span style="--0:#032F62;--1:#9ECBFF">)&quot;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="dotnet publish /t:PublishContainer \&#xA;  -p:ContainerRegistry=registry.example.com \&#xA;  -p:SOURCE_DATE_EPOCH=&quot;$(git log -1 --pretty=%ct)&quot;">Copy</button></figure>
+<p>A reproducible digest is not the only container invariant. Still verify that:</p>
+<ul>
+<li>the base image is controlled;</li>
+<li>architecture-specific dependencies are available;</li>
+<li>secrets are not embedded;</li>
+<li>signing and provenance match the pipeline;</li>
+<li>health and startup behavior are correct.</li>
+</ul>
+<h2 id="cryptography">Cryptography</h2>
+<p>.NET 11 adds stable APIs for X25519 Diffie-Hellman and unpadded AES Key Wrap.</p>
+<p>ML-KEM, HPKE, and caller-driven TLS session APIs remain experimental. They should be isolated behind explicit abstractions and should not be assumed interoperable until the hosting environment and algorithm support are verified.</p>
+<p>TLS certificate behavior also changes. <code>SslStream</code> no longer downloads missing client-certificate intermediates by default. Applications that rely on AIA downloads need to provide the chain explicitly or deliberately configure certificate behavior.</p>
+<p>Review certificate renewal and chain validation in the staging environment, not only in unit tests.</p>
+<h2 id="breaking-changes-worth-checking">Breaking changes worth checking</h2>
+<p>Before upgrading, review at least:</p>
+<ul>
+<li>OpenAPI 3.2 defaults;</li>
+<li><code>Microsoft.OpenApi</code> 3.x APIs;</li>
+<li>ASP.NET Core automatic CSRF protection;</li>
+<li>SignalR and circuit behavior;</li>
+<li>TLS client-certificate intermediates;</li>
+<li>ZIP CRC validation;</li>
+<li>Unix mutex scope;</li>
+<li>C# 15 union type support;</li>
+<li>package and analyzer compatibility;</li>
+<li>test runner arguments;</li>
+<li>container publishing behavior.</li>
+</ul>
+<p>Run the <a href="https://learn.microsoft.com/dotnet/core/compatibility/11">.NET 11 compatibility list</a> and the <a href="https://learn.microsoft.com/aspnet/core/breaking-changes/11/overview">ASP.NET Core 11 breaking changes</a> in addition to your normal test suite.</p>
+<h2 id="a-migration-checklist">A migration checklist</h2>
+<p>Use this before a production upgrade:</p>
+<ul>
+<li>Update <code>global.json</code> and project target frameworks.</li>
+<li>Update framework-aligned NuGet packages.</li>
+<li>Remove preview flags unless a preview feature is intentional.</li>
+<li>Build in Release mode.</li>
+<li>Run all unit and integration tests.</li>
+<li>Generate and validate OpenAPI documents.</li>
+<li>Review antiforgery behavior.</li>
+<li>Validate Blazor Server and WebAssembly startup.</li>
+<li>Test TLS certificate chains.</li>
+<li>Benchmark representative workloads.</li>
+<li>Test Native AOT or trimming separately.</li>
+<li>Verify container CPU and architecture support.</li>
+<li>Review telemetry and crash reporting.</li>
+<li>Deploy in a controlled rollout.</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>.NET 11 is a broader platform upgrade than a collection of isolated APIs. It adds runtime performance, new SDK workflows, ASP.NET Core and Blazor capabilities, serialization improvements, container support, and cryptography APIs.</p>
+<p>The practical value comes from identifying the few features that affect a specific application and testing the rest as compatibility boundaries.</p>
+<p>Start with a normal .NET 11 retarget, run the application on real infrastructure, and upgrade preview capabilities separately. A migration should be proven through builds, integration tests, operational measurements, and a rollback plan—not by changing one target framework line and assuming success.</p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
 </body>
 </html>

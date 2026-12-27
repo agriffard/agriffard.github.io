@@ -1,23 +1,174 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Information theory, Claude Shannon, and why Anthropic chose the name Claude — Antoine Griffard</title>
   <meta name="description" content="An introduction to information theory, the pioneering work of Claude Shannon, and the likely reason why Anthropic named its AI assistant Claude." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/information-theory-claude-shannon/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
   <meta property="og:title" content="Information theory, Claude Shannon, and why Anthropic chose the name Claude" />
   <meta property="og:description" content="An introduction to information theory, the pioneering work of Claude Shannon, and the likely reason why Anthropic named its AI assistant Claude." />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://antoinegriffard.com/posts/information-theory-claude-shannon" />
-  <meta property="og:image" content="https://antoinegriffard.com/og/information-theory-claude-shannon.svg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/information-theory-claude-shannon/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
   <meta property="og:site_name" content="Antoine Griffard" />
-  <meta name="keywords" content="ai, information-theory, claude-shannon, anthropic" />
-  <link rel="canonical" href="https://antoinegriffard.com/posts/information-theory-claude-shannon" />
-  <script>sessionStorage.setItem('spa-redirect', window.location.pathname); window.location.replace('/');</script>
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
 </head>
 <body>
-  <p>Redirecting to <a href="/">Information theory, Claude Shannon, and why Anthropic chose the name Claude</a>…</p>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>Information theory, Claude Shannon, and why Anthropic chose the name Claude</h1>
+    <p class="post-meta">
+      <time datetime="2026-02-02">02/02/2026</time>
+       · agriffard
+    </p>
+    
+    <div class="post-tags">
+      <a href="/tags/ai/" class="tag">AI</a><a href="/tags/information-theory/" class="tag">information-theory</a><a href="/tags/claude-shannon/" class="tag">claude-shannon</a><a href="/tags/anthropic/" class="tag">anthropic</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#who-was-claude-shannon">Who was Claude Shannon?</a></li><li><a href="#what-is-information-theory">What is information theory?</a><ul><li><a href="#the-bit">The bit</a></li><li><a href="#entropy">Entropy</a></li><li><a href="#channel-capacity">Channel capacity</a></li></ul></li><li><a href="#why-does-this-matter-for-ai">Why does this matter for AI?</a></li><li><a href="#so-why-did-anthropic-choose-the-name-claude">So why did Anthropic choose the name Claude?</a></li><li><a href="#conclusion">Conclusion</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>If you have ever compressed a file, streamed a video, or chatted with an AI assistant, you have benefited from <strong>information theory</strong>. This mathematical framework, born in 1948, underpins virtually all of modern digital communication. And its creator, <strong>Claude Shannon</strong>, is very likely the reason Anthropic's AI assistant is called <em>Claude</em>.</p>
+<h2 id="who-was-claude-shannon">Who was Claude Shannon?</h2>
+<p>Claude Elwood Shannon (1916-2001) was an American mathematician and electrical engineer, often called the <strong>father of information theory</strong>. Two of his contributions changed the world:</p>
+<ul>
+<li>In his 1937 master's thesis at MIT, he showed that <strong>Boolean algebra could be implemented with electrical circuits</strong>, laying the theoretical foundation of digital computers.</li>
+<li>In 1948, while at Bell Labs, he published <em>A Mathematical Theory of Communication</em>, the paper that single-handedly created information theory.</li>
+</ul>
+<h2 id="what-is-information-theory">What is information theory?</h2>
+<p>Information theory answers a deceptively simple question: <strong>how do you measure information?</strong></p>
+<h3 id="the-bit">The bit</h3>
+<p>Shannon introduced the <strong>bit</strong> (binary digit) as the fundamental unit of information. One bit is the amount of information needed to answer a single yes/no question with equal probabilities.</p>
+<h3 id="entropy">Entropy</h3>
+<p>Shannon defined the <strong>entropy</strong> of a source as the average amount of information it produces:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">H(X) = -Σ p(x) · log₂ p(x)</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="H(X) = -Σ p(x) · log₂ p(x)">Copy</button></figure>
+<p>Intuitively:</p>
+<ul>
+<li>A <strong>predictable</strong> message (a coin that always lands on heads) carries <strong>little information</strong>: low entropy.</li>
+<li>An <strong>unpredictable</strong> message (a fair coin flip) carries <strong>more information</strong>: high entropy.</li>
+</ul>
+<p>Entropy sets the theoretical limit of <strong>lossless compression</strong>: you cannot compress data below its entropy without losing information. ZIP, PNG, and FLAC all live under this law.</p>
+<h3 id="channel-capacity">Channel capacity</h3>
+<p>Shannon also proved that every noisy communication channel has a <strong>capacity</strong>: a maximum rate at which information can be transmitted with an arbitrarily small error probability. Error-correcting codes (used in Wi-Fi, 4G/5G, CDs, and deep-space probes) exist because Shannon proved they were possible.</p>
+<h2 id="why-does-this-matter-for-ai">Why does this matter for AI?</h2>
+<p>Information theory is deeply connected to modern machine learning:</p>
+<ul>
+<li><strong>Cross-entropy</strong> is the standard loss function used to train language models.</li>
+<li><strong>Perplexity</strong>, the classic metric for evaluating language models, is directly derived from Shannon entropy.</li>
+<li>Shannon himself experimented in 1951 with <strong>predicting the next letter in English text</strong>, estimating the entropy of the English language. Predicting the next token is exactly what large language models do today.</li>
+</ul>
+<p>In a very real sense, LLMs are the descendants of Shannon's experiments.</p>
+<h2 id="so-why-did-anthropic-choose-the-name-claude">So why did Anthropic choose the name Claude?</h2>
+<p>Anthropic has never given a single official explanation, but the most widely accepted one is a <strong>tribute to Claude Shannon</strong>. It makes sense:</p>
+<ul>
+<li>Shannon founded the theory that makes language modeling possible.</li>
+<li>His next-letter prediction experiments prefigure the core mechanism of LLMs.</li>
+<li>Naming an AI after the father of information theory is a fitting homage.</li>
+</ul>
+<p>Anthropic's co-founders have also joked that Claude is simply a <strong>friendly, human name</strong>, which aligns with their goal of building a helpful, harmless, and honest assistant. Both explanations probably coexist: a warm human name that doubles as a nod to a scientific giant.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Claude Shannon gave us the bit, entropy, and channel capacity: the mathematical bedrock of the digital age. Seventy-five years later, an AI assistant bearing his first name predicts tokens using loss functions built on his equations. Few tributes are more appropriate.</p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
 </body>
 </html>

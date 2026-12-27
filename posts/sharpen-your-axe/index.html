@@ -1,23 +1,250 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AI &amp; Development: Sharpen your axe before coding — Antoine Griffard</title>
   <meta name="description" content="&quot;Give me six hours to chop down a tree and I will spend the first four sharpening the axe.&quot; In the age of AI agents, the time spent thinking, framing and detailing what you actually want has become the real productivity lever." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/sharpen-your-axe/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
   <meta property="og:title" content="AI &amp; Development: Sharpen your axe before coding" />
   <meta property="og:description" content="&quot;Give me six hours to chop down a tree and I will spend the first four sharpening the axe.&quot; In the age of AI agents, the time spent thinking, framing and detailing what you actually want has become the real productivity lever." />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://antoinegriffard.com/posts/sharpen-your-axe" />
-  <meta property="og:image" content="https://antoinegriffard.com/og/sharpen-your-axe.svg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/sharpen-your-axe/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
   <meta property="og:site_name" content="Antoine Griffard" />
-  <meta name="keywords" content="AI, Agents" />
-  <link rel="canonical" href="https://antoinegriffard.com/posts/sharpen-your-axe" />
-  <script>sessionStorage.setItem('spa-redirect', window.location.pathname); window.location.replace('/');</script>
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
 </head>
 <body>
-  <p>Redirecting to <a href="/">AI &amp; Development: Sharpen your axe before coding</a>…</p>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>AI &amp; Development: Sharpen your axe before coding</h1>
+    <p class="post-meta">
+      <time datetime="2026-03-25">25/03/2026</time>
+       · agriffard
+    </p>
+    
+    <div class="post-tags">
+      <a href="/tags/ai/" class="tag">AI</a><a href="/tags/agents/" class="tag">Agents</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#the-trap-of-the-immediate-prompt">The trap of the immediate prompt</a></li><li><a href="#sharpening-the-axe-the-invisible-work">Sharpening the axe: the invisible work</a><ul><li><a href="#1-clarify-the-intent--the-why">1. Clarify the intent — The &quot;Why&quot;</a></li><li><a href="#2-define-the-expected-outcome--the-what">2. Define the expected outcome — The &quot;What&quot;</a></li><li><a href="#3-provide-context--the-where-and-how">3. Provide context — The &quot;Where&quot; and &quot;How&quot;</a></li><li><a href="#4-define-the-roles--the-who-does-what">4. Define the roles — The &quot;Who does what&quot;</a></li></ul></li><li><a href="#a-good-prompt-is-a-creative-brief">A good prompt is a creative brief</a></li><li><a href="#the-two-thirds-rule">The two-thirds rule</a></li><li><a href="#how-ai-changes-the-equation">How AI changes the equation</a></li><li><a href="#the-anti-pattern-the-dull-axe">The anti-pattern: the dull axe</a></li><li><a href="#conclusion">Conclusion</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p><em>&quot;Give me six hours to chop down a tree and I will spend the first four sharpening the axe.&quot;</em></p>
+<p>This well-known proverb has never been more relevant than today, in the context of AI-assisted development.</p>
+<p>When working with an AI agent to write code, <strong>the natural instinct is to dive in</strong>: open the terminal, type a prompt, and wait for the agent to produce something. It's tempting. It's fast. And it's almost always a mistake.</p>
+<h2 id="the-trap-of-the-immediate-prompt">The trap of the immediate prompt</h2>
+<p>Say you need to build an email notification feature in an existing application. The reflex:</p>
+<figure class="code code-code" data-language=""><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">&gt; &quot;Create an email notification system&quot;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&gt; &quot;Create an email notification system&quot;">Copy</button></figure>
+<p>The agent will produce code. Probably functional. Probably generic. And probably not what you actually wanted. You'll then correct, re-specify, re-generate, correct again. After six iterations, you'll have spent more time course-correcting than it would have taken to frame the requirement properly from the start.</p>
+<p>That's chopping at the tree with a dull axe. You swing hard, you exhaust yourself, and the tree falls in the wrong direction.</p>
+<h2 id="sharpening-the-axe-the-invisible-work">Sharpening the axe: the invisible work</h2>
+<p>Sharpening the axe, in the AI context, is <strong>all the thinking that happens before the first prompt</strong>. It's the time you spend asking yourself the right questions before asking anything from the agent.</p>
+<h3 id="1-clarify-the-intent--the-why">1. Clarify the intent — The &quot;Why&quot;</h3>
+<p>Before describing <em>what you want</em>, you need to know <em>why you want it</em>. What problem are you solving? For whom? In what context?</p>
+<p>An AI agent doesn't know your business. It doesn't know that notifications must comply with GDPR, that your users are in Europe and emails should be sent in local time, or that the marketing team needs to track open rates.</p>
+<p><strong>This clarification work is human, and it is irreplaceable.</strong></p>
+<h3 id="2-define-the-expected-outcome--the-what">2. Define the expected outcome — The &quot;What&quot;</h3>
+<p>What do you expect concretely? Not in terms of code, but in terms of behavior:</p>
+<ul>
+<li>What types of notifications?</li>
+<li>What data is available for the template?</li>
+<li>What error cases should be handled?</li>
+<li>What are the success criteria?</li>
+</ul>
+<p>The more precise the expected outcome, the more likely the agent will hit the target on the first try. You don't sharpen the axe for fun — you sharpen it so that every swing counts.</p>
+<h3 id="3-provide-context--the-where-and-how">3. Provide context — The &quot;Where&quot; and &quot;How&quot;</h3>
+<p>The agent doesn't know your project. You need to provide:</p>
+<ul>
+<li><strong>The existing architecture</strong>: &quot;We use a layered architecture with a service layer and repository pattern.&quot;</li>
+<li><strong>The conventions</strong>: &quot;Services go in <code>/Services</code>, interfaces in <code>/Contracts</code>, configurations in <code>/Options</code>.&quot;</li>
+<li><strong>The technical constraints</strong>: &quot;.NET 10, no external NuGet dependency for SMTP.&quot;</li>
+<li><strong>The examples</strong>: &quot;Follow the same structure as <code>UserService.cs</code>.&quot;</li>
+</ul>
+<p>It's like giving a map of the forest to the lumberjack: they'll know where to strike and which way the tree should fall.</p>
+<h3 id="4-define-the-roles--the-who-does-what">4. Define the roles — The &quot;Who does what&quot;</h3>
+<p>Here's the often-overlooked key: <strong>decide in advance what you delegate and what you keep</strong>.</p>
+<p>| Decision | Human | Agent |
+|----------|-------|-------|
+| Overall architecture | <strong>Yes</strong> | No |
+| Implementation pattern | Case by case | Can suggest |
+| Class and method naming | <strong>Yes</strong> or validate | Can suggest |
+| Writing the code | Supervise | <strong>Yes</strong> |
+| Unit tests | Define the cases | <strong>Yes</strong> |
+| Library choices | <strong>Yes</strong> | No |</p>
+<p>If you have a clear vision of the result, guide the agent precisely. If you're exploring, let it suggest technical choices — but always define the boundaries.</p>
+<h2 id="a-good-prompt-is-a-creative-brief">A good prompt is a creative brief</h2>
+<p>In practice, a good prompt for an AI agent looks a lot like a <strong>creative brief</strong> you'd give to a skilled contractor who doesn't know your project:</p>
+<figure class="code code-code" data-language=""><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Context:</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">E-commerce application in .NET 10 with a service/repository architecture.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Orders are managed through OrderService (see OrderService.cs).</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Emails are sent via an SmtpClient injected as IEmailSender.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Need:</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">When an order transitions to &quot;Shipped&quot; status, send a confirmation</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">email to the customer with the tracking number.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Constraints:</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Follow the existing event handling pattern in the project.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Email template is HTML, stored in /Templates/Emails/.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Retry with exponential backoff (max 3 attempts).</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Log every attempt and every failure.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Expected output:</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- An event handler for the OrderShippedEvent.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- An HTML template for the confirmation email.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Associated unit tests.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Do not:</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Do not modify the existing order flow.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Do not add any NuGet dependency.</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Context:&#xA;E-commerce application in .NET 10 with a service/repository architecture.&#xA;Orders are managed through OrderService (see OrderService.cs).&#xA;Emails are sent via an SmtpClient injected as IEmailSender.&#xA;&#xA;Need:&#xA;When an order transitions to &quot;Shipped&quot; status, send a confirmation&#xA;email to the customer with the tracking number.&#xA;&#xA;Constraints:&#xA;- Follow the existing event handling pattern in the project.&#xA;- Email template is HTML, stored in /Templates/Emails/.&#xA;- Retry with exponential backoff (max 3 attempts).&#xA;- Log every attempt and every failure.&#xA;&#xA;Expected output:&#xA;- An event handler for the OrderShippedEvent.&#xA;- An HTML template for the confirmation email.&#xA;- Associated unit tests.&#xA;&#xA;Do not:&#xA;- Do not modify the existing order flow.&#xA;- Do not add any NuGet dependency.">Copy</button></figure>
+<p>This prompt takes five minutes to write. But it saves thirty minutes of corrections and back-and-forth. <strong>Four hours of sharpening, two hours of clean cutting.</strong></p>
+<h2 id="the-two-thirds-rule">The two-thirds rule</h2>
+<p>Through experience, I've arrived at a simple rule:</p>
+<blockquote>
+<p><strong>Spend at least two-thirds of your time preparing, one-third executing.</strong></p>
+</blockquote>
+<p>Concretely, for a one-hour feature:</p>
+<p>| Phase | Time | Activity |
+|-------|------|----------|
+| <strong>Thinking</strong> | 20 min | Understand the need, explore the existing code, identify impacts |
+| <strong>Formulating</strong> | 15 min | Write the prompt with context, constraints, examples, expected output |
+| <strong>Executing</strong> | 15 min | Run the agent, review the code, adjust if needed |
+| <strong>Validating</strong> | 10 min | Verify tests, consistency, integrate |</p>
+<p>The temptation is to jump straight to execution. But every minute invested upstream saves three downstream. The agent isn't smarter when you give it a good prompt — it's simply <strong>better directed</strong>.</p>
+<h2 id="how-ai-changes-the-equation">How AI changes the equation</h2>
+<p>Before AI agents, a developer's time breakdown looked something like this:</p>
+<figure class="code code-code" data-language=""><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Thinking : 20%  |::::</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Writing  : 60%  |::::::::::::</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Debugging: 20%  |::::</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Thinking : 20%  |::::&#xA;Writing  : 60%  |::::::::::::&#xA;Debugging: 20%  |::::">Copy</button></figure>
+<p>With AI agents, it should look like this:</p>
+<figure class="code code-code" data-language=""><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Thinking   : 50%  |::::::::::</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Formulating: 15%  |:::</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Supervising: 25%  |:::::</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Validating : 10%  |::</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Thinking   : 50%  |::::::::::&#xA;Formulating: 15%  |:::&#xA;Supervising: 25%  |:::::&#xA;Validating : 10%  |::">Copy</button></figure>
+<p>Pure writing time <strong>nearly disappears</strong>. It's absorbed by the agent. But this freed-up time shouldn't be wasted chaining sloppy prompts. It should be <strong>reinvested in thinking</strong>.</p>
+<p>This is a fundamental shift in posture. The developer who works with AI no longer types code — they <strong>think code</strong>. And like all thinking work, the quality of the result depends directly on the time you dedicate to it.</p>
+<h2 id="the-anti-pattern-the-dull-axe">The anti-pattern: the dull axe</h2>
+<p>You can spot a developer who doesn't sharpen their axe by these symptoms:</p>
+<ul>
+<li><strong>Vague prompts</strong>: &quot;Do something to manage users.&quot;</li>
+<li><strong>Correction loops</strong>: five iterations to arrive at what a single well-crafted prompt would have produced.</li>
+<li><strong>Frustration</strong>: &quot;The AI doesn't understand anything&quot; — when really, the brief is incomplete.</li>
+<li><strong>Loss of control</strong>: generated code piles up and nobody understands the whole picture.</li>
+<li><strong>Wasted time</strong>: paradoxically, you end up spending <em>more</em> time than coding it yourself.</li>
+</ul>
+<p>A dull axe is a sloppy prompt. And a sloppy prompt with a powerful agent is like a chainsaw in the hands of someone who doesn't know where to cut: it goes fast, but not necessarily in the right direction.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Preparation is not time lost — it's time <strong>invested</strong>. In a world where technical execution is increasingly delegated to AI agents, a developer's value shifts toward their ability to <strong>think clearly, formulate precisely, and decide wisely</strong>.</p>
+<p>Sharpening the axe means:</p>
+<ul>
+<li><strong>Understand</strong> before you ask.</li>
+<li><strong>Frame</strong> before you generate.</li>
+<li><strong>Think</strong> before you prompt.</li>
+</ul>
+<p>The tree will fall. The question is whether it falls where you wanted — or on the neighbor's house.</p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
 </body>
 </html>

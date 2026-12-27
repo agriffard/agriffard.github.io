@@ -1,23 +1,590 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Blazor Server vs Blazor WebAssembly: How to Choose — Antoine Griffard</title>
   <meta name="description" content="Complete guide to choosing between Blazor Server and Blazor WebAssembly for your next project. Compare performance, deployment, and use cases." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/blazor-server-vs-webassembly-guide/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
   <meta property="og:title" content="Blazor Server vs Blazor WebAssembly: How to Choose" />
   <meta property="og:description" content="Complete guide to choosing between Blazor Server and Blazor WebAssembly for your next project. Compare performance, deployment, and use cases." />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://antoinegriffard.com/posts/blazor-server-vs-webassembly-guide" />
-  <meta property="og:image" content="https://antoinegriffard.com/og/blazor-server-vs-webassembly-guide.svg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/blazor-server-vs-webassembly-guide/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
   <meta property="og:site_name" content="Antoine Griffard" />
-  <meta name="keywords" content="AI, Blazor, WebAssembly" />
-  <link rel="canonical" href="https://antoinegriffard.com/posts/blazor-server-vs-webassembly-guide" />
-  <script>sessionStorage.setItem('spa-redirect', window.location.pathname); window.location.replace('/');</script>
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
 </head>
 <body>
-  <p>Redirecting to <a href="/">Blazor Server vs Blazor WebAssembly: How to Choose</a>…</p>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>Blazor Server vs Blazor WebAssembly: How to Choose</h1>
+    <p class="post-meta">
+      <time datetime="2023-11-19">19/11/2023</time>
+       · agriffard
+    </p>
+    
+    <div class="post-tags">
+      <a href="/tags/ai/" class="tag">AI</a><a href="/tags/blazor/" class="tag">Blazor</a><a href="/tags/webassembly/" class="tag">WebAssembly</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#table-of-contents">Table of Contents</a></li><li><a href="#understanding-the-fundamental-differences">Understanding the Fundamental Differences</a><ul><li><a href="#blazor-server">Blazor Server</a></li><li><a href="#blazor-webassembly">Blazor WebAssembly</a></li></ul></li><li><a href="#performance-comparison">Performance Comparison</a><ul><li><a href="#startup-performance">Startup Performance</a></li><li><a href="#runtime-performance">Runtime Performance</a></li><li><a href="#memory-usage">Memory Usage</a></li></ul></li><li><a href="#network-requirements-and-connectivity">Network Requirements and Connectivity</a><ul><li><a href="#blazor-server-1">Blazor Server</a></li><li><a href="#blazor-webassembly-1">Blazor WebAssembly</a></li></ul></li><li><a href="#security-considerations">Security Considerations</a><ul><li><a href="#blazor-server-security-model">Blazor Server Security Model</a></li><li><a href="#blazor-webassembly-security-model">Blazor WebAssembly Security Model</a></li></ul></li><li><a href="#development-and-debugging-experience">Development and Debugging Experience</a><ul><li><a href="#blazor-server-development">Blazor Server Development</a></li><li><a href="#blazor-webassembly-development">Blazor WebAssembly Development</a></li></ul></li><li><a href="#deployment-scenarios">Deployment Scenarios</a><ul><li><a href="#blazor-server-deployment">Blazor Server Deployment</a></li><li><a href="#blazor-webassembly-deployment">Blazor WebAssembly Deployment</a></li></ul></li><li><a href="#use-case-decision-matrix">Use Case Decision Matrix</a><ul><li><a href="#choose-blazor-server-when">Choose Blazor Server When:</a></li><li><a href="#choose-blazor-webassembly-when">Choose Blazor WebAssembly When:</a></li></ul></li><li><a href="#hybrid-approaches-best-of-both-worlds">Hybrid Approaches: Best of Both Worlds</a><ul><li><a href="#net-8-auto-rendering-mode">.NET 8+ Auto Rendering Mode</a></li><li><a href="#per-component-rendering-modes">Per-Component Rendering Modes</a></li></ul></li><li><a href="#performance-optimization-strategies">Performance Optimization Strategies</a><ul><li><a href="#blazor-server-optimizations">Blazor Server Optimizations</a></li><li><a href="#blazor-webassembly-optimizations">Blazor WebAssembly Optimizations</a></li></ul></li><li><a href="#migration-strategies">Migration Strategies</a><ul><li><a href="#server-to-webassembly-migration">Server to WebAssembly Migration</a></li></ul></li><li><a href="#monitoring-and-diagnostics">Monitoring and Diagnostics</a><ul><li><a href="#blazor-server-monitoring">Blazor Server Monitoring</a></li><li><a href="#blazor-webassembly-monitoring">Blazor WebAssembly Monitoring</a></li></ul></li><li><a href="#decision-framework-10-key-questions">Decision Framework: 10 Key Questions</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#resources">Resources</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>Choosing between <strong>Blazor Server</strong> and <strong>Blazor WebAssembly</strong> is one of the most critical architectural decisions when building modern web applications with .NET. Both approaches allow you to write C# instead of JavaScript, but they have fundamentally different execution models that impact performance, user experience, and deployment complexity.</p>
+<p>In this comprehensive guide, we'll explore the key differences, performance characteristics, and decision criteria to help you choose the right Blazor hosting model for your specific use case.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h2 id="understanding-the-fundamental-differences">Understanding the Fundamental Differences</h2>
+<h3 id="blazor-server">Blazor Server</h3>
+<p>Blazor Server runs your application on the server and uses <strong>SignalR</strong> to communicate with the browser. The browser receives only HTML updates, while all C# code executes on the server.</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Component runs entirely on the server</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@page </span><span style="--0:#032F62;--1:#9ECBFF">&quot;/counter-server&quot;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@rendermode InteractiveServer</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">h3</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">Server Counter</span><span style="--0:#BF3441;--1:#F97583">&lt;/</span><span style="--0:#24292E;--1:#E1E4E8">h3</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">p</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">Current </span><span style="--0:#6F42C1;--1:#B392F0">count</span><span style="--0:#24292E;--1:#E1E4E8">: @currentCount</span><span style="--0:#BF3441;--1:#F97583">&lt;/</span><span style="--0:#24292E;--1:#E1E4E8">p</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">button</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">@onclick</span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;IncrementCount&quot;</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">Click me</span><span style="--0:#BF3441;--1:#F97583">&lt;/</span><span style="--0:#24292E;--1:#E1E4E8">button</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@code {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">private </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> currentCount </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">private </span><span style="--0:#BF3441;--1:#F97583">void</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IncrementCount</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">currentCount</span><span style="--0:#BF3441;--1:#F97583">++</span><span style="--0:#24292E;--1:#E1E4E8">; </span><span style="--0:#616972;--1:#99A0A6">// Executes on server, UI updates via SignalR</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Component runs entirely on the server&#xA;@page &quot;/counter-server&quot;&#xA;@rendermode InteractiveServer&#xA;&#xA;&lt;h3&gt;Server Counter&lt;/h3&gt;&#xA;&#xA;&lt;p&gt;Current count: @currentCount&lt;/p&gt;&#xA;&lt;button @onclick=&quot;IncrementCount&quot;&gt;Click me&lt;/button&gt;&#xA;&#xA;@code {&#xA;    private int currentCount = 0;&#xA;&#xA;    private void IncrementCount()&#xA;    {&#xA;        currentCount&#x2B;&#x2B;; // Executes on server, UI updates via SignalR&#xA;    }&#xA;}">Copy</button></figure>
+<h3 id="blazor-webassembly">Blazor WebAssembly</h3>
+<p>Blazor WebAssembly downloads your application to the browser and runs entirely client-side using <strong>WebAssembly</strong>. No server connection is required after the initial download.</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Component runs entirely in the browser</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@page </span><span style="--0:#032F62;--1:#9ECBFF">&quot;/counter-wasm&quot;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@rendermode InteractiveWebAssembly</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">h3</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">WebAssembly Counter</span><span style="--0:#BF3441;--1:#F97583">&lt;/</span><span style="--0:#24292E;--1:#E1E4E8">h3</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">p</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">Current </span><span style="--0:#6F42C1;--1:#B392F0">count</span><span style="--0:#24292E;--1:#E1E4E8">: @currentCount</span><span style="--0:#BF3441;--1:#F97583">&lt;/</span><span style="--0:#24292E;--1:#E1E4E8">p</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">button</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">@onclick</span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;IncrementCount&quot;</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">Click me</span><span style="--0:#BF3441;--1:#F97583">&lt;/</span><span style="--0:#24292E;--1:#E1E4E8">button</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@code {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">private </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> currentCount </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">private </span><span style="--0:#BF3441;--1:#F97583">void</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IncrementCount</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">currentCount</span><span style="--0:#BF3441;--1:#F97583">++</span><span style="--0:#24292E;--1:#E1E4E8">; </span><span style="--0:#616972;--1:#99A0A6">// Executes in browser WebAssembly runtime</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Component runs entirely in the browser&#xA;@page &quot;/counter-wasm&quot;&#xA;@rendermode InteractiveWebAssembly&#xA;&#xA;&lt;h3&gt;WebAssembly Counter&lt;/h3&gt;&#xA;&#xA;&lt;p&gt;Current count: @currentCount&lt;/p&gt;&#xA;&lt;button @onclick=&quot;IncrementCount&quot;&gt;Click me&lt;/button&gt;&#xA;&#xA;@code {&#xA;    private int currentCount = 0;&#xA;&#xA;    private void IncrementCount()&#xA;    {&#xA;        currentCount&#x2B;&#x2B;; // Executes in browser WebAssembly runtime&#xA;    }&#xA;}">Copy</button></figure>
+<h2 id="performance-comparison">Performance Comparison</h2>
+<h3 id="startup-performance">Startup Performance</h3>
+<p><strong>Blazor Server</strong> wins for initial load time:</p>
+<ul>
+<li>Fast initial page load (only HTML + SignalR client)</li>
+<li>Typical first paint: 200-500ms</li>
+<li>No .NET runtime download required</li>
+</ul>
+<p><strong>Blazor WebAssembly</strong> has slower initial load:</p>
+<ul>
+<li>Must download .NET runtime + application assemblies</li>
+<li>Typical first paint: 2-5 seconds (can be optimized)</li>
+<li>Subsequent visits are faster with caching</li>
+</ul>
+<figure class="code code-code" data-language="xml"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">&lt;!-- Optimize WebAssembly startup with ahead-of-time compilation --&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">Project</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Sdk</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Microsoft.NET.Sdk.BlazorWebAssembly&quot;</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">PropertyGroup</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">TargetFramework</span><span style="--0:#24292E;--1:#E1E4E8">&gt;net8.0&lt;/</span><span style="--0:#1E7734;--1:#85E89D">TargetFramework</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">RunAOTCompilation</span><span style="--0:#24292E;--1:#E1E4E8">&gt;true&lt;/</span><span style="--0:#1E7734;--1:#85E89D">RunAOTCompilation</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#616972;--1:#99A0A6">&lt;!-- Enables AOT compilation --&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">BlazorWebAssemblyLoadAllGlobalizationData</span><span style="--0:#24292E;--1:#E1E4E8">&gt;false&lt;/</span><span style="--0:#1E7734;--1:#85E89D">BlazorWebAssemblyLoadAllGlobalizationData</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">PropertyGroup</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">Project</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&lt;!-- Optimize WebAssembly startup with ahead-of-time compilation --&gt;&#xA;&lt;Project Sdk=&quot;Microsoft.NET.Sdk.BlazorWebAssembly&quot;&gt;&#xA;  &lt;PropertyGroup&gt;&#xA;    &lt;TargetFramework&gt;net8.0&lt;/TargetFramework&gt;&#xA;    &lt;RunAOTCompilation&gt;true&lt;/RunAOTCompilation&gt; &lt;!-- Enables AOT compilation --&gt;&#xA;    &lt;BlazorWebAssemblyLoadAllGlobalizationData&gt;false&lt;/BlazorWebAssemblyLoadAllGlobalizationData&gt;&#xA;  &lt;/PropertyGroup&gt;&#xA;&lt;/Project&gt;">Copy</button></figure>
+<h3 id="runtime-performance">Runtime Performance</h3>
+<p><strong>Blazor WebAssembly</strong> excels in runtime performance:</p>
+<ul>
+<li>No network latency for UI interactions</li>
+<li>Near-native performance with AOT compilation</li>
+<li>Direct DOM manipulation without round trips</li>
+</ul>
+<p><strong>Blazor Server</strong> has network dependency:</p>
+<ul>
+<li>Every interaction requires a server round trip</li>
+<li>Latency affects user experience (especially on mobile)</li>
+<li>Server load increases with concurrent users</li>
+</ul>
+<h3 id="memory-usage">Memory Usage</h3>
+<p><strong>Blazor Server</strong>:</p>
+<ul>
+<li>Server memory scales with concurrent users</li>
+<li>Each connection maintains server-side state</li>
+<li>Typical usage: 64-200KB per connection</li>
+</ul>
+<p><strong>Blazor WebAssembly</strong>:</p>
+<ul>
+<li>Client memory usage (user's device)</li>
+<li>No server memory per user</li>
+<li>Initial memory overhead: 10-50MB depending on app size</li>
+</ul>
+<h2 id="network-requirements-and-connectivity">Network Requirements and Connectivity</h2>
+<h3 id="blazor-server-1">Blazor Server</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Configure SignalR for Blazor Server</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddRazorPages</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddServerSideBlazor</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.DetailedErrors </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> builder.Environment.</span><span style="--0:#6F42C1;--1:#B392F0">IsDevelopment</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.DisconnectedCircuitRetentionPeriod </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromMinutes</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.JSInteropDefaultCallTimeout </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromMinutes</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">var</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">app</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> builder.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.</span><span style="--0:#6F42C1;--1:#B392F0">MapBlazorHub</span><span style="--0:#24292E;--1:#E1E4E8">(); </span><span style="--0:#616972;--1:#99A0A6">// SignalR hub for server communication</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.</span><span style="--0:#6F42C1;--1:#B392F0">MapRazorPages</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Configure SignalR for Blazor Server&#xA;builder.Services.AddRazorPages();&#xA;builder.Services.AddServerSideBlazor(options =&gt;&#xA;{&#xA;    options.DetailedErrors = builder.Environment.IsDevelopment();&#xA;    options.DisconnectedCircuitRetentionPeriod = TimeSpan.FromMinutes(3);&#xA;    options.JSInteropDefaultCallTimeout = TimeSpan.FromMinutes(1);&#xA;});&#xA;&#xA;var app = builder.Build();&#xA;&#xA;app.MapBlazorHub(); // SignalR hub for server communication&#xA;app.MapRazorPages();">Copy</button></figure>
+<p><strong>Requirements</strong>:</p>
+<ul>
+<li>Persistent WebSocket connection required</li>
+<li>Falls back to Server-Sent Events if WebSockets unavailable</li>
+<li>Poor experience on unreliable networks</li>
+<li>Not suitable for offline scenarios</li>
+</ul>
+<h3 id="blazor-webassembly-1">Blazor WebAssembly</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Progressive Web App configuration for offline support</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddScoped</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">sp</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">HttpClient</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">BaseAddress </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Uri</span><span style="--0:#24292E;--1:#E1E4E8">(builder.HostEnvironment.BaseAddress)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Register service worker for offline functionality</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> builder.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">().</span><span style="--0:#6F42C1;--1:#B392F0">RunAsync</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Progressive Web App configuration for offline support&#xA;builder.Services.AddScoped(sp =&gt; new HttpClient&#xA;{&#xA;    BaseAddress = new Uri(builder.HostEnvironment.BaseAddress)&#xA;});&#xA;&#xA;// Register service worker for offline functionality&#xA;await builder.Build().RunAsync();">Copy</button></figure>
+<p><strong>Requirements</strong>:</p>
+<ul>
+<li>Only needs initial download</li>
+<li>Works offline after initial load</li>
+<li>Excellent for mobile and unreliable networks</li>
+<li>Can implement PWA features naturally</li>
+</ul>
+<h2 id="security-considerations">Security Considerations</h2>
+<h3 id="blazor-server-security-model">Blazor Server Security Model</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Server-side security - code is protected</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Authorize</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">Roles</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Admin&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">AdminService</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Task</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">List</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SensitiveData</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt; </span><span style="--0:#6F42C1;--1:#B392F0">GetSensitiveDataAsync</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// This code never reaches the client</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Database connections, API keys safe on server</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> _database.</span><span style="--0:#6F42C1;--1:#B392F0">GetSensitiveDataAsync</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Server-side security - code is protected&#xA;[Authorize(Roles = &quot;Admin&quot;)]&#xA;public class AdminService&#xA;{&#xA;    public async Task&lt;List&lt;SensitiveData&gt;&gt; GetSensitiveDataAsync()&#xA;    {&#xA;        // This code never reaches the client&#xA;        // Database connections, API keys safe on server&#xA;        return await _database.GetSensitiveDataAsync();&#xA;    }&#xA;}">Copy</button></figure>
+<p><strong>Security Benefits</strong>:</p>
+<ul>
+<li>Code executes on server (protected from reverse engineering)</li>
+<li>Database connections and secrets remain server-side</li>
+<li>Built-in protection against client-side tampering</li>
+<li>Easier to implement authorization</li>
+</ul>
+<h3 id="blazor-webassembly-security-model">Blazor WebAssembly Security Model</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Client-side security - everything is public</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ClientDataService</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">HttpClient</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">_httpClient</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Task</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">List</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">PublicData</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt; </span><span style="--0:#6F42C1;--1:#B392F0">GetDataAsync</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// All code is downloadable and inspectable</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Must validate everything on the server</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> _httpClient.</span><span style="--0:#6F42C1;--1:#B392F0">GetFromJsonAsync</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">List</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">PublicData</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;/api/data&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Client-side security - everything is public&#xA;public class ClientDataService&#xA;{&#xA;    private readonly HttpClient _httpClient;&#xA;&#xA;    public async Task&lt;List&lt;PublicData&gt;&gt; GetDataAsync()&#xA;    {&#xA;        // All code is downloadable and inspectable&#xA;        // Must validate everything on the server&#xA;        return await _httpClient.GetFromJsonAsync&lt;List&lt;PublicData&gt;&gt;(&quot;/api/data&quot;);&#xA;    }&#xA;}">Copy</button></figure>
+<p><strong>Security Considerations</strong>:</p>
+<ul>
+<li>All code is downloadable and inspectable</li>
+<li>Cannot store secrets in client code</li>
+<li>Must validate all data on server-side APIs</li>
+<li>Requires careful API design for security</li>
+</ul>
+<h2 id="development-and-debugging-experience">Development and Debugging Experience</h2>
+<h3 id="blazor-server-development">Blazor Server Development</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Hot reload works excellently</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Full debugging experience in Visual Studio</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@inject ILogger</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">WeatherComponent</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> Logger</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@code {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">protected override </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Task</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OnInitializedAsync</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Logger.</span><span style="--0:#6F42C1;--1:#B392F0">LogInformation</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Component initializing on server&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Breakpoints work perfectly</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Access to full .NET ecosystem</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Hot reload works excellently&#xA;// Full debugging experience in Visual Studio&#xA;@inject ILogger&lt;WeatherComponent&gt; Logger&#xA;&#xA;@code {&#xA;    protected override async Task OnInitializedAsync()&#xA;    {&#xA;        Logger.LogInformation(&quot;Component initializing on server&quot;);&#xA;        // Breakpoints work perfectly&#xA;        // Access to full .NET ecosystem&#xA;    }&#xA;}">Copy</button></figure>
+<p><strong>Development Benefits</strong>:</p>
+<ul>
+<li>Excellent debugging experience</li>
+<li>Hot reload works seamlessly</li>
+<li>Access to full .NET framework and libraries</li>
+<li>Server-side logging and diagnostics</li>
+</ul>
+<h3 id="blazor-webassembly-development">Blazor WebAssembly Development</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Debugging limitations in browser</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@inject IJSRuntime JSRuntime</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@code {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">protected override </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Task</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OnInitializedAsync</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Limited debugging in browser</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Some .NET libraries may not work</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> JSRuntime.</span><span style="--0:#6F42C1;--1:#B392F0">InvokeVoidAsync</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;console.log&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Component initializing&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Debugging limitations in browser&#xA;@inject IJSRuntime JSRuntime&#xA;&#xA;@code {&#xA;    protected override async Task OnInitializedAsync()&#xA;    {&#xA;        // Limited debugging in browser&#xA;        // Some .NET libraries may not work&#xA;        await JSRuntime.InvokeVoidAsync(&quot;console.log&quot;, &quot;Component initializing&quot;);&#xA;    }&#xA;}">Copy</button></figure>
+<p><strong>Development Challenges</strong>:</p>
+<ul>
+<li>Limited debugging capabilities in browser</li>
+<li>Not all .NET libraries are compatible</li>
+<li>Larger build times with AOT compilation</li>
+<li>Browser developer tools needed for client debugging</li>
+</ul>
+<h2 id="deployment-scenarios">Deployment Scenarios</h2>
+<h3 id="blazor-server-deployment">Blazor Server Deployment</h3>
+<figure class="code code-code" data-language="yaml"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6"># Docker deployment example</span></span>
+<span class="line"><span style="--0:#032F62;--1:#9ECBFF">FROM mcr.microsoft.com/dotnet/aspnet:8.0</span></span>
+<span class="line"><span style="--0:#032F62;--1:#9ECBFF">WORKDIR /app</span></span>
+<span class="line"><span style="--0:#032F62;--1:#9ECBFF">COPY . .</span></span>
+<span class="line"><span style="--0:#032F62;--1:#9ECBFF">EXPOSE 80</span></span>
+<span class="line"><span style="--0:#032F62;--1:#9ECBFF">ENTRYPOINT [&quot;dotnet&quot;, &quot;BlazorServerApp.dll&quot;]</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6"># Requires:</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6"># - Web server (IIS, Nginx, etc.)</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6"># - .NET runtime on server</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6"># - Load balancer with sticky sessions</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="# Docker deployment example&#xA;FROM mcr.microsoft.com/dotnet/aspnet:8.0&#xA;WORKDIR /app&#xA;COPY . .&#xA;EXPOSE 80&#xA;ENTRYPOINT [&quot;dotnet&quot;, &quot;BlazorServerApp.dll&quot;]&#xA;&#xA;# Requires:&#xA;# - Web server (IIS, Nginx, etc.)&#xA;# - .NET runtime on server&#xA;# - Load balancer with sticky sessions">Copy</button></figure>
+<h3 id="blazor-webassembly-deployment">Blazor WebAssembly Deployment</h3>
+<figure class="code code-code" data-language="yaml"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6"># Static file deployment</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6"># Can be deployed to:</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6"># - CDN (Azure Static Web Apps, Netlify, Vercel)</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6"># - GitHub Pages</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6"># - Any static file server</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6"># - Azure Blob Storage with static websites</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6"># Build output is just static files:</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6"># - wwwroot/</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">#   - _framework/</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">#   - index.html</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">#   - app.css</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="# Static file deployment&#xA;# Can be deployed to:&#xA;# - CDN (Azure Static Web Apps, Netlify, Vercel)&#xA;# - GitHub Pages&#xA;# - Any static file server&#xA;# - Azure Blob Storage with static websites&#xA;&#xA;# Build output is just static files:&#xA;# - wwwroot/&#xA;#   - _framework/&#xA;#   - index.html&#xA;#   - app.css">Copy</button></figure>
+<h2 id="use-case-decision-matrix">Use Case Decision Matrix</h2>
+<h3 id="choose-blazor-server-when">Choose Blazor Server When:</h3>
+<p><strong>Enterprise Line-of-Business Applications</strong></p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Example: Internal dashboard with sensitive data</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Authorize</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">Policy</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;EmployeeOnly&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">EmployeeDashboard</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">ComponentBase</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Inject</span><span style="--0:#24292E;--1:#E1E4E8">] </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IEmployeeDataService</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DataService</span><span style="--0:#24292E;--1:#E1E4E8"> { </span><span style="--0:#BF3441;--1:#F97583">get</span><span style="--0:#24292E;--1:#E1E4E8">; </span><span style="--0:#BF3441;--1:#F97583">set</span><span style="--0:#24292E;--1:#E1E4E8">; }</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Direct database access, no API layer needed</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Secure by design - code never leaves server</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Example: Internal dashboard with sensitive data&#xA;[Authorize(Policy = &quot;EmployeeOnly&quot;)]&#xA;public class EmployeeDashboard : ComponentBase&#xA;{&#xA;    [Inject] private IEmployeeDataService DataService { get; set; }&#xA;&#xA;    // Direct database access, no API layer needed&#xA;    // Secure by design - code never leaves server&#xA;}">Copy</button></figure>
+<p><strong>Scenarios</strong>:</p>
+<ul>
+<li>Internal applications with controlled network environments</li>
+<li>Applications requiring direct database access</li>
+<li>Quick prototyping and development</li>
+<li>Applications with complex server-side logic</li>
+<li>Limited client device capabilities</li>
+</ul>
+<h3 id="choose-blazor-webassembly-when">Choose Blazor WebAssembly When:</h3>
+<p><strong>Public-Facing Progressive Web Apps</strong></p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Example: E-commerce PWA</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ProductCatalog</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">ComponentBase</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Inject</span><span style="--0:#24292E;--1:#E1E4E8">] </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">HttpClient</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Http</span><span style="--0:#24292E;--1:#E1E4E8"> { </span><span style="--0:#BF3441;--1:#F97583">get</span><span style="--0:#24292E;--1:#E1E4E8">; </span><span style="--0:#BF3441;--1:#F97583">set</span><span style="--0:#24292E;--1:#E1E4E8">; }</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Offline-capable, fast user interactions</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Works on mobile devices without persistent connection</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Example: E-commerce PWA&#xA;public class ProductCatalog : ComponentBase&#xA;{&#xA;    [Inject] private HttpClient Http { get; set; }&#xA;&#xA;    // Offline-capable, fast user interactions&#xA;    // Works on mobile devices without persistent connection&#xA;}">Copy</button></figure>
+<p><strong>Scenarios</strong>:</p>
+<ul>
+<li>Public internet applications</li>
+<li>Mobile-first applications</li>
+<li>Offline functionality requirements</li>
+<li>High user interactivity (games, editors, etc.)</li>
+<li>Global user base with varying network quality</li>
+</ul>
+<h2 id="hybrid-approaches-best-of-both-worlds">Hybrid Approaches: Best of Both Worlds</h2>
+<h3 id="net-8-auto-rendering-mode">.NET 8+ Auto Rendering Mode</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Use both modes in the same application</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@page </span><span style="--0:#032F62;--1:#9ECBFF">&quot;/hybrid-page&quot;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@rendermode @(</span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">InteractiveAutoRenderMode</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">prerender</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">false</span><span style="--0:#24292E;--1:#E1E4E8">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">h3</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">Hybrid Component</span><span style="--0:#BF3441;--1:#F97583">&lt;/</span><span style="--0:#24292E;--1:#E1E4E8">h3</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">p</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">Starts </span><span style="--0:#6F42C1;--1:#B392F0">as</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Server</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">upgrades</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">to</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">WebAssembly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">when</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">downloaded</span><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#6F42C1;--1:#B392F0">p</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">@code</span><span style="--0:#24292E;--1:#E1E4E8"> {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Initially runs on server via SignalR</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Automatically switches to WebAssembly when runtime downloads</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Best of both: fast startup + offline capability</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Use both modes in the same application&#xA;@page &quot;/hybrid-page&quot;&#xA;@rendermode @(new InteractiveAutoRenderMode(prerender: false))&#xA;&#xA;&lt;h3&gt;Hybrid Component&lt;/h3&gt;&#xA;&lt;p&gt;Starts as Server, upgrades to WebAssembly when downloaded&lt;/p&gt;&#xA;&#xA;@code {&#xA;    // Initially runs on server via SignalR&#xA;    // Automatically switches to WebAssembly when runtime downloads&#xA;    // Best of both: fast startup &#x2B; offline capability&#xA;}">Copy</button></figure>
+<h3 id="per-component-rendering-modes">Per-Component Rendering Modes</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Critical components use Server for security</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@page </span><span style="--0:#032F62;--1:#9ECBFF">&quot;/admin&quot;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@rendermode InteractiveServer</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@attribute [</span><span style="--0:#6F42C1;--1:#B392F0">Authorize</span><span style="--0:#24292E;--1:#E1E4E8">(Roles </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Admin&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Public components use WebAssembly for performance</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@page </span><span style="--0:#032F62;--1:#9ECBFF">&quot;/catalog&quot;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@rendermode InteractiveWebAssembly</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Static content uses no interactivity</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@page </span><span style="--0:#032F62;--1:#9ECBFF">&quot;/about&quot;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@rendermode @(</span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">StaticRenderMode</span><span style="--0:#24292E;--1:#E1E4E8">())</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Critical components use Server for security&#xA;@page &quot;/admin&quot;&#xA;@rendermode InteractiveServer&#xA;@attribute [Authorize(Roles = &quot;Admin&quot;)]&#xA;&#xA;// Public components use WebAssembly for performance&#xA;@page &quot;/catalog&quot;&#xA;@rendermode InteractiveWebAssembly&#xA;&#xA;// Static content uses no interactivity&#xA;@page &quot;/about&quot;&#xA;@rendermode @(new StaticRenderMode())">Copy</button></figure>
+<h2 id="performance-optimization-strategies">Performance Optimization Strategies</h2>
+<h3 id="blazor-server-optimizations">Blazor Server Optimizations</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Configure SignalR for better performance</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddServerSideBlazor</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.DetailedErrors </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">false</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.DisconnectedCircuitMaxRetained </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">100</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.DisconnectedCircuitRetentionPeriod </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromMinutes</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.JSInteropDefaultCallTimeout </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromSeconds</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">30</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Use efficient state management</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddScoped</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">StateContainer</span><span style="--0:#24292E;--1:#E1E4E8">&gt;();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Configure SignalR for better performance&#xA;builder.Services.AddServerSideBlazor(options =&gt;&#xA;{&#xA;    options.DetailedErrors = false;&#xA;    options.DisconnectedCircuitMaxRetained = 100;&#xA;    options.DisconnectedCircuitRetentionPeriod = TimeSpan.FromMinutes(3);&#xA;    options.JSInteropDefaultCallTimeout = TimeSpan.FromSeconds(30);&#xA;});&#xA;&#xA;// Use efficient state management&#xA;builder.Services.AddScoped&lt;StateContainer&gt;();">Copy</button></figure>
+<h3 id="blazor-webassembly-optimizations">Blazor WebAssembly Optimizations</h3>
+<figure class="code code-code" data-language="xml"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">&lt;!-- Enable all optimizations --&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">Project</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Sdk</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Microsoft.NET.Sdk.BlazorWebAssembly&quot;</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">PropertyGroup</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">RunAOTCompilation</span><span style="--0:#24292E;--1:#E1E4E8">&gt;true&lt;/</span><span style="--0:#1E7734;--1:#85E89D">RunAOTCompilation</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">BlazorWebAssemblyLoadAllGlobalizationData</span><span style="--0:#24292E;--1:#E1E4E8">&gt;false&lt;/</span><span style="--0:#1E7734;--1:#85E89D">BlazorWebAssemblyLoadAllGlobalizationData</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">InvariantGlobalization</span><span style="--0:#24292E;--1:#E1E4E8">&gt;true&lt;/</span><span style="--0:#1E7734;--1:#85E89D">InvariantGlobalization</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">BlazorEnableTimeZoneSupport</span><span style="--0:#24292E;--1:#E1E4E8">&gt;false&lt;/</span><span style="--0:#1E7734;--1:#85E89D">BlazorEnableTimeZoneSupport</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">PropertyGroup</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">Project</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&lt;!-- Enable all optimizations --&gt;&#xA;&lt;Project Sdk=&quot;Microsoft.NET.Sdk.BlazorWebAssembly&quot;&gt;&#xA;  &lt;PropertyGroup&gt;&#xA;    &lt;RunAOTCompilation&gt;true&lt;/RunAOTCompilation&gt;&#xA;    &lt;BlazorWebAssemblyLoadAllGlobalizationData&gt;false&lt;/BlazorWebAssemblyLoadAllGlobalizationData&gt;&#xA;    &lt;InvariantGlobalization&gt;true&lt;/InvariantGlobalization&gt;&#xA;    &lt;BlazorEnableTimeZoneSupport&gt;false&lt;/BlazorEnableTimeZoneSupport&gt;&#xA;  &lt;/PropertyGroup&gt;&#xA;&lt;/Project&gt;">Copy</button></figure>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Lazy load assemblies</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddScoped</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IAssemblyLoadContext</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#6F42C1;--1:#B392F0">provider</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">LazyAssemblyLoader</span><span style="--0:#24292E;--1:#E1E4E8">());</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Use minimal API calls</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OptimizedApiService</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Task</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">T</span><span style="--0:#24292E;--1:#E1E4E8">[]&gt; </span><span style="--0:#6F42C1;--1:#B392F0">GetBatchDataAsync</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">T</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8">[] </span><span style="--0:#6F42C1;--1:#B392F0">ids</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Batch API calls to reduce round trips</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> _httpClient.</span><span style="--0:#6F42C1;--1:#B392F0">PostAsJsonAsync</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;/api/batch&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, ids);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Lazy load assemblies&#xA;builder.Services.AddScoped&lt;IAssemblyLoadContext&gt;(provider =&gt;&#xA;    new LazyAssemblyLoader());&#xA;&#xA;// Use minimal API calls&#xA;public class OptimizedApiService&#xA;{&#xA;    public async Task&lt;T[]&gt; GetBatchDataAsync&lt;T&gt;(int[] ids)&#xA;    {&#xA;        // Batch API calls to reduce round trips&#xA;        return await _httpClient.PostAsJsonAsync(&quot;/api/batch&quot;, ids);&#xA;    }&#xA;}">Copy</button></figure>
+<h2 id="migration-strategies">Migration Strategies</h2>
+<h3 id="server-to-webassembly-migration">Server to WebAssembly Migration</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Phase 1: Identify components that can run client-side</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ClientSafeComponent</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">ComponentBase</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// No direct database access</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// No server-specific dependencies</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Can be moved to WebAssembly</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Phase 2: Create API endpoints for data access</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">ApiController</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Route</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;api/[controller]&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DataController</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">ControllerBase</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">HttpGet</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Task</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IActionResult</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">GetData</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Expose server functionality via API</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Ok</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> _dataService.</span><span style="--0:#6F42C1;--1:#B392F0">GetDataAsync</span><span style="--0:#24292E;--1:#E1E4E8">());</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Phase 3: Update components to use HTTP APIs</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@inject HttpClient Http</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@code {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">protected override </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Task</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OnInitializedAsync</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">var</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">data</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> Http.</span><span style="--0:#6F42C1;--1:#B392F0">GetFromJsonAsync</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">DataModel</span><span style="--0:#24292E;--1:#E1E4E8">[]&gt;(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;/api/data&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Phase 1: Identify components that can run client-side&#xA;public class ClientSafeComponent : ComponentBase&#xA;{&#xA;    // No direct database access&#xA;    // No server-specific dependencies&#xA;    // Can be moved to WebAssembly&#xA;}&#xA;&#xA;// Phase 2: Create API endpoints for data access&#xA;[ApiController]&#xA;[Route(&quot;api/[controller]&quot;)]&#xA;public class DataController : ControllerBase&#xA;{&#xA;    [HttpGet]&#xA;    public async Task&lt;IActionResult&gt; GetData()&#xA;    {&#xA;        // Expose server functionality via API&#xA;        return Ok(await _dataService.GetDataAsync());&#xA;    }&#xA;}&#xA;&#xA;// Phase 3: Update components to use HTTP APIs&#xA;@inject HttpClient Http&#xA;&#xA;@code {&#xA;    protected override async Task OnInitializedAsync()&#xA;    {&#xA;        var data = await Http.GetFromJsonAsync&lt;DataModel[]&gt;(&quot;/api/data&quot;);&#xA;    }&#xA;}">Copy</button></figure>
+<h2 id="monitoring-and-diagnostics">Monitoring and Diagnostics</h2>
+<h3 id="blazor-server-monitoring">Blazor Server Monitoring</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Application Insights for server-side telemetry</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddApplicationInsightsTelemetry</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Custom SignalR logging</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddLogging</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">logging</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">logging.</span><span style="--0:#6F42C1;--1:#B392F0">AddApplicationInsights</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">logging.</span><span style="--0:#6F42C1;--1:#B392F0">AddFilter</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Microsoft.AspNetCore.SignalR&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, LogLevel.Debug);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Application Insights for server-side telemetry&#xA;builder.Services.AddApplicationInsightsTelemetry();&#xA;&#xA;// Custom SignalR logging&#xA;builder.Services.AddLogging(logging =&gt;&#xA;{&#xA;    logging.AddApplicationInsights();&#xA;    logging.AddFilter(&quot;Microsoft.AspNetCore.SignalR&quot;, LogLevel.Debug);&#xA;});">Copy</button></figure>
+<h3 id="blazor-webassembly-monitoring">Blazor WebAssembly Monitoring</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Client-side telemetry</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@inject IJSRuntime JSRuntime</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@code {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">protected override </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Task</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OnInitializedAsync</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Custom client-side analytics</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> JSRuntime.</span><span style="--0:#6F42C1;--1:#B392F0">InvokeVoidAsync</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;gtag&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;event&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;page_view&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Performance monitoring</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> JSRuntime.</span><span style="--0:#6F42C1;--1:#B392F0">InvokeVoidAsync</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;performance.mark&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;component-loaded&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Client-side telemetry&#xA;@inject IJSRuntime JSRuntime&#xA;&#xA;@code {&#xA;    protected override async Task OnInitializedAsync()&#xA;    {&#xA;        // Custom client-side analytics&#xA;        await JSRuntime.InvokeVoidAsync(&quot;gtag&quot;, &quot;event&quot;, &quot;page_view&quot;);&#xA;&#xA;        // Performance monitoring&#xA;        await JSRuntime.InvokeVoidAsync(&quot;performance.mark&quot;, &quot;component-loaded&quot;);&#xA;    }&#xA;}">Copy</button></figure>
+<h2 id="decision-framework-10-key-questions">Decision Framework: 10 Key Questions</h2>
+<ol>
+<li><strong>Network reliability</strong>: Is your user base on reliable, fast networks?</li>
+<li><strong>Security requirements</strong>: Do you need to protect business logic and data access?</li>
+<li><strong>Offline support</strong>: Must the application work without internet connectivity?</li>
+<li><strong>Startup performance</strong>: Is initial load time critical?</li>
+<li><strong>Scalability</strong>: How many concurrent users do you expect?</li>
+<li><strong>Development team</strong>: Is your team comfortable with API development?</li>
+<li><strong>Deployment complexity</strong>: Do you prefer simple static file deployment?</li>
+<li><strong>Mobile usage</strong>: Will users primarily access via mobile devices?</li>
+<li><strong>Interactivity level</strong>: Does your app require high-frequency user interactions?</li>
+<li><strong>Budget constraints</strong>: Do you want to minimize server infrastructure costs?</li>
+</ol>
+<h2 id="conclusion">Conclusion</h2>
+<p>The choice between Blazor Server and Blazor WebAssembly isn't always black and white. Consider these guidelines:</p>
+<p><strong>Choose Blazor Server for</strong>:</p>
+<ul>
+<li>Enterprise applications with controlled environments</li>
+<li>Applications requiring complex server-side business logic</li>
+<li>Rapid prototyping and development</li>
+<li>Security-sensitive applications</li>
+</ul>
+<p><strong>Choose Blazor WebAssembly for</strong>:</p>
+<ul>
+<li>Public-facing applications</li>
+<li>Mobile-first experiences</li>
+<li>Applications requiring offline functionality</li>
+<li>High-performance interactive applications</li>
+</ul>
+<p><strong>Consider Hybrid approaches for</strong>:</p>
+<ul>
+<li>Applications that need both fast startup and offline capability</li>
+<li>Mixed-security requirements (public + admin areas)</li>
+<li>Large applications with diverse component needs</li>
+</ul>
+<p>The .NET 8+ <strong>Auto render mode</strong> offers an excellent middle ground, starting with server-side rendering for fast initial load and automatically upgrading to WebAssembly for optimal user experience.</p>
+<p>Remember: you can always start with one approach and migrate later. Blazor's component model makes it relatively straightforward to move between hosting models as your requirements evolve.</p>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="https://docs.microsoft.com/en-us/aspnet/core/blazor/hosting-models">Official Blazor Hosting Models Documentation</a></li>
+<li><a href="https://docs.microsoft.com/en-us/aspnet/core/blazor/performance">Blazor Performance Best Practices</a></li>
+<li><a href="https://docs.microsoft.com/en-us/aspnet/core/blazor/fundamentals/signalr">SignalR for Blazor Server</a></li>
+<li><a href="https://docs.microsoft.com/en-us/aspnet/core/blazor/webassembly-performance-best-practices">WebAssembly and AOT Compilation</a></li>
+</ul>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
 </body>
 </html>

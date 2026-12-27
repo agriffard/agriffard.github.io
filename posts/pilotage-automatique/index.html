@@ -1,23 +1,361 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Développement : De la boîte manuelle au pilote automatique — Antoine Griffard</title>
-  <meta name="description" content="Un parallèle entre l&apos;évolution de l&apos;automobile et celle du développement informatique ces 25 dernières années. De la boîte manuelle sans direction assistée à la voiture électrique autonome, du code sans IntelliSense aux agents IA." />
+  <meta name="description" content="Un parallèle entre l&#x27;évolution de l&#x27;automobile et celle du développement informatique ces 25 dernières années. De la boîte manuelle sans direction assistée à la voiture électrique autonome, du code sans IntelliSense aux agents IA." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/pilotage-automatique/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
   <meta property="og:title" content="Développement : De la boîte manuelle au pilote automatique" />
-  <meta property="og:description" content="Un parallèle entre l&apos;évolution de l&apos;automobile et celle du développement informatique ces 25 dernières années. De la boîte manuelle sans direction assistée à la voiture électrique autonome, du code sans IntelliSense aux agents IA." />
+  <meta property="og:description" content="Un parallèle entre l&#x27;évolution de l&#x27;automobile et celle du développement informatique ces 25 dernières années. De la boîte manuelle sans direction assistée à la voiture électrique autonome, du code sans IntelliSense aux agents IA." />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://antoinegriffard.com/posts/pilotage-automatique" />
-  <meta property="og:image" content="https://antoinegriffard.com/og/pilotage-automatique.svg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/pilotage-automatique/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
   <meta property="og:site_name" content="Antoine Griffard" />
-  <meta name="keywords" content="AI, .NET, Visual Studio, Copilot" />
-  <link rel="canonical" href="https://antoinegriffard.com/posts/pilotage-automatique" />
-  <script>sessionStorage.setItem('spa-redirect', window.location.pathname); window.location.replace('/');</script>
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
 </head>
 <body>
-  <p>Redirecting to <a href="/">Développement : De la boîte manuelle au pilote automatique</a>…</p>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>Développement : De la boîte manuelle au pilote automatique</h1>
+    <p class="post-meta">
+      <time datetime="2026-03-19">19/03/2026</time>
+       · agriffard
+    </p>
+    
+    <div class="post-tags">
+      <a href="/tags/ai/" class="tag">AI</a><a href="/tags/net/" class="tag">.NET</a><a href="/tags/visual-studio/" class="tag">Visual Studio</a><a href="/tags/copilot/" class="tag">Copilot</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#lère-du-tout-manuel-2000-2006">L'ère du tout-manuel (2000-2006)</a><ul><li><a href="#sur-la-route">Sur la route</a></li><li><a href="#derrière-lécran">Derrière l'écran</a></li></ul></li><li><a href="#larrivée-de-lassistance-2007-2015">L'arrivée de l'assistance (2007-2015)</a><ul><li><a href="#sur-la-route-1">Sur la route</a></li><li><a href="#derrière-lécran-1">Derrière l'écran</a></li></ul></li><li><a href="#lautocomplétion-intelligente-2016-2022">L'autocomplétion intelligente (2016-2022)</a><ul><li><a href="#sur-la-route-2">Sur la route</a></li><li><a href="#derrière-lécran-2">Derrière l'écran</a></li></ul></li><li><a href="#la-révolution-autonome-2023-aujourdhui">La révolution autonome (2023-aujourd'hui)</a><ul><li><a href="#sur-la-route-3">Sur la route</a></li><li><a href="#derrière-lécran-3">Derrière l'écran</a></li></ul></li><li><a href="#le-parallèle-complet">Le parallèle complet</a></li><li><a href="#ce-qui-na-pas-changé">Ce qui n'a pas changé</a></li><li><a href="#conclusion">Conclusion</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>En l'an 2000, j'ai obtenu mon permis de conduire. Ma première voiture avait une boîte de vitesses manuelle, pas de direction assistée, et encore moins de GPS. Pour se rendre quelque part, il fallait déplier une carte routière sur le capot, mémoriser l'itinéraire, et espérer ne pas rater la sortie d'autoroute. Quelques temps plus tard, je commençais mes études d'informatique puis ma carrière de développeur. Les similitudes entre ces deux univers n'ont cessé de me frapper au fil des années.</p>
+<h2 id="lère-du-tout-manuel-2000-2006">L'ère du tout-manuel (2000-2006)</h2>
+<h3 id="sur-la-route">Sur la route</h3>
+<p>Conduire en 2000, c'était un engagement physique et mental total. Chaque trajet demandait :</p>
+<ul>
+<li><strong>Passer les vitesses</strong> manuellement, en synchronisant embrayage et accélérateur.</li>
+<li><strong>Tourner le volant</strong> à la force des bras, sans assistance.</li>
+<li><strong>Naviguer de mémoire</strong> ou avec une carte Michelin pliée en huit sur le siège passager.</li>
+<li><strong>Anticiper chaque manœuvre</strong> sans aucune aide électronique.</li>
+</ul>
+<p>On maîtrisait tout, mais tout reposait sur nous. Une erreur d'inattention, un mauvais créneau, et c'était entièrement notre responsabilité.</p>
+<h3 id="derrière-lécran">Derrière l'écran</h3>
+<p>Développer avec <strong>.NET 1.1</strong> et <strong>Visual Studio 2003</strong>, c'était la même philosophie :</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// 2003 : Tout taper de mémoire, caractère par caractère</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Pas d'IntelliSense, pas de suggestion, pas de filet de sécurité</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DataAccess</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DataSet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">GetCustomers</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">SqlConnection</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">conn</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SqlConnection</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Server=myServer;Database=myDB;User Id=sa;Password=secret;&quot;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">SqlCommand</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cmd</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SqlCommand</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;SELECT * FROM Customers&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, conn);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">SqlDataAdapter</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">adapter</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SqlDataAdapter</span><span style="--0:#24292E;--1:#E1E4E8">(cmd);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">DataSet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ds</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DataSet</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">conn.</span><span style="--0:#6F42C1;--1:#B392F0">Open</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">adapter.</span><span style="--0:#6F42C1;--1:#B392F0">Fill</span><span style="--0:#24292E;--1:#E1E4E8">(ds);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">conn.</span><span style="--0:#6F42C1;--1:#B392F0">Close</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> ds;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// 2003 : Tout taper de mémoire, caractère par caractère&#xA;// Pas d&#x27;IntelliSense, pas de suggestion, pas de filet de sécurité&#xA;&#xA;public class DataAccess&#xA;{&#xA;    public DataSet GetCustomers()&#xA;    {&#xA;        SqlConnection conn = new SqlConnection(&#xA;            &quot;Server=myServer;Database=myDB;User Id=sa;Password=secret;&quot;&#xA;        );&#xA;        SqlCommand cmd = new SqlCommand(&quot;SELECT * FROM Customers&quot;, conn);&#xA;        SqlDataAdapter adapter = new SqlDataAdapter(cmd);&#xA;        DataSet ds = new DataSet();&#xA;&#xA;        conn.Open();&#xA;        adapter.Fill(ds);&#xA;        conn.Close();&#xA;&#xA;        return ds;&#xA;    }&#xA;}">Copy</button></figure>
+<p><strong>Il fallait tout connaître par cœur :</strong></p>
+<ul>
+<li>Les noms exacts des classes et méthodes.</li>
+<li>L'ordre des paramètres des constructeurs.</li>
+<li>Les chaînes de connexion, les noms de tables, les colonnes.</li>
+<li>Les patterns de gestion des ressources.</li>
+</ul>
+<p>Comme sur la route sans GPS, on développait <strong>à la carte Michelin</strong> : avec de la documentation papier (les fameux livres O'Reilly), MSDN en version hors-ligne, et beaucoup d'essais-erreurs.</p>
+<h2 id="larrivée-de-lassistance-2007-2015">L'arrivée de l'assistance (2007-2015)</h2>
+<h3 id="sur-la-route-1">Sur la route</h3>
+<p>Progressivement, la voiture s'est mise à nous aider :</p>
+<ul>
+<li><strong>Direction assistée</strong> : le volant devient léger, les manœuvres moins fatigantes.</li>
+<li><strong>GPS intégré</strong> : plus besoin de carte, la voiture nous guide.</li>
+<li><strong>Régulateur de vitesse</strong> : on délègue le maintien de l'allure.</li>
+<li><strong>Caméra de recul</strong> : les créneaux deviennent moins stressants.</li>
+</ul>
+<p>On conduisait toujours, mais avec un copilote silencieux qui nous facilitait la vie.</p>
+<h3 id="derrière-lécran-1">Derrière l'écran</h3>
+<p><strong>Visual Studio 2008</strong> a marqué un tournant avec l'arrivée d'<strong>IntelliSense</strong> :</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// 2008+ : IntelliSense complète les noms, montre les signatures</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// C'est comme passer de la carte routière au GPS</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">CustomerService</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">CustomerRepository</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">_repository</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">CustomerService</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">CustomerRepository</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">repository</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#616972;--1:#99A0A6">// &lt;- IntelliSense suggère le type</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_repository </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> repository;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">List</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">Customer</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">GetActiveCustomers</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> _repository          </span><span style="--0:#616972;--1:#99A0A6">// &lt;- Ctrl+Espace : liste des méthodes disponibles</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">GetAll</span><span style="--0:#24292E;--1:#E1E4E8">()               </span><span style="--0:#616972;--1:#99A0A6">// &lt;- Signature affichée en tooltip</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Where</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">c</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> c.IsActive) </span><span style="--0:#616972;--1:#99A0A6">// &lt;- LINQ avec IntelliSense sur les propriétés</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">ToList</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// 2008&#x2B; : IntelliSense complète les noms, montre les signatures&#xA;// C&#x27;est comme passer de la carte routière au GPS&#xA;&#xA;public class CustomerService&#xA;{&#xA;    private readonly CustomerRepository _repository;&#xA;&#xA;    public CustomerService(CustomerRepository repository) // &lt;- IntelliSense suggère le type&#xA;    {&#xA;        _repository = repository;&#xA;    }&#xA;&#xA;    public List&lt;Customer&gt; GetActiveCustomers()&#xA;    {&#xA;        return _repository          // &lt;- Ctrl&#x2B;Espace : liste des méthodes disponibles&#xA;            .GetAll()               // &lt;- Signature affichée en tooltip&#xA;            .Where(c =&gt; c.IsActive) // &lt;- LINQ avec IntelliSense sur les propriétés&#xA;            .ToList();&#xA;    }&#xA;}">Copy</button></figure>
+<p><strong>L'assistance au développement s'est enrichie progressivement :</strong></p>
+<p>| Année | Innovation | Équivalent automobile |
+|-------|-----------|----------------------|
+| 2007 | IntelliSense avancé | GPS intégré |
+| 2008 | LINQ, lambda expressions | Boîte automatique |
+| 2010 | NuGet (gestionnaire de packages) | Station-service automatisée |
+| 2012 | Async/Await | Régulateur de vitesse adaptatif |
+| 2014 | Roslyn (compilateur en temps réel) | Capteurs d'angle mort |</p>
+<p>On tapait toujours du code, mais l'IDE nous <strong>guidait</strong> : suggestions de types, détection d'erreurs en temps réel, navigation dans le code. Comme le GPS qui recalcule l'itinéraire quand on rate une sortie, IntelliSense nous remettait sur la bonne voie quand on oubliait un nom de méthode.</p>
+<h2 id="lautocomplétion-intelligente-2016-2022">L'autocomplétion intelligente (2016-2022)</h2>
+<h3 id="sur-la-route-2">Sur la route</h3>
+<p>La voiture est devenue semi-autonome :</p>
+<ul>
+<li><strong>Freinage d'urgence automatique</strong> : la voiture réagit plus vite que nous.</li>
+<li><strong>Maintien de voie</strong> : elle corrige nos écarts.</li>
+<li><strong>Stationnement automatique</strong> : on regarde, elle manœuvre.</li>
+<li><strong>Écran tactile central</strong> : toute l'information à portée de doigt.</li>
+</ul>
+<p>On reste les mains sur le volant, mais la voiture <strong>anticipe</strong> et <strong>corrige</strong> nos actions.</p>
+<h3 id="derrière-lécran-2">Derrière l'écran</h3>
+<p>L'autocomplétion est devenue <strong>prédictive</strong> :</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// 2020+ : L'IDE prédit des blocs entiers de code</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OrderService</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IOrderRepository</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">_orderRepository</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ILogger</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">OrderService</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">_logger</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// On tape le début du constructeur...</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// L'autocomplétion propose tout le corps :</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OrderService</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">IOrderRepository</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">orderRepository</span><span style="--0:#24292E;--1:#E1E4E8">,  </span><span style="--0:#616972;--1:#99A0A6">// &lt;- Suggestion automatique</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">ILogger</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">OrderService</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">logger</span><span style="--0:#24292E;--1:#E1E4E8">)      </span><span style="--0:#616972;--1:#99A0A6">// &lt;- basée sur les champs déclarés</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_orderRepository </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> orderRepository;  </span><span style="--0:#616972;--1:#99A0A6">// &lt;- Bloc entier proposé</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_logger </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> logger;                    </span><span style="--0:#616972;--1:#99A0A6">// &lt;- en une seule touche Tab</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Task</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">Order</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">CreateOrderAsync</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">CreateOrderRequest</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">request</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// On commence à taper &quot;var order = new Order&quot;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// L'autocomplétion propose l'initialisation complète</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// basée sur les propriétés de la classe et le contexte</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// 2020&#x2B; : L&#x27;IDE prédit des blocs entiers de code&#xA;&#xA;public class OrderService&#xA;{&#xA;    private readonly IOrderRepository _orderRepository;&#xA;    private readonly ILogger&lt;OrderService&gt; _logger;&#xA;&#xA;    // On tape le début du constructeur...&#xA;    // L&#x27;autocomplétion propose tout le corps :&#xA;    public OrderService(&#xA;        IOrderRepository orderRepository,  // &lt;- Suggestion automatique&#xA;        ILogger&lt;OrderService&gt; logger)      // &lt;- basée sur les champs déclarés&#xA;    {&#xA;        _orderRepository = orderRepository;  // &lt;- Bloc entier proposé&#xA;        _logger = logger;                    // &lt;- en une seule touche Tab&#xA;    }&#xA;&#xA;    public async Task&lt;Order&gt; CreateOrderAsync(CreateOrderRequest request)&#xA;    {&#xA;        // On commence à taper &quot;var order = new Order&quot;&#xA;        // L&#x27;autocomplétion propose l&#x27;initialisation complète&#xA;        // basée sur les propriétés de la classe et le contexte&#xA;    }&#xA;}">Copy</button></figure>
+<p>Les outils comme <strong>IntelliCode</strong> apprenaient de millions de repositories open-source pour proposer les patterns les plus probables. Comme le maintien de voie qui analyse les marquages au sol, l'IDE analysait le contexte pour nous maintenir sur la bonne trajectoire.</p>
+<h2 id="la-révolution-autonome-2023-aujourdhui">La révolution autonome (2023-aujourd'hui)</h2>
+<h3 id="sur-la-route-3">Sur la route</h3>
+<p>La voiture <strong>électrique avec pilote automatique</strong> change tout :</p>
+<ul>
+<li>On <strong>dit où on veut aller</strong>, la voiture s'occupe du reste.</li>
+<li>Plus de vitesses à passer, plus d'embrayage.</li>
+<li>La voiture <strong>voit</strong> à 360°, <strong>anticipe</strong> le trafic, <strong>s'adapte</strong> aux conditions.</li>
+<li>On reste vigilant, mais on <strong>supervise</strong> plus qu'on ne conduit.</li>
+</ul>
+<p>Le rôle du conducteur a fondamentalement changé : de <strong>pilote</strong> à <strong>superviseur</strong>.</p>
+<h3 id="derrière-lécran-3">Derrière l'écran</h3>
+<p>Les <strong>agents IA</strong> comme GitHub Copilot, Cursor ou les CLIs comme Claude Code ont tout transformé :</p>
+<figure class="code code-code" data-language=""><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">&gt; &quot;Crée un service d'envoi d'emails avec retry, logging,</span></span>
+<span class="line"><span class="indent">   </span><span style="--0:#24292E;--1:#E1E4E8">et configuration via IOptions&lt;T&gt;&quot;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&gt; &quot;Crée un service d&#x27;envoi d&#x27;emails avec retry, logging,&#xA;   et configuration via IOptions&lt;T&gt;&quot;">Copy</button></figure>
+<p>Et l'agent génère :</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">EmailOptions</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">const</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SectionName</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Email&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Required</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SmtpServer</span><span style="--0:#24292E;--1:#E1E4E8"> { </span><span style="--0:#BF3441;--1:#F97583">get</span><span style="--0:#24292E;--1:#E1E4E8">; </span><span style="--0:#BF3441;--1:#F97583">set</span><span style="--0:#24292E;--1:#E1E4E8">; } </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8">.Empty;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Range</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">65535</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SmtpPort</span><span style="--0:#24292E;--1:#E1E4E8"> { </span><span style="--0:#BF3441;--1:#F97583">get</span><span style="--0:#24292E;--1:#E1E4E8">; </span><span style="--0:#BF3441;--1:#F97583">set</span><span style="--0:#24292E;--1:#E1E4E8">; } </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">587</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Required</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">EmailAddress</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">FromAddress</span><span style="--0:#24292E;--1:#E1E4E8"> { </span><span style="--0:#BF3441;--1:#F97583">get</span><span style="--0:#24292E;--1:#E1E4E8">; </span><span style="--0:#BF3441;--1:#F97583">set</span><span style="--0:#24292E;--1:#E1E4E8">; } </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8">.Empty;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Range</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">10</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">MaxRetries</span><span style="--0:#24292E;--1:#E1E4E8"> { </span><span style="--0:#BF3441;--1:#F97583">get</span><span style="--0:#24292E;--1:#E1E4E8">; </span><span style="--0:#BF3441;--1:#F97583">set</span><span style="--0:#24292E;--1:#E1E4E8">; } </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">EmailService</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">IEmailService</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">EmailOptions</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">_options</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ILogger</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">EmailService</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">_logger</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">EmailService</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">IOptions</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">EmailOptions</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">ILogger</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">EmailService</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">logger</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_options </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> options.Value;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_logger </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> logger;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Task</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SendAsync</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">to</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">subject</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">body</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">for</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">attempt</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">; attempt </span><span style="--0:#BF3441;--1:#F97583">&lt;=</span><span style="--0:#24292E;--1:#E1E4E8"> _options.MaxRetries; attempt</span><span style="--0:#BF3441;--1:#F97583">++</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">try</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#616972;--1:#99A0A6">// Envoi de l'email...</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">_logger.</span><span style="--0:#6F42C1;--1:#B392F0">LogInformation</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Email envoyé à {To}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, to);</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">catch</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#6F42C1;--1:#B392F0">Exception</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ex</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">when</span><span style="--0:#24292E;--1:#E1E4E8"> (attempt </span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8"> _options.MaxRetries)</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">_logger.</span><span style="--0:#6F42C1;--1:#B392F0">LogWarning</span><span style="--0:#24292E;--1:#E1E4E8">(ex,</span></span>
+<span class="line"><span class="indent">                    </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Tentative {Attempt}/{MaxRetries} échouée&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">                    </span><span style="--0:#24292E;--1:#E1E4E8">attempt, _options.MaxRetries);</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> Task.</span><span style="--0:#6F42C1;--1:#B392F0">Delay</span><span style="--0:#24292E;--1:#E1E4E8">(TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromSeconds</span><span style="--0:#24292E;--1:#E1E4E8">(Math.</span><span style="--0:#6F42C1;--1:#B392F0">Pow</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8">, attempt)));</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public class EmailOptions&#xA;{&#xA;    public const string SectionName = &quot;Email&quot;;&#xA;&#xA;    [Required]&#xA;    public string SmtpServer { get; set; } = string.Empty;&#xA;&#xA;    [Range(1, 65535)]&#xA;    public int SmtpPort { get; set; } = 587;&#xA;&#xA;    [Required, EmailAddress]&#xA;    public string FromAddress { get; set; } = string.Empty;&#xA;&#xA;    [Range(1, 10)]&#xA;    public int MaxRetries { get; set; } = 3;&#xA;}&#xA;&#xA;public class EmailService : IEmailService&#xA;{&#xA;    private readonly EmailOptions _options;&#xA;    private readonly ILogger&lt;EmailService&gt; _logger;&#xA;&#xA;    public EmailService(&#xA;        IOptions&lt;EmailOptions&gt; options,&#xA;        ILogger&lt;EmailService&gt; logger)&#xA;    {&#xA;        _options = options.Value;&#xA;        _logger = logger;&#xA;    }&#xA;&#xA;    public async Task SendAsync(string to, string subject, string body)&#xA;    {&#xA;        for (int attempt = 1; attempt &lt;= _options.MaxRetries; attempt&#x2B;&#x2B;)&#xA;        {&#xA;            try&#xA;            {&#xA;                // Envoi de l&#x27;email...&#xA;                _logger.LogInformation(&quot;Email envoyé à {To}&quot;, to);&#xA;                return;&#xA;            }&#xA;            catch (Exception ex) when (attempt &lt; _options.MaxRetries)&#xA;            {&#xA;                _logger.LogWarning(ex,&#xA;                    &quot;Tentative {Attempt}/{MaxRetries} échouée&quot;,&#xA;                    attempt, _options.MaxRetries);&#xA;                await Task.Delay(TimeSpan.FromSeconds(Math.Pow(2, attempt)));&#xA;            }&#xA;        }&#xA;    }&#xA;}">Copy</button></figure>
+<p><strong>On ne code plus de la même manière :</strong></p>
+<p>| Avant | Maintenant |
+|-------|------------|
+| Écrire chaque ligne | Décrire l'intention |
+| Chercher dans la documentation | L'agent connaît la documentation |
+| Déboguer à tâtons | L'agent analyse et propose des corrections |
+| Copier-coller depuis Stack Overflow | L'agent génère du code adapté au contexte |
+| Écrire les tests manuellement | L'agent génère les tests du code qu'il a écrit |</p>
+<h2 id="le-parallèle-complet">Le parallèle complet</h2>
+<p>| Époque | Automobile | Développement |
+|--------|-----------|---------------|
+| <strong>2000</strong> | Boîte manuelle, pas de direction assistée | .NET 1.1, Visual Studio sans IntelliSense |
+| <strong>2007</strong> | GPS, direction assistée, régulateur | IntelliSense, LINQ, refactoring assisté |
+| <strong>2015</strong> | Caméra de recul, freinage auto, maintien de voie | Autocomplétion prédictive, analyseurs en temps réel |
+| <strong>2023</strong> | Voiture électrique, pilote automatique | Agents IA, génération de code par intention |
+| <strong>2025</strong> | On dit la destination, la voiture conduit | On décrit le besoin, l'agent développe |</p>
+<h2 id="ce-qui-na-pas-changé">Ce qui n'a pas changé</h2>
+<p>Malgré toute cette automatisation, certaines choses restent constantes :</p>
+<p><strong>Sur la route :</strong></p>
+<ul>
+<li>Il faut toujours <strong>savoir conduire</strong> pour intervenir en cas de problème.</li>
+<li>Il faut <strong>comprendre le code de la route</strong> même si la voiture le respecte seule.</li>
+<li>La <strong>responsabilité</strong> reste celle du conducteur.</li>
+<li>Il faut <strong>savoir où on veut aller</strong>.</li>
+</ul>
+<p><strong>En développement :</strong></p>
+<ul>
+<li>Il faut toujours <strong>comprendre le code</strong> que l'agent génère.</li>
+<li>Il faut <strong>maîtriser les fondamentaux</strong> : architecture, patterns, principes SOLID.</li>
+<li>La <strong>responsabilité</strong> du code en production reste celle du développeur.</li>
+<li>Il faut <strong>savoir ce qu'on veut construire</strong>.</li>
+</ul>
+<p>L'IA ne remplace pas le développeur, comme le pilote automatique ne remplace pas le conducteur. Elle transforme son rôle : moins d'exécution mécanique, plus de réflexion, de supervision et de décision.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>En 25 ans, je suis passé d'une voiture où tout reposait sur mes bras et ma mémoire à un véhicule à qui je dis simplement où je veux aller. En parallèle, je suis passé d'un éditeur de texte glorifié où je tapais chaque caractère de mémoire à un environnement où je décris mon intention et un agent la concrétise.</p>
+<p>Dans les deux cas, la courbe est la même : <strong>du tout-manuel à l'assisté, de l'assisté à l'autonome</strong>. Et dans les deux cas, la compétence fondamentale reste la même : <strong>savoir où on va, et pourquoi</strong>.</p>
+<p>La prochaine étape ? Un jour prochain, on décrira simplement le problème métier, et le système choisira lui-même l'architecture, les technologies, et déploiera la solution.</p>
+<p>Pour l'instant, gardons quand même les mains sur le volant — et les yeux sur le code.</p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
 </body>
 </html>

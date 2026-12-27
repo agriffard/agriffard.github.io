@@ -1,23 +1,391 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Principles of Software Craftsmanship - Building Excellence in Code — Antoine Griffard</title>
   <meta name="description" content="Explore the fundamental principles of Software Craftsmanship that elevate programming from mere coding to an art form focused on quality, continuous learning, and professional excellence." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/software-craftsmanship-principles/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
   <meta property="og:title" content="The Principles of Software Craftsmanship - Building Excellence in Code" />
   <meta property="og:description" content="Explore the fundamental principles of Software Craftsmanship that elevate programming from mere coding to an art form focused on quality, continuous learning, and professional excellence." />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://antoinegriffard.com/posts/software-craftsmanship-principles" />
-  <meta property="og:image" content="https://antoinegriffard.com/og/software-craftsmanship-principles.svg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/software-craftsmanship-principles/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
   <meta property="og:site_name" content="Antoine Griffard" />
-  <meta name="keywords" content="SoftwareCraftsmanship" />
-  <link rel="canonical" href="https://antoinegriffard.com/posts/software-craftsmanship-principles" />
-  <script>sessionStorage.setItem('spa-redirect', window.location.pathname); window.location.replace('/');</script>
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
 </head>
 <body>
-  <p>Redirecting to <a href="/">The Principles of Software Craftsmanship - Building Excellence in Code</a>…</p>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>The Principles of Software Craftsmanship - Building Excellence in Code</h1>
+    <p class="post-meta">
+      <time datetime="2013-11-21">21/11/2013</time>
+       · agriffard
+    </p>
+    
+    <div class="post-tags">
+      <a href="/tags/softwarecraftsmanship/" class="tag">SoftwareCraftsmanship</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#table-of-contents">Table of Contents</a></li><li><a href="#the-software-craftsmanship-manifesto">The Software Craftsmanship Manifesto</a></li><li><a href="#core-principles-of-software-craftsmanship">Core Principles of Software Craftsmanship</a><ul><li><a href="#1-well-crafted-software-over-working-software">1. Well-Crafted Software Over Working Software</a></li><li><a href="#2-steadily-adding-value">2. Steadily Adding Value</a></li><li><a href="#3-community-of-professionals">3. Community of Professionals</a></li><li><a href="#4-productive-partnerships">4. Productive Partnerships</a></li></ul></li><li><a href="#practices-that-define-software-craftsmanship">Practices That Define Software Craftsmanship</a><ul><li><a href="#test-driven-development-tdd">Test-Driven Development (TDD)</a></li><li><a href="#clean-code-principles">Clean Code Principles</a></li><li><a href="#continuous-learning">Continuous Learning</a></li><li><a href="#design-patterns-and-architecture">Design Patterns and Architecture</a></li></ul></li><li><a href="#the-craftsmans-mindset">The Craftsman's Mindset</a><ul><li><a href="#pride-in-work">Pride in Work</a></li><li><a href="#continuous-improvement">Continuous Improvement</a></li><li><a href="#teaching-and-learning">Teaching and Learning</a></li></ul></li><li><a href="#benefits-of-software-craftsmanship">Benefits of Software Craftsmanship</a><ul><li><a href="#for-developers">For Developers</a></li><li><a href="#for-organizations">For Organizations</a></li><li><a href="#for-customers">For Customers</a></li></ul></li><li><a href="#common-misconceptions">Common Misconceptions</a><ul><li><a href="#craftsmanship-slows-down-delivery">&quot;Craftsmanship Slows Down Delivery&quot;</a></li><li><a href="#its-just-about-perfect-code">&quot;It's Just About Perfect Code&quot;</a></li><li><a href="#only-senior-developers-can-be-craftsmen">&quot;Only Senior Developers Can Be Craftsmen&quot;</a></li></ul></li><li><a href="#building-a-craftsmanship-culture">Building a Craftsmanship Culture</a><ul><li><a href="#start-with-yourself">Start with Yourself</a></li><li><a href="#team-practices">Team Practices</a></li><li><a href="#organizational-support">Organizational Support</a></li></ul></li><li><a href="#measuring-craftsmanship">Measuring Craftsmanship</a><ul><li><a href="#code-quality-metrics">Code Quality Metrics</a></li><li><a href="#team-metrics">Team Metrics</a></li></ul></li><li><a href="#the-future-of-software-craftsmanship">The Future of Software Craftsmanship</a></li><li><a href="#getting-started">Getting Started</a></li><li><a href="#conclusion">Conclusion</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>Software Craftsmanship is more than just writing code.</p>
+<p>It's a mindset, a philosophy, and a commitment to excellence that transforms developers into true artisans of their craft. In an industry where &quot;just make it work&quot; often takes precedence, Software Craftsmanship reminds us that how we build software matters as much as what we build.</p>
+<p>This movement, crystallized in the <strong>Software Craftsmanship Manifesto</strong>, builds upon the Agile principles while emphasizing the human aspect of software development and the pursuit of mastery.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h2 id="the-software-craftsmanship-manifesto">The Software Craftsmanship Manifesto</h2>
+<p>In 2009, a group of software developers created the Software Craftsmanship Manifesto as an extension to the Agile Manifesto. It states:</p>
+<blockquote>
+<p><strong>As aspiring Software Craftsmen we are raising the bar of professional software development by practicing it and helping others learn the craft. Through this work we have come to value:</strong></p>
+<ul>
+<li><strong>Not only working software, but also well-crafted software</strong></li>
+<li><strong>Not only responding to change, but also steadily adding value</strong></li>
+<li><strong>Not only individuals and interactions, but also a community of professionals</strong></li>
+<li><strong>Not only customer collaboration, but also productive partnerships</strong></li>
+</ul>
+<p><strong>That is, in pursuit of the items on the left we have found the items on the right to be indispensable.</strong></p>
+</blockquote>
+<h2 id="core-principles-of-software-craftsmanship">Core Principles of Software Craftsmanship</h2>
+<h3 id="1-well-crafted-software-over-working-software">1. <strong>Well-Crafted Software Over Working Software</strong></h3>
+<p>While working software is essential, craftsmen understand that <em>how</em> software works is equally important. Well-crafted software is:</p>
+<ul>
+<li><strong>Readable</strong>: Code that tells a story and can be understood by future developers.</li>
+<li><strong>Maintainable</strong>: Easy to modify, extend, and debug.</li>
+<li><strong>Testable</strong>: Designed with testing in mind from the ground up.</li>
+<li><strong>Performant</strong>: Efficient in its use of resources.</li>
+<li><strong>Secure</strong>: Built with security considerations throughout.</li>
+</ul>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Instead of this:</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">void</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ProcessOrder</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">id</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">status</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">double</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">amount</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Complex logic mixed with data access</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">var</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">order</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> db.Orders.</span><span style="--0:#6F42C1;--1:#B392F0">Find</span><span style="--0:#24292E;--1:#E1E4E8">(id);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (status </span><span style="--0:#BF3441;--1:#F97583">==</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;approved&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">&amp;&amp;</span><span style="--0:#24292E;--1:#E1E4E8"> amount </span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">order.Status </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> status;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">order.Amount </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> amount;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">db.</span><span style="--0:#6F42C1;--1:#B392F0">SaveChanges</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">SendEmail</span><span style="--0:#24292E;--1:#E1E4E8">(order.CustomerEmail, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Order processed&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Craftsmen write this:</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OrderProcessor</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IOrderRepository</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">_orderRepository</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IEmailService</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">_emailService</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IOrderValidator</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">_validator</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Task</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">OrderResult</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">ProcessOrderAsync</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">ProcessOrderCommand</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">command</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">var</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">validationResult</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> _validator.</span><span style="--0:#6F42C1;--1:#B392F0">ValidateAsync</span><span style="--0:#24292E;--1:#E1E4E8">(command);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#BF3441;--1:#F97583">!</span><span style="--0:#24292E;--1:#E1E4E8">validationResult.IsValid)</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> OrderResult.</span><span style="--0:#6F42C1;--1:#B392F0">Failure</span><span style="--0:#24292E;--1:#E1E4E8">(validationResult.Errors);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">var</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">order</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> _orderRepository.</span><span style="--0:#6F42C1;--1:#B392F0">GetByIdAsync</span><span style="--0:#24292E;--1:#E1E4E8">(command.OrderId);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (order </span><span style="--0:#BF3441;--1:#F97583">==</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> OrderResult.</span><span style="--0:#6F42C1;--1:#B392F0">NotFound</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">order.</span><span style="--0:#6F42C1;--1:#B392F0">Process</span><span style="--0:#24292E;--1:#E1E4E8">(command.Status, command.Amount);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> _orderRepository.</span><span style="--0:#6F42C1;--1:#B392F0">SaveAsync</span><span style="--0:#24292E;--1:#E1E4E8">(order);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> _emailService.</span><span style="--0:#6F42C1;--1:#B392F0">SendOrderProcessedNotificationAsync</span><span style="--0:#24292E;--1:#E1E4E8">(order);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> OrderResult.</span><span style="--0:#6F42C1;--1:#B392F0">Success</span><span style="--0:#24292E;--1:#E1E4E8">(order);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Instead of this:&#xA;public void ProcessOrder(int id, string status, double amount)&#xA;{&#xA;    // Complex logic mixed with data access&#xA;    var order = db.Orders.Find(id);&#xA;    if (status == &quot;approved&quot; &amp;&amp; amount &gt; 0)&#xA;    {&#xA;        order.Status = status;&#xA;        order.Amount = amount;&#xA;        db.SaveChanges();&#xA;        SendEmail(order.CustomerEmail, &quot;Order processed&quot;);&#xA;    }&#xA;}&#xA;&#xA;// Craftsmen write this:&#xA;public class OrderProcessor&#xA;{&#xA;    private readonly IOrderRepository _orderRepository;&#xA;    private readonly IEmailService _emailService;&#xA;    private readonly IOrderValidator _validator;&#xA;&#xA;    public async Task&lt;OrderResult&gt; ProcessOrderAsync(ProcessOrderCommand command)&#xA;    {&#xA;        var validationResult = await _validator.ValidateAsync(command);&#xA;        if (!validationResult.IsValid)&#xA;            return OrderResult.Failure(validationResult.Errors);&#xA;&#xA;        var order = await _orderRepository.GetByIdAsync(command.OrderId);&#xA;        if (order == null)&#xA;            return OrderResult.NotFound();&#xA;&#xA;        order.Process(command.Status, command.Amount);&#xA;&#xA;        await _orderRepository.SaveAsync(order);&#xA;        await _emailService.SendOrderProcessedNotificationAsync(order);&#xA;&#xA;        return OrderResult.Success(order);&#xA;    }&#xA;}">Copy</button></figure>
+<h3 id="2-steadily-adding-value">2. <strong>Steadily Adding Value</strong></h3>
+<p>Software Craftsmen don't just respond to change, they anticipate it and build systems that can evolve gracefully. This involves:</p>
+<ul>
+<li><strong>Incremental improvement</strong>: Continuously refactoring and enhancing code quality.</li>
+<li><strong>Technical debt management</strong>: Regularly paying down technical debt rather than letting it accumulate.</li>
+<li><strong>Knowledge sharing</strong>: Documenting decisions and sharing insights with the team.</li>
+<li><strong>Process improvement</strong>: Reflecting on and improving development practices.</li>
+</ul>
+<h3 id="3-community-of-professionals">3. <strong>Community of Professionals</strong></h3>
+<p>Craftsmanship thrives in a community where knowledge is shared freely and standards are maintained collectively:</p>
+<ul>
+<li><strong>Mentorship</strong>: Experienced craftsmen guide newcomers.</li>
+<li><strong>Code reviews</strong>: Collaborative examination of code for quality and learning.</li>
+<li><strong>Pair programming</strong>: Sharing knowledge and maintaining quality in real-time.</li>
+<li><strong>Technical discussions</strong>: Regular conversations about techniques, tools, and best practices.</li>
+</ul>
+<h3 id="4-productive-partnerships">4. <strong>Productive Partnerships</strong></h3>
+<p>Beyond customer collaboration, craftsmen build partnerships that create mutual value:</p>
+<ul>
+<li><strong>Transparency</strong>: Honest communication about capabilities, limitations, and timelines.</li>
+<li><strong>Education</strong>: Helping stakeholders understand technical decisions and trade-offs.</li>
+<li><strong>Shared ownership</strong>: Working together toward common goals rather than adversarial relationships.</li>
+<li><strong>Long-term thinking</strong>: Building relationships that extend beyond individual projects.</li>
+</ul>
+<h2 id="practices-that-define-software-craftsmanship">Practices That Define Software Craftsmanship</h2>
+<h3 id="test-driven-development-tdd">Test-Driven Development (TDD)</h3>
+<p>TDD is not just about testing, it's about design. By writing tests first, craftsmen:</p>
+<ul>
+<li>Design cleaner, more focused APIs</li>
+<li>Ensure code is testable from the start</li>
+<li>Create living documentation of system behavior</li>
+<li>Build confidence in making changes</li>
+</ul>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Example TDD cycle for a validation service</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Test</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">void</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Should_Return_Invalid_When_Email_Is_Empty</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Arrange</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">var</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">validator</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">EmailValidator</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">var</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">email</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Act</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">var</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">result</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> validator.</span><span style="--0:#6F42C1;--1:#B392F0">Validate</span><span style="--0:#24292E;--1:#E1E4E8">(email);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Assert</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Assert.</span><span style="--0:#6F42C1;--1:#B392F0">IsFalse</span><span style="--0:#24292E;--1:#E1E4E8">(result.IsValid);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Assert.</span><span style="--0:#6F42C1;--1:#B392F0">Contains</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Email is required&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, result.Errors);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Example TDD cycle for a validation service&#xA;[Test]&#xA;public void Should_Return_Invalid_When_Email_Is_Empty()&#xA;{&#xA;    // Arrange&#xA;    var validator = new EmailValidator();&#xA;    var email = &quot;&quot;;&#xA;&#xA;    // Act&#xA;    var result = validator.Validate(email);&#xA;&#xA;    // Assert&#xA;    Assert.IsFalse(result.IsValid);&#xA;    Assert.Contains(&quot;Email is required&quot;, result.Errors);&#xA;}">Copy</button></figure>
+<h3 id="clean-code-principles">Clean Code Principles</h3>
+<p>Craftsmen follow Robert C. Martin's Clean Code principles:</p>
+<ul>
+<li><strong>Meaningful names</strong>: Variables, functions, and classes have names that reveal intent.</li>
+<li><strong>Small functions</strong>: Functions do one thing and do it well.</li>
+<li><strong>Clear comments</strong>: Comments explain <em>why</em>, not <em>what</em>.</li>
+<li><strong>Consistent formatting</strong>: Code follows consistent style guidelines.</li>
+<li><strong>Error handling</strong>: Proper exception handling without obscuring logic.</li>
+</ul>
+<h3 id="continuous-learning">Continuous Learning</h3>
+<p>The craft demands constant improvement:</p>
+<ul>
+<li><strong>Reading</strong>: Books, articles, and research papers.</li>
+<li><strong>Practice</strong>: Coding katas, side projects, and experiments.</li>
+<li><strong>Conferences</strong>: Attending and speaking at industry events.</li>
+<li><strong>Open source</strong>: Contributing to and learning from open source projects.</li>
+</ul>
+<h3 id="design-patterns-and-architecture">Design Patterns and Architecture</h3>
+<p>Understanding when and how to apply:</p>
+<ul>
+<li><strong>SOLID principles</strong>: Foundation for maintainable object-oriented design.</li>
+<li><strong>Design patterns</strong>: Common solutions to recurring problems.</li>
+<li><strong>Architectural patterns</strong>: Structuring applications for scalability and maintainability.</li>
+<li><strong>Domain-Driven Design</strong>: Modeling complex business domains effectively.</li>
+</ul>
+<h2 id="the-craftsmans-mindset">The Craftsman's Mindset</h2>
+<h3 id="pride-in-work">Pride in Work</h3>
+<p>Craftsmen take personal responsibility for the quality of their work. They:</p>
+<ul>
+<li>Sign their code with confidence.</li>
+<li>Take ownership of bugs and work to prevent them.</li>
+<li>Strive for excellence even under pressure.</li>
+<li>View their work as a reflection of their professional identity.</li>
+</ul>
+<h3 id="continuous-improvement">Continuous Improvement</h3>
+<p>The Japanese concept of <strong>Kaizen</strong> (continuous improvement) is central to craftsmanship:</p>
+<ul>
+<li>Regular retrospectives on both successes and failures.</li>
+<li>Experimenting with new techniques and tools.</li>
+<li>Measuring and improving key metrics (cycle time, defect rates, etc.).</li>
+<li>Sharing learnings with the broader community
+.</li>
+</ul>
+<h3 id="teaching-and-learning">Teaching and Learning</h3>
+<p>Craftsmen understand that teaching is one of the best ways to learn:</p>
+<ul>
+<li>Mentoring junior developers.</li>
+<li>Writing blog posts and documentation.</li>
+<li>Giving presentations and workshops.</li>
+<li>Contributing to open source projects.</li>
+</ul>
+<h2 id="benefits-of-software-craftsmanship">Benefits of Software Craftsmanship</h2>
+<h3 id="for-developers">For Developers</h3>
+<ul>
+<li><strong>Professional growth</strong>: Continuous learning and skill development.</li>
+<li><strong>Job satisfaction</strong>: Pride in creating quality work.</li>
+<li><strong>Career opportunities</strong>: Recognition as a skilled professional.</li>
+<li><strong>Community</strong>: Connection with like-minded professionals.</li>
+</ul>
+<h3 id="for-organizations">For Organizations</h3>
+<ul>
+<li><strong>Higher quality software</strong>: Fewer bugs, better performance, improved security.</li>
+<li><strong>Reduced maintenance costs</strong>: Well-crafted code is easier to maintain and extend.</li>
+<li><strong>Faster delivery</strong>: Clean code enables faster development in the long run.</li>
+<li><strong>Better team dynamics</strong>: Collaborative culture focused on quality.</li>
+</ul>
+<h3 id="for-customers">For Customers</h3>
+<ul>
+<li><strong>Reliable software</strong>: Applications that work as expected.</li>
+<li><strong>Faster feature delivery</strong>: Well-architected systems enable rapid feature development.</li>
+<li><strong>Lower total cost of ownership</strong>: Quality software requires less maintenance and support.</li>
+<li><strong>Competitive advantage</strong>: Better software can provide market advantages.</li>
+</ul>
+<h2 id="common-misconceptions">Common Misconceptions</h2>
+<h3 id="craftsmanship-slows-down-delivery">&quot;Craftsmanship Slows Down Delivery&quot;</h3>
+<p><strong>Reality</strong>: While craftsmanship may slow initial delivery slightly, it dramatically speeds up long-term development by reducing technical debt and making changes easier.</p>
+<h3 id="its-just-about-perfect-code">&quot;It's Just About Perfect Code&quot;</h3>
+<p><strong>Reality</strong>: Craftsmanship is about appropriate quality for the context. Sometimes &quot;good enough&quot; is the right choice, but that choice should be conscious and deliberate.</p>
+<h3 id="only-senior-developers-can-be-craftsmen">&quot;Only Senior Developers Can Be Craftsmen&quot;</h3>
+<p><strong>Reality</strong>: Craftsmanship is a mindset that can be adopted at any experience level. Junior developers who embrace these principles often grow faster than those who don't.</p>
+<h2 id="building-a-craftsmanship-culture">Building a Craftsmanship Culture</h2>
+<h3 id="start-with-yourself">Start with Yourself</h3>
+<ul>
+<li>Practice writing clean, well-tested code.</li>
+<li>Continuously learn and improve your skills.</li>
+<li>Share knowledge with teammates.</li>
+<li>Take responsibility for quality.</li>
+</ul>
+<h3 id="team-practices">Team Practices</h3>
+<ul>
+<li><strong>Code reviews</strong>: Make them collaborative learning opportunities.</li>
+<li><strong>Pair programming</strong>: Share knowledge and maintain quality standards.</li>
+<li><strong>Technical discussions</strong>: Regular conversations about code quality and best practices.</li>
+<li><strong>Retrospectives</strong>: Reflect on and improve team practices.</li>
+</ul>
+<h3 id="organizational-support">Organizational Support</h3>
+<ul>
+<li><strong>Time for quality</strong>: Allow time for refactoring and technical debt reduction.</li>
+<li><strong>Learning budget</strong>: Support conference attendance, book purchases, and training.</li>
+<li><strong>Career progression</strong>: Recognize and reward quality craftsmanship.</li>
+<li><strong>Tool investment</strong>: Provide the tools needed to write quality code.</li>
+</ul>
+<h2 id="measuring-craftsmanship">Measuring Craftsmanship</h2>
+<p>While craftsmanship can seem subjective, there are measurable indicators:</p>
+<h3 id="code-quality-metrics">Code Quality Metrics</h3>
+<ul>
+<li><strong>Cyclomatic complexity</strong>: Simpler code is generally better.</li>
+<li><strong>Test coverage</strong>: High coverage indicates attention to quality.</li>
+<li><strong>Code duplication</strong>: Lower duplication suggests better design.</li>
+<li><strong>Technical debt ratio</strong>: Track and manage technical debt.</li>
+</ul>
+<h3 id="team-metrics">Team Metrics</h3>
+<ul>
+<li><strong>Defect rates</strong>: Fewer bugs indicate higher quality.</li>
+<li><strong>Cycle time</strong>: How quickly features move from idea to production.</li>
+<li><strong>Lead time</strong>: Time from customer request to delivery.</li>
+<li><strong>Developer satisfaction</strong>: Happy developers tend to write better code.</li>
+</ul>
+<h2 id="the-future-of-software-craftsmanship">The Future of Software Craftsmanship</h2>
+<p>As software becomes increasingly central to business and society, the principles of craftsmanship become more important:</p>
+<ul>
+<li><strong>AI and automation</strong>: Tools change, but the need for thoughtful design remains.</li>
+<li><strong>Complexity management</strong>: As systems grow more complex, craftsmanship principles help manage that complexity.</li>
+<li><strong>Ethical responsibility</strong>: Craftsmen consider the broader impact of their work.</li>
+<li><strong>Sustainability</strong>: Building software that can evolve and adapt over time.</li>
+</ul>
+<h2 id="getting-started">Getting Started</h2>
+<p>If you're inspired to embrace Software Craftsmanship:</p>
+<ol>
+<li><strong>Read</strong>: Start with &quot;Clean Code&quot; by Robert C. Martin and &quot;The Software Craftsman&quot; by Sandro Mancuso.</li>
+<li><strong>Practice</strong>: Try coding katas and practice TDD.</li>
+<li><strong>Connect</strong>: Join local user groups and online communities.</li>
+<li><strong>Contribute</strong>: Participate in open source projects.</li>
+<li><strong>Teach</strong>: Share what you learn with others.</li>
+</ol>
+<h2 id="conclusion">Conclusion</h2>
+<p>Software Craftsmanship is not about perfection, it's about caring. It's about taking pride in your work, continuously improving your skills, and building software that makes a positive impact on the world.</p>
+<p>In an industry that often prioritizes speed over quality, craftsmen remind us that the two are not mutually exclusive. By building well-crafted software, we create systems that are not only functional today but will continue to serve users effectively long into the future.</p>
+<p>The journey of craftsmanship is never complete. There's always more to learn, better ways to solve problems, and new challenges to tackle. But that's what makes it exciting and that's what makes it a craft worth pursuing.</p>
+<blockquote>
+<p><em>The only way to make the deadline (the only way to go fast) is to keep the code as clean as possible at all times.</em> — Robert C. Martin</p>
+</blockquote>
+<p>As software continues to shape our world, the principles of Software Craftsmanship become not just professional aspirations but ethical imperatives. We owe it to our users, our colleagues, and ourselves to treat software development as the craft it truly is.</p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
 </body>
 </html>
