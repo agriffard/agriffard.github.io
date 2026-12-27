@@ -1,0 +1,15 @@
+---
+title: Categories
+permalink: /categories/
+---
+<section class="tags-page">
+  <h1 class="page-title">Categories</h1>
+  <div class="tag-cloud">
+    {% assign categories = collections.post | group_by: "categories" | sort: "label" %}
+    {% for category in categories %}
+    <a href="/categories/{{ category.slug }}/" class="tag">
+      {{ category.label }} <span class="tag-count">({{ category.size }})</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

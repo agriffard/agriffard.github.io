@@ -1,0 +1,26 @@
+---
+title: Articles
+pagination:
+  data: collections.post
+  size: 5
+  reverse: true
+  alias: posts
+---
+{%- assign featured = collections.post | where_exp: "post", "post.data.featured == true" | reverse %}
+{% if pagination.pageNumber == 0 and featured.size > 0 %}
+<section class="featured-section">
+  <h2 class="section-title">Featured</h2>
+  <div class="featured-grid">
+    {% for post in featured limit: 3 %}
+      {% include "article-card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+<section class="posts-list" id="posts-list">
+  <h1 class="page-title">Articles</h1>
+  {% for post in pagination.items %}
+    {% include "article-card.html" %}
+  {% endfor %}
+  {% include "pagination.html" %}
+</section>

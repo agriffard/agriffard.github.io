@@ -17,42 +17,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup .NET 11
+      - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '11.x'
 
-      - name: Cache NuGet
-        uses: actions/cache@v4
-        with:
-          path: ~/.nuget/packages
-          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
-          restore-keys: nuget-${{ runner.os }}-
-
-      - name: Restore
-        run: dotnet restore Blog.slnx
-
-      # MSBuild déclenche GenerateContentManifest (BeforeTargets="BeforeBuild")
-      # puis PatchBaseHref (AfterTargets="Publish")
-      - name: Publish
+      - name: Install Douze
         run: |
-          dotnet publish src/Blog.Wasm/Blog.Wasm.csproj \
-            --configuration Release \
-            --output publish \
-            /p:SiteBaseUrl=https://antoinegriffard.com
+          dotnet tool install --global douze --version 0.6.1
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
 
-      - name: Fix SPA routing
-        run: cp publish/wwwroot/index.html publish/wwwroot/404.html
+      - name: Install site tools
+        run: douze tools install --source blog
 
-      - name: Verify manifest.json
-        run: |
-          [ -f publish/wwwroot/data/manifest.json ] || { echo "::error::manifest.json absent"; exit 1; }
-          echo "manifest.json OK — $(jq '.posts | length' publish/wwwroot/data/manifest.json) articles"
+      - name: Build site
+        run: douze build --source blog --output publish
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: publish/wwwroot
+          publish_dir: publish
           force_orphan: false
           commit_message: "deploy: ${{ github.sha }} — ${{ github.event.head_commit.message }}"

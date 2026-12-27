@@ -1,0 +1,11 @@
+{% if pagination.pages.size > 1 %}
+<nav class="pagination" aria-label="Pagination">
+  {% if pagination.page.previous %}
+  <a rel="prev" href="{{ pagination.page.previous.href | replace: "index.html", "" }}">←</a>
+  {% endif %}
+  <span class="pagination-info">Page {{ pagination.pageNumber | plus: 1 }} of {{ pagination.pages.size }}</span>
+  {% if pagination.page.next %}
+  <a rel="next" href="{{ pagination.page.next.href | replace: "index.html", "" }}">→</a>
+  {% endif %}
+</nav>
+{% endif %}

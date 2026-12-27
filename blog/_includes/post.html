@@ -1,0 +1,27 @@
+---
+layout: base.html
+---
+<article class="post">
+  <header class="post-header">
+    <h1>{{ title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ date | date: "%Y-%m-%d" }}">{{ date | date: "%d/%m/%Y" }}</time>
+      {% if author %} · {{ author }}{% endif %}
+    </p>
+    {% assign post_tags = tags | terms: "tags" %}
+    <div class="post-tags">
+      {% for tag in post_tags %}<a href="/tags/{{ tag.slug }}/" class="tag">{{ tag.label }}</a>{% endfor %}
+    </div>
+  </header>
+  <div class="post-layout">
+    {% if toc.size > 0 %}
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        {{ toc | toc }}
+      </details>
+    </nav>
+    {% endif %}
+    <div class="post-content prose">{{ content }}</div>
+  </div>
+</article>

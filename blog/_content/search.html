@@ -1,0 +1,16 @@
+---
+title: Recherche
+description: Rechercher dans les articles
+permalink: /search/
+---
+<section class="search-page">
+  <h1 class="page-title">Recherche</h1>
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script src="/pagefind/pagefind-ui.js"></script>
+  <div id="search"></div>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      new PagefindUI({ element: "#search", showSubResults: true });
+    });
+  </script>
+</section>

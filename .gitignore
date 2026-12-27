@@ -419,15 +419,18 @@ FodyWeavers.xsd
 
 # ── Blarkdown-specific ─────────────────────────────────────────────
 # Fichiers générés au build — jamais committés
-src/Blog.Wasm/wwwroot/data/manifest.json
-src/Blog.Wasm/wwwroot/data/search-index.json
-src/Blog.Wasm/wwwroot/rss.xml
-src/Blog.Wasm/wwwroot/og/
-src/Blog.Wasm/wwwroot/posts/
-src/Blog.Wasm/wwwroot/content/**/*.html
+blog/data/manifest.json
+blog/data/search-index.json
+blog/rss.xml
+blog/og/
+blog/posts/
+blog/content/**/*.html
+blog/.douze/
+_site/
+draft-check/
 
 # skills.json is hand-authored, keep it
-!src/Blog.Wasm/wwwroot/data/skills.json
+!blog/data/skills.json
 
 # Config locale
-src/Blog.Wasm/wwwroot/appsettings.Development.json
+blog/appsettings.Development.json

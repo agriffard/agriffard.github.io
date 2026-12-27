@@ -1,0 +1,28 @@
+<article class="article-card no-heading-anchors">
+  {% if post.data.cover and post.data.cover != empty %}
+    {% unless post.data.cover contains "og/" %}
+    <a href="{{ post.url | replace: "index.html", "" }}" class="article-card-cover">
+      <img src="/{{ post.data.cover }}" alt="{{ post.data.title }}" loading="lazy" width="800" height="200" />
+    </a>
+    {% endunless %}
+  {% endif %}
+  <div class="article-card-body">
+    <h2 class="article-card-title">
+      <a href="{{ post.url | replace: "index.html", "" }}">{{ post.data.title }}</a>
+    </h2>
+    <div class="article-card-meta">
+      <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%d/%m/%Y" }}</time>
+    </div>
+    {% if post.data.description %}
+    <p class="article-card-excerpt">{{ post.data.description }}</p>
+    {% else %}
+    <div class="article-card-excerpt">{{ post | excerpt }}</div>
+    {% endif %}
+    {% assign post_tags = post.data.tags | terms: "tags" %}
+    {% if post_tags.size > 0 %}
+    <div class="article-card-tags">
+      {% for tag in post_tags %}<a href="/tags/{{ tag.slug }}/" class="tag">{{ tag.label }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</article>
