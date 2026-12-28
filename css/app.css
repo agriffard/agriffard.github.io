@@ -307,6 +307,13 @@ body {
 .archive-list time { color: var(--text-secondary); font-size: 0.85rem; min-width: 60px; }
 
 /* ── Search ──────────────────────────────────────────────────────── */
+.search-page #search {
+    --pagefind-ui-primary: var(--accent);
+    --pagefind-ui-text: var(--text);
+    --pagefind-ui-background: var(--bg-secondary);
+    --pagefind-ui-border: var(--border);
+    --pagefind-ui-tag: var(--tag-bg);
+}
 .search-input-wrapper { margin-bottom: 1.5rem; }
 .search-input {
     width: 100%;
