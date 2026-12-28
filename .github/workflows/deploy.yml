@@ -24,7 +24,7 @@ jobs:
 
       - name: Install Douze
         run: |
-          dotnet tool install --global douze --version 0.6.1
+          dotnet tool install --global douze
           echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
 
       - name: Install site tools
