@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orchard Core and Blazor: Combining CMS and Modern UI — Antoine Griffard</title>
+  <meta name="description" content="Combine Orchard Core&#x27;s CMS, content model, and modular rendering with Blazor components, choosing between server-side, WebAssembly, and API-hosted integration." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/orchard-core-and-blazor-combining-cms-and-modern-ui/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
+  <meta property="og:title" content="Orchard Core and Blazor: Combining CMS and Modern UI" />
+  <meta property="og:description" content="Combine Orchard Core&#x27;s CMS, content model, and modular rendering with Blazor components, choosing between server-side, WebAssembly, and API-hosted integration." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/orchard-core-and-blazor-combining-cms-and-modern-ui/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
+  <meta property="og:site_name" content="Antoine Griffard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>Orchard Core and Blazor: Combining CMS and Modern UI</h1>
+    <p class="post-meta">
+      <time datetime="2026-10-05">05/10/2026</time>
+       · agriffard
+    </p>
+    <div class="post-tags">
+      <a href="/tags/orchardcore/" class="tag">OrchardCore</a><a href="/tags/blazor/" class="tag">Blazor</a><a href="/tags/dotnet/" class="tag">DotNet</a><a href="/tags/cms/" class="tag">CMS</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#choose-an-integration-boundary">Choose an integration boundary</a></li><li><a href="#use-server-rendered-content-for-the-cms">Use server-rendered content for the CMS</a></li><li><a href="#blazor-server-components">Blazor Server components</a></li><li><a href="#blazor-webassembly-components">Blazor WebAssembly components</a></li><li><a href="#host-a-separate-blazor-application">Host a separate Blazor application</a></li><li><a href="#combining-orchard-core-content-and-blazor-state">Combining Orchard Core content and Blazor state</a></li><li><a href="#authentication">Authentication</a></li><li><a href="#content-editing-and-preview">Content editing and preview</a></li><li><a href="#use-orchard-tenants-intentionally">Use Orchard tenants intentionally</a></li><li><a href="#modules-and-project-structure">Modules and project structure</a></li><li><a href="#api-design">API design</a></li><li><a href="#seo-and-progressive-enhancement">SEO and progressive enhancement</a></li><li><a href="#a-hybrid-example">A hybrid example</a></li><li><a href="#when-not-to-combine-them">When not to combine them</a></li><li><a href="#conclusion">Conclusion</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>Orchard Core and Blazor solve different problems.</p>
+<p>Orchard Core provides a modular CMS: content types, parts and fields, workflows, tenants, themes, authorization, recipes, and a configurable rendering pipeline. Blazor provides a component model for building interactive C# user interfaces.</p>
+<p>Combining them works best when the CMS owns content and editorial workflow, and Blazor owns the interactive experience. It does not require replacing the Orchard Core rendering system or embedding an entire application in one page.</p>
+<h2 id="choose-an-integration-boundary">Choose an integration boundary</h2>
+<p>The most important decision is where Blazor executes.</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Best fit</th>
+<th>Tradeoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blazor Server component inside Orchard</td>
+<td>Rich forms and dashboards with server access</td>
+<td>Requires a persistent SignalR connection</td>
+</tr>
+<tr>
+<td>Blazor WebAssembly component inside Orchard</td>
+<td>Interactive client-side widgets</td>
+<td>More startup cost and a separate API boundary</td>
+</tr>
+<tr>
+<td>Blazor application hosted separately</td>
+<td>A complete application with its own navigation</td>
+<td>CMS content must be requested and controlled explicitly</td>
+</tr>
+<tr>
+<td>Razor UI calling Blazor for isolated features</td>
+<td>Incremental adoption</td>
+<td>Extra hosting and component complexity</td>
+</tr>
+</tbody>
+</table>
+<p>Orchard Core remains a useful host for server-rendered pages and Blazor Server components. A Blazor WebAssembly app can also consume Orchard content through APIs, GraphQL, or a deliberately exposed read model.</p>
+<h2 id="use-server-rendered-content-for-the-cms">Use server-rendered content for the CMS</h2>
+<p>Start with Orchard Core for pages that primarily contain managed content.</p>
+<p>An article can use Orchard Core content parts and fields, remain visible to themes and search engines, and render through the normal Shape pipeline:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Orchard Core page</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">├── Layout</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">├── Content item</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">├── Article title</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">├── Article body</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">├── Author</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">└── Blazor ordering widget</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Orchard Core page&#xA;├── Layout&#xA;├── Content item&#xA;├── Article title&#xA;├── Article body&#xA;├── Author&#xA;└── Blazor ordering widget">Copy</button></figure>
+<p>This gives editors control over the article and allows developers to add a focused interactive component.</p>
+<figure class="code code-code" data-language="razor"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">@page</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;/shop&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">h1</span><span style="--0:#24292E;--1:#E1E4E8">&gt;Shop&lt;/</span><span style="--0:#1E7734;--1:#85E89D">h1</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#B31D28;--0fs:italic;--1:#FDAEB7;--1fs:italic">ProductSearch</span><span style="--0:#24292E;--1:#E1E4E8"> /&gt;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="@page &quot;/shop&quot;&#xA;&#xA;&lt;h1&gt;Shop&lt;/h1&gt;&#xA;&#xA;&lt;ProductSearch /&gt;">Copy</button></figure>
+<p>The page should not wait for a WebAssembly runtime merely to render static article text. Blazor should enhance the page where interaction adds value.</p>
+<h2 id="blazor-server-components">Blazor Server components</h2>
+<p>Blazor Server is often the simplest integration inside an Orchard Core application.</p>
+<p>It executes C# on the server and streams UI updates over a SignalR connection. It can use server-side services and existing application dependencies more directly.</p>
+<p>For example, an interactive filter may look like this:</p>
+<figure class="code code-code" data-language="razor"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">@using</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">ComponentModel</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">div</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">class</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;product-filter&quot;</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">label</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Search</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">input</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">@bind</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;SearchText&quot;</span></span>
+<span class="line"><span class="indent">               </span><span style="--0:#6F42C1;--1:#B392F0">@bind:event</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;oninput&quot;</span></span>
+<span class="line"><span class="indent">               </span><span style="--0:#6F42C1;--1:#B392F0">class</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;form-control&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">label</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">button</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">class</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;btn btn-primary&quot;</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#6F42C1;--1:#B392F0">@onclick</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;SearchAsync&quot;</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#6F42C1;--1:#B392F0">disabled</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;@IsSearching&quot;</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Search</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">button</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">div</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">@if</span><span style="--0:#24292E;--1:#E1E4E8"> (Products </span><span style="--0:#BF3441;--1:#F97583">is</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">not</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">ul</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">@foreach (var product in Products)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">li</span><span style="--0:#24292E;--1:#E1E4E8">&gt;@product.Name&lt;/li&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">ul</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">@code</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Parameter</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> string Category { get; set; </span><span style="--0:#BF3441;--1:#F97583">}</span><span style="--0:#24292E;--1:#E1E4E8"> = &quot;&quot;;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[Inject]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">public required IProductQuery ProductQuery { get; set; }</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">private string SearchText { get; set; } = &quot;&quot;;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">private bool IsSearching { get; set; }</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">private IReadOnlyList&lt;</span><span style="--0:#B31D28;--0fs:italic;--1:#FDAEB7;--1fs:italic">ProductSummary</span><span style="--0:#24292E;--1:#E1E4E8">&gt;? Products { get; set; }</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">private async Task SearchAsync()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">IsSearching = true;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">try</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">Products = await ProductQuery.SearchAsync(</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">Category,</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">SearchText);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">finally</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">IsSearching </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">false</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="@using System.ComponentModel&#xA;&#xA;&lt;div class=&quot;product-filter&quot;&gt;&#xA;    &lt;label&gt;&#xA;        Search&#xA;        &lt;input @bind=&quot;SearchText&quot;&#xA;               @bind:event=&quot;oninput&quot;&#xA;               class=&quot;form-control&quot; /&gt;&#xA;    &lt;/label&gt;&#xA;&#xA;    &lt;button class=&quot;btn btn-primary&quot;&#xA;            @onclick=&quot;SearchAsync&quot;&#xA;            disabled=&quot;@IsSearching&quot;&gt;&#xA;        Search&#xA;    &lt;/button&gt;&#xA;&lt;/div&gt;&#xA;&#xA;@if (Products is not null)&#xA;{&#xA;    &lt;ul&gt;&#xA;        @foreach (var product in Products)&#xA;        {&#xA;            &lt;li&gt;@product.Name&lt;/li&gt;&#xA;        }&#xA;    &lt;/ul&gt;&#xA;}&#xA;&#xA;@code {&#xA;    [Parameter]&#xA;    public string Category { get; set; } = &quot;&quot;;&#xA;&#xA;    [Inject]&#xA;    public required IProductQuery ProductQuery { get; set; }&#xA;&#xA;    private string SearchText { get; set; } = &quot;&quot;;&#xA;    private bool IsSearching { get; set; }&#xA;    private IReadOnlyList&lt;ProductSummary&gt;? Products { get; set; }&#xA;&#xA;    private async Task SearchAsync()&#xA;    {&#xA;        IsSearching = true;&#xA;&#xA;        try&#xA;        {&#xA;            Products = await ProductQuery.SearchAsync(&#xA;                Category,&#xA;                SearchText);&#xA;        }&#xA;        finally&#xA;        {&#xA;            IsSearching = false;&#xA;        }&#xA;    }&#xA;}">Copy</button></figure>
+<p>The query can be a separate Orchard module, a service backed by content items, or an external catalog API.</p>
+<p>Blazor Server should be used cautiously for high-concurrency, latency-sensitive, or long-lived disconnected experiences. Each connected circuit has server state and scaling implications.</p>
+<h2 id="blazor-webassembly-components">Blazor WebAssembly components</h2>
+<p>Blazor WebAssembly can run an interactive experience entirely in the browser after the application assemblies are downloaded.</p>
+<p>This model is useful for:</p>
+<ul>
+<li>calculators;</li>
+<li>configurators;</li>
+<li>offline-capable tools;</li>
+<li>rich client dashboards;</li>
+<li>interactions that do not need server round trips for every UI event;</li>
+<li>applications where the browser owns some or all state.</li>
+</ul>
+<p>The WebAssembly component can receive initial data from a host page:</p>
+<figure class="code code-code" data-language="razor"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">@inject</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">HttpClient</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Http</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">h2</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span><span style="--0:#BF3441;--1:#F97583">@</span><span style="--0:#24292E;--1:#E1E4E8">Product.Name&lt;/</span><span style="--0:#1E7734;--1:#85E89D">h2</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">button</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">@onclick</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;AddToBasket&quot;</span><span style="--0:#24292E;--1:#E1E4E8">&gt;Add to basket&lt;/</span><span style="--0:#1E7734;--1:#85E89D">button</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">@code</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Parameter</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">required</span><span style="--0:#24292E;--1:#E1E4E8"> ProductDto Product { get; set; </span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">private async Task AddToBasket()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">await Http.PostAsJsonAsync(</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">&quot;/api/basket/items&quot;,</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">new BasketItem(Product.Id, 1));</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="@inject HttpClient Http&#xA;&#xA;&lt;h2&gt;@Product.Name&lt;/h2&gt;&#xA;&#xA;&lt;button @onclick=&quot;AddToBasket&quot;&gt;Add to basket&lt;/button&gt;&#xA;&#xA;@code {&#xA;    [Parameter]&#xA;    public required ProductDto Product { get; set; }&#xA;&#xA;    private async Task AddToBasket()&#xA;    {&#xA;        await Http.PostAsJsonAsync(&#xA;            &quot;/api/basket/items&quot;,&#xA;            new BasketItem(Product.Id, 1));&#xA;    }&#xA;}">Copy</button></figure>
+<p>The public API should remain explicit. Do not assume that browser-side code can bypass Orchard Core authorization or inspect server-only services.</p>
+<p>The initial download should also be justified. A small search form is often faster and simpler as plain JavaScript or a server-rendered interactive component.</p>
+<h2 id="host-a-separate-blazor-application">Host a separate Blazor application</h2>
+<p>A larger application can be separate from the Orchard Core CMS:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Browser</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">├── Orchard Core public or editorial site</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">└── Blazor application</span></span>
+<span class="line"><span class="indent">       </span><span style="--0:#24292E;--1:#E1E4E8">└── Orchard Core API or dedicated application service</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Browser&#xA;  ├── Orchard Core public or editorial site&#xA;  └── Blazor application&#xA;       └── Orchard Core API or dedicated application service">Copy</button></figure>
+<p>This boundary is useful when the application has:</p>
+<ul>
+<li>its own routing;</li>
+<li>independent deployment needs;</li>
+<li>a different authentication model;</li>
+<li>a large client runtime;</li>
+<li>complex state and local workflow;</li>
+<li>a product surface distinct from the content website.</li>
+</ul>
+<p>Keep the public CMS and application contracts separate. The CMS should expose a versioned API or read model, not require the client to understand internal Shape types or content item storage.</p>
+<p>A DTO for a product can therefore omit CMS implementation details:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">record</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ProductDto</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Guid Id,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string Name,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string Slug,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">decimal Price);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed record ProductDto(&#xA;    Guid Id,&#xA;    string Name,&#xA;    string Slug,&#xA;    decimal Price);">Copy</button></figure>
+<p>The mapping belongs in an Orchard module or application service.</p>
+<h2 id="combining-orchard-core-content-and-blazor-state">Combining Orchard Core content and Blazor state</h2>
+<p>The CMS should define editorial content, and Blazor should consume a stable representation of it.</p>
+<p>For example:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">record</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ArticleCard</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Guid Id,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string Title,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string Summary,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string Url,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string? ImageUrl);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed record ArticleCard(&#xA;    Guid Id,&#xA;    string Title,&#xA;    string Summary,&#xA;    string Url,&#xA;    string? ImageUrl);">Copy</button></figure>
+<p>A Blazor article list can request this DTO while Orchard editors continue to manage the underlying content items.</p>
+<p>This separation avoids coupling the component to Orchard Core's dynamic content APIs:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">@inject IArticleApi ArticleApi</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@foreach (var article in Articles)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">article</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">a href</span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;@article.Url&quot;</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">@article.Title</span><span style="--0:#BF3441;--1:#F97583">&lt;/</span><span style="--0:#24292E;--1:#E1E4E8">a</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">p</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">@article.Summary</span><span style="--0:#BF3441;--1:#F97583">&lt;/</span><span style="--0:#24292E;--1:#E1E4E8">p</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">&lt;/</span><span style="--0:#24292E;--1:#E1E4E8">article</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">@code {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">private IReadOnlyList</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ArticleCard</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> Articles { get; set; } </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Array.Empty</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ArticleCard</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">protected override async Task OnInitializedAsync()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Articles </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> await ArticleApi.GetLatestAsync();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="@inject IArticleApi ArticleApi&#xA;&#xA;@foreach (var article in Articles)&#xA;{&#xA;    &lt;article&gt;&#xA;        &lt;a href=&quot;@article.Url&quot;&gt;@article.Title&lt;/a&gt;&#xA;        &lt;p&gt;@article.Summary&lt;/p&gt;&#xA;    &lt;/article&gt;&#xA;}&#xA;&#xA;@code {&#xA;    private IReadOnlyList&lt;ArticleCard&gt; Articles { get; set; } =&#xA;        Array.Empty&lt;ArticleCard&gt;();&#xA;&#xA;    protected override async Task OnInitializedAsync()&#xA;    {&#xA;        Articles = await ArticleApi.GetLatestAsync();&#xA;    }&#xA;}">Copy</button></figure>
+<p>The CMS remains the source of editorial truth. The API or mapping layer remains the source of the UI contract.</p>
+<h2 id="authentication">Authentication</h2>
+<p>Do not confuse authentication in Orchard Core with authentication in a separate Blazor application.</p>
+<p>For server-side components, Orchard Core authentication middleware and authorization services may be available directly.</p>
+<p>For WebAssembly, consider:</p>
+<ul>
+<li>cookies from the Orchard Core host;</li>
+<li>OpenID Connect;</li>
+<li>Entra ID;</li>
+<li>a dedicated identity provider;</li>
+<li>a reverse proxy identity boundary.</li>
+</ul>
+<p>A browser does not receive stronger authorization because it is running Blazor. Every API operation must verify the principal and tenant.</p>
+<p>For Orchard tenants, also verify that the selected tenant is the expected tenant. A valid global identity does not automatically grant access to a tenant's content or operations.</p>
+<h2 id="content-editing-and-preview">Content editing and preview</h2>
+<p>CMS integration should preserve editorial preview.</p>
+<p>An editor should be able to:</p>
+<ul>
+<li>preview draft content;</li>
+<li>navigate to a real preview URL;</li>
+<li>see published and draft versions clearly;</li>
+<li>render Blazor components with a representative state;</li>
+<li>avoid running side effects during preview;</li>
+<li>see validation and configuration errors.</li>
+</ul>
+<p>Do not execute payments, emails, exports, or external mutations merely while rendering a preview.</p>
+<p>If a component depends on a live catalog or basket, provide a preview implementation or clearly labeled sample data.</p>
+<h2 id="use-orchard-tenants-intentionally">Use Orchard tenants intentionally</h2>
+<p>Tenancy is useful when separate sites need independent content, themes, configuration, or modules.</p>
+<p>Before combining Blazor and Orchard tenants, decide:</p>
+<ul>
+<li>whether every tenant receives the same component assemblies;</li>
+<li>whether tenant-specific components are allowed;</li>
+<li>whether API routes include the tenant context;</li>
+<li>which configuration and secrets are tenant-specific;</li>
+<li>whether one identity can access several tenants;</li>
+<li>whether URL isolation is sufficient or data isolation is also required.</li>
+</ul>
+<p>Tenant-aware components should obtain configuration and services through Orchard's tenant scope.</p>
+<h2 id="modules-and-project-structure">Modules and project structure</h2>
+<p>A modular structure can isolate integration code:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">src/</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">Orchard.AppHost/</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">Orchard.ProductModule/</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Controllers/</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Models/</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Services/</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Views/</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">Orchard.BlazorComponents/</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">Orchard.PublicApi/</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">Orchard.Tests/</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="src/&#xA;  Orchard.AppHost/&#xA;  Orchard.ProductModule/&#xA;    Controllers/&#xA;    Models/&#xA;    Services/&#xA;    Views/&#xA;  Orchard.BlazorComponents/&#xA;  Orchard.PublicApi/&#xA;  Orchard.Tests/">Copy</button></figure>
+<p>The exact structure depends on the deployment. A Blazor Server component may reside in the Orchard host or module. A WebAssembly application may be a separate project with a separate build and deployment pipeline.</p>
+<p>Keep CMS infrastructure out of reusable UI components when possible. For example, the component can depend on <code>IProductQuery</code>, while the Orchard module implements the query and maps content items.</p>
+<h2 id="api-design">API design</h2>
+<p>If Blazor communicates with Orchard Core, expose operations rather than storage details.</p>
+<p>Prefer:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.MapGet(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;/api/articles/{slug}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, GetArticleAsync);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.MapPost(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;/api/basket/items&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, AddBasketItemAsync);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="app.MapGet(&quot;/api/articles/{slug}&quot;, GetArticleAsync);&#xA;app.MapPost(&quot;/api/basket/items&quot;, AddBasketItemAsync);">Copy</button></figure>
+<p>to requiring the client to:</p>
+<ul>
+<li>understand content item JSON;</li>
+<li>know Orchard field names;</li>
+<li>build CMS URLs;</li>
+<li>perform tenant-specific routing.</li>
+</ul>
+<p>The API can use Orchard content services internally and return stable application DTOs.</p>
+<h2 id="seo-and-progressive-enhancement">SEO and progressive enhancement</h2>
+<p>Most public CMS pages benefit from server-rendered HTML.</p>
+<p>Use Blazor for:</p>
+<ul>
+<li>filters;</li>
+<li>calculators;</li>
+<li>editors;</li>
+<li>dashboards;</li>
+<li>forms;</li>
+<li>personalized areas.</li>
+</ul>
+<p>Keep the main article, product description, navigation, and canonical metadata available in server-rendered output. Search engines and social crawlers should not need to execute a large WebAssembly application to discover the page.</p>
+<p>Prerender interactive components where supported and useful. Verify the loading behavior and avoid duplicating UI when the component initializes.</p>
+<h2 id="a-hybrid-example">A hybrid example</h2>
+<p>A product page can combine both systems:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Orchard Core</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">├── Product content item</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">├── Description and specifications</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">├── CMS-managed SEO metadata</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">└── Blazor configurator</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">├── Selection state</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">├── Price calculation</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">├── Stock check</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">└── Add-to-basket action</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Orchard Core&#xA;├── Product content item&#xA;├── Description and specifications&#xA;├── CMS-managed SEO metadata&#xA;└── Blazor configurator&#xA;    ├── Selection state&#xA;    ├── Price calculation&#xA;    ├── Stock check&#xA;    └── Add-to-basket action">Copy</button></figure>
+<p>The product description and SEO content remain Orchard content. The configurator remains a Blazor component. The API resolves stock and basket operations in server-side services.</p>
+<p>This combines editorial control with application interactivity without turning every CMS page into a full client application.</p>
+<h2 id="when-not-to-combine-them">When not to combine them</h2>
+<p>A separate Blazor application may be unnecessary when:</p>
+<ul>
+<li>the content is small;</li>
+<li>most pages are static;</li>
+<li>the CMS must control nearly every page;</li>
+<li>users do not need real-time interaction;</li>
+<li>JavaScript or a form is sufficient;</li>
+<li>the team cannot operate an additional application pipeline.</li>
+</ul>
+<p>A CMS also should not become a general distributed application bus. Complex workflows, domain services, and external integrations can have boundaries outside Orchard.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Orchard Core and Blazor complement one another when they own different responsibilities.</p>
+<p>Orchard Core can manage content, tenants, themes, authorization, workflows, and the page model. Blazor can provide the interactive UI for selected areas or as a separate application.</p>
+<p>The integration should remain explicit:</p>
+<ul>
+<li>server-render public and editorial content;</li>
+<li>expose stable application APIs;</li>
+<li>keep authorization on the server;</li>
+<li>isolate CMS-specific types from client contracts;</li>
+<li>use WebAssembly only where client-side interactivity justifies the cost;</li>
+<li>test preview, tenant isolation, and API behavior.</li>
+</ul>
+<p>The result is a CMS that remains editable and discoverable while selected experiences become genuinely modern and interactive.</p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
+</body>
+</html>

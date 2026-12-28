@@ -89,7 +89,7 @@ int main(void){
 SELECT 'Hello, World!';
 ```
 
-<!--
+{% comment %}
 ### ASP
 
 ``` plaintext
@@ -101,7 +101,7 @@ SELECT 'Hello, World!';
 ``` plaintext
 Response.Write("Hello, World!")
 ```
--->
+{% endcomment %}
 
 ### Visual Basic
 

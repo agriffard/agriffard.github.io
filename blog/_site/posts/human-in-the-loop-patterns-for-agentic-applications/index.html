@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Human-in-the-Loop Patterns for Agentic Applications — Antoine Griffard</title>
+  <meta name="description" content="Design agentic applications that know when to ask, approve, interrupt, resume, or defer to people instead of relying on human review as an afterthought." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/human-in-the-loop-patterns-for-agentic-applications/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
+  <meta property="og:title" content="Human-in-the-Loop Patterns for Agentic Applications" />
+  <meta property="og:description" content="Design agentic applications that know when to ask, approve, interrupt, resume, or defer to people instead of relying on human review as an afterthought." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/human-in-the-loop-patterns-for-agentic-applications/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
+  <meta property="og:site_name" content="Antoine Griffard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>Human-in-the-Loop Patterns for Agentic Applications</h1>
+    <p class="post-meta">
+      <time datetime="2026-10-20">20/10/2026</time>
+       · agriffard
+    </p>
+    <div class="post-tags">
+      <a href="/tags/ai/" class="tag">AI</a><a href="/tags/agents/" class="tag">Agents</a><a href="/tags/architecture/" class="tag">architecture</a><a href="/tags/hitl/" class="tag">HITL</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#first-separate-recommendation-from-execution">First separate recommendation from execution</a></li><li><a href="#pattern-1-clarification-before-execution">Pattern 1: Clarification before execution</a></li><li><a href="#pattern-2-approval-before-consequential-actions">Pattern 2: Approval before consequential actions</a></li><li><a href="#pattern-3-preview-and-edit">Pattern 3: Preview and edit</a></li><li><a href="#pattern-4-confidence-and-uncertainty-escalation">Pattern 4: Confidence and uncertainty escalation</a></li><li><a href="#pattern-5-interruptible-execution">Pattern 5: Interruptible execution</a></li><li><a href="#pattern-6-human-takeover">Pattern 6: Human takeover</a></li><li><a href="#pattern-7-corrective-feedback">Pattern 7: Corrective feedback</a></li><li><a href="#pattern-8-exception-queues">Pattern 8: Exception queues</a></li><li><a href="#pattern-9-post-action-verification">Pattern 9: Post-action verification</a></li><li><a href="#designing-the-human-control-plane">Designing the human control plane</a></li><li><a href="#a-practical-policy-table">A practical policy table</a></li><li><a href="#avoiding-review-fatigue">Avoiding review fatigue</a></li><li><a href="#observability-and-accountability">Observability and accountability</a></li><li><a href="#conclusion">Conclusion</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>An agent should not be a black box that is allowed to act indefinitely and occasionally supervised. For consequential work, human involvement must be part of the application architecture.</p>
+<p>Human-in-the-loop, or HITL, is not just an approval button at the end of an AI response. It is a set of interruption, review, correction, escalation, and continuation patterns that make autonomy predictable.</p>
+<p>In an agentic application, a human may be needed to:</p>
+<ul>
+<li>clarify ambiguous instructions;</li>
+<li>approve an action with consequences;</li>
+<li>inspect generated work;</li>
+<li>correct partial or faulty output;</li>
+<li>investigate an exception;</li>
+<li>provide a credential or decision unavailable to the agent;</li>
+<li>take over when the system reaches an operating boundary.</li>
+</ul>
+<p>The goal is not to keep a person permanently involved. The goal is to involve the person at the right point, with enough context to make a good decision.</p>
+<h2 id="first-separate-recommendation-from-execution">First separate recommendation from execution</h2>
+<p>A common design mistake is to let an agent create and execute a plan in the same loop. If the action is reversible and low risk, that may be acceptable. If it changes money, configuration, customer data, permissions, or production infrastructure, it is safer to separate:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Recommend -&gt; Review -&gt; Approve -&gt; Execute -&gt; Verify</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Recommend -&gt; Review -&gt; Approve -&gt; Execute -&gt; Verify">Copy</button></figure>
+<p>The agent proposes an operation, but no side effect occurs until the system has an explicit authorization state.</p>
+<p>A durable task model is useful:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">enum</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">AgentTaskStatus</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">Draft</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">AwaitingHumanApproval</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">Approved</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">Executing</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">Completed</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">Failed</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">Cancelled</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">record</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">AgentTask</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Guid Id,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string Goal,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">IReadOnlyList&lt;AgentAction&gt; ProposedActions,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">AgentTaskStatus Status,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string? ApprovalBy,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">DateTimeOffset? ApprovedAt);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public enum AgentTaskStatus&#xA;{&#xA;    Draft,&#xA;    AwaitingHumanApproval,&#xA;    Approved,&#xA;    Executing,&#xA;    Completed,&#xA;    Failed,&#xA;    Cancelled&#xA;}&#xA;&#xA;public sealed record AgentTask(&#xA;    Guid Id,&#xA;    string Goal,&#xA;    IReadOnlyList&lt;AgentAction&gt; ProposedActions,&#xA;    AgentTaskStatus Status,&#xA;    string? ApprovalBy,&#xA;    DateTimeOffset? ApprovedAt);">Copy</button></figure>
+<p>The state should not live only in a conversation. A database, queue, or workflow engine should record it so that a process restart does not lose the decision or repeat an action.</p>
+<h2 id="pattern-1-clarification-before-execution">Pattern 1: Clarification before execution</h2>
+<p>Use clarification when the agent cannot infer an important part of the goal.</p>
+<p>For example, a customer support agent may receive:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Cancel the remaining charges for this account.</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Cancel the remaining charges for this account.">Copy</button></figure>
+<p>The agent should not guess whether this means subscriptions, unpaid invoices, future renewals, or only disputed charges.</p>
+<p>A clarification step can return a structured request:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">record</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ClarificationRequest</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string Question,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">IReadOnlyList&lt;string&gt; Options,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">bool AllowsCustomAnswer);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">record</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">AgentResult</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string Summary,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">ClarificationRequest? Clarification,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">IReadOnlyList&lt;AgentAction&gt;? ProposedActions);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed record ClarificationRequest(&#xA;    string Question,&#xA;    IReadOnlyList&lt;string&gt; Options,&#xA;    bool AllowsCustomAnswer);&#xA;&#xA;public sealed record AgentResult(&#xA;    string Summary,&#xA;    ClarificationRequest? Clarification,&#xA;    IReadOnlyList&lt;AgentAction&gt;? ProposedActions);">Copy</button></figure>
+<p>Clarification is better than a free-form chat loop when the answer changes execution. Structured choices, validation, and a short explanation reduce ambiguity.</p>
+<p>Do not ask a person to repeat information already available to the system. Include the relevant context, the reason a choice is needed, and the consequence of each option.</p>
+<h2 id="pattern-2-approval-before-consequential-actions">Pattern 2: Approval before consequential actions</h2>
+<p>Approval is appropriate when an action is:</p>
+<ul>
+<li>difficult or expensive to reverse;</li>
+<li>externally visible;</li>
+<li>performed in production;</li>
+<li>tied to financial or legal consequences;</li>
+<li>capable of changing permissions;</li>
+<li>likely to expose private data.</li>
+</ul>
+<p>The approval request should contain more than a button:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">The agent proposes:</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">1. Restart the checkout service.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">2. Wait 10 minutes for health checks.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">3. Roll back if error rate exceeds 5%.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Expected impact: 2-3 minutes of checkout interruption</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Estimated risk: Medium</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Requested by: Deployment Agent</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Authorization expires: 15 minutes</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="The agent proposes:&#xA;1. Restart the checkout service.&#xA;2. Wait 10 minutes for health checks.&#xA;3. Roll back if error rate exceeds 5%.&#xA;&#xA;Expected impact: 2-3 minutes of checkout interruption&#xA;Estimated risk: Medium&#xA;Requested by: Deployment Agent&#xA;Authorization expires: 15 minutes">Copy</button></figure>
+<p>The action card should include the target, expected effects, rollback plan, required authorization level, and expiration time.</p>
+<p>An approval means that the proposed operation was authorized. It should not mean that every future action derived from the original goal is permanently authorized.</p>
+<h2 id="pattern-3-preview-and-edit">Pattern 3: Preview and edit</h2>
+<p>Many agent outputs are easier to review as an intermediate artifact than after execution.</p>
+<p>Examples include:</p>
+<ul>
+<li>an email draft;</li>
+<li>a deployment plan;</li>
+<li>a database migration;</li>
+<li>a source code patch;</li>
+<li>a customer-facing report;</li>
+<li>a policy or configuration change.</li>
+</ul>
+<p>The application should show the proposed change and allow a human to edit it before approval:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Draft -&gt; Human edit -&gt; Diff -&gt; Approval -&gt; Apply</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Draft -&gt; Human edit -&gt; Diff -&gt; Approval -&gt; Apply">Copy</button></figure>
+<p>For code, a review flow can present:</p>
+<ul>
+<li>the list of modified files;</li>
+<li>the generated diff;</li>
+<li>test output;</li>
+<li>unresolved concerns;</li>
+<li>security or policy findings.</li>
+</ul>
+<p>The human should not have to rediscover the original intent. The UI should show how the draft relates to the instructions and which assumptions the agent made.</p>
+<h2 id="pattern-4-confidence-and-uncertainty-escalation">Pattern 4: Confidence and uncertainty escalation</h2>
+<p>A model may produce a plausible answer even when it has insufficient evidence. Agents should therefore expose uncertainty rather than optimize for one confident response.</p>
+<p>Escalate when:</p>
+<ul>
+<li>multiple tools return conflicting information;</li>
+<li>required evidence is unavailable;</li>
+<li>the confidence is below an application threshold;</li>
+<li>a result depends on sensitive or undocumented knowledge;</li>
+<li>policy constraints conflict with the goal;</li>
+<li>the agent has attempted an action repeatedly.</li>
+</ul>
+<p>Escalation can be explicit:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">record</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">HumanReview</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string Reason,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">IReadOnlyList&lt;string&gt; Evidence,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">IReadOnlyList&lt;string&gt; Options,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string? RecommendedOption);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed record HumanReview(&#xA;    string Reason,&#xA;    IReadOnlyList&lt;string&gt; Evidence,&#xA;    IReadOnlyList&lt;string&gt; Options,&#xA;    string? RecommendedOption);">Copy</button></figure>
+<p>Do not expose an arbitrary probability by itself. A human reviewer needs evidence and a clear decision to make.</p>
+<h2 id="pattern-5-interruptible-execution">Pattern 5: Interruptible execution</h2>
+<p>Long-running agents must not ignore a cancellation, timeout, or approval decision.</p>
+<p>An execution loop should check for control messages between steps:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">while</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#BF3441;--1:#F97583">!</span><span style="--0:#24292E;--1:#E1E4E8">token.IsCancellationRequested)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var next </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> await planner.NextStepAsync(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">task,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">token);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (next.RequiresApproval)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">await taskStore.MarkAwaitingApprovalAsync(task.Id);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">await approvals.RequestAsync(next, task.UserId);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">await taskStore.WaitForApprovalAsync(task.Id, token);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (taskStore.IsCancelled(task.Id))</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">break</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">await executor.ExecuteAsync(next, token);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="while (!token.IsCancellationRequested)&#xA;{&#xA;    var next = await planner.NextStepAsync(&#xA;        task,&#xA;        token);&#xA;&#xA;    if (next.RequiresApproval)&#xA;    {&#xA;        await taskStore.MarkAwaitingApprovalAsync(task.Id);&#xA;        await approvals.RequestAsync(next, task.UserId);&#xA;        await taskStore.WaitForApprovalAsync(task.Id, token);&#xA;    }&#xA;&#xA;    if (taskStore.IsCancelled(task.Id))&#xA;    {&#xA;        break;&#xA;    }&#xA;&#xA;    await executor.ExecuteAsync(next, token);&#xA;}">Copy</button></figure>
+<p>An interrupted task should leave a recoverable state:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Step 1 complete</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Step 2 waiting for approval</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Step 3 not started</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Step 1 complete&#xA;Step 2 waiting for approval&#xA;Step 3 not started">Copy</button></figure>
+<p>Restarting the application should not lose the plan or execute completed steps twice. Side effects should be idempotent when possible.</p>
+<h2 id="pattern-6-human-takeover">Pattern 6: Human takeover</h2>
+<p>Some failures require a person to operate directly instead of receiving another agent suggestion.</p>
+<p>Examples include:</p>
+<ul>
+<li>an identity or credential is locked;</li>
+<li>the agent cannot access an external system;</li>
+<li>a customer requests an exception;</li>
+<li>the situation has no safe policy-compliant response;</li>
+<li>multiple review attempts still disagree;</li>
+<li>the agent detects an unknown or novel failure mode.</li>
+</ul>
+<p>A takeover screen should preserve the agent's evidence and history but allow a human operator to:</p>
+<ul>
+<li>disable autonomous continuation;</li>
+<li>change or cancel the plan;</li>
+<li>execute an action manually;</li>
+<li>record the final outcome;</li>
+<li>explain the resolution.</li>
+</ul>
+<p>When the human resumes control, the agent should not assume that the context is unchanged.</p>
+<h2 id="pattern-7-corrective-feedback">Pattern 7: Corrective feedback</h2>
+<p>Human decisions are valuable training and operational data.</p>
+<p>Examples of useful feedback include:</p>
+<ul>
+<li>&quot;This result is accurate.&quot;;</li>
+<li>&quot;The format is acceptable.&quot;;</li>
+<li>&quot;This action should not have been proposed.&quot;;</li>
+<li>&quot;The expense category is wrong.&quot;;</li>
+<li>&quot;The customer address is correct, but the city is missing.&quot;;</li>
+<li>&quot;Pause the workflow and ask the customer.&quot;</li>
+</ul>
+<p>Collect feedback on the specific part that was wrong:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">record</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ReviewFeedback</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Guid TaskId,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Guid StepId,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">FeedbackOutcome Outcome,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">IReadOnlyList&lt;string&gt;? CorrectedValues,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string? Reason,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string ReviewerId);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed record ReviewFeedback(&#xA;    Guid TaskId,&#xA;    Guid StepId,&#xA;    FeedbackOutcome Outcome,&#xA;    IReadOnlyList&lt;string&gt;? CorrectedValues,&#xA;    string? Reason,&#xA;    string ReviewerId);">Copy</button></figure>
+<p>Avoid a vague single thumbs-down signal unless the application only needs aggregate quality metrics. The operator should be able to say <em>what</em> failed and <em>which</em> action or output contained the failure.</p>
+<p>Corrective feedback can improve prompts and evaluation datasets, but it should not automatically change production behavior without review and testing.</p>
+<h2 id="pattern-8-exception-queues">Pattern 8: Exception queues</h2>
+<p>Not every human decision requires someone to wait in the primary workflow.</p>
+<p>For operations that can pause safely, create an exception queue:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Urgent: financial approval required</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Normal: missing customer information</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Deferred: policy comparison needed</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Urgent: financial approval required&#xA;Normal: missing customer information&#xA;Deferred: policy comparison needed">Copy</button></figure>
+<p>Queue items should include:</p>
+<ul>
+<li>priority;</li>
+<li>age;</li>
+<li>owner;</li>
+<li>reason for review;</li>
+<li>affected entity;</li>
+<li>proposed options;</li>
+<li>SLA or expiration;</li>
+<li>available evidence.</li>
+</ul>
+<p>Route the item according to the skill and authority it requires. Do not send every uncertain decision to the same generic queue.</p>
+<h2 id="pattern-9-post-action-verification">Pattern 9: Post-action verification</h2>
+<p>Human approval before execution is insufficient for systems that can partially fail.</p>
+<p>After an action, verify:</p>
+<ul>
+<li>whether the intended target changed;</li>
+<li>whether the change is complete;</li>
+<li>whether a downstream side effect occurred;</li>
+<li>whether an external system confirmed the result;</li>
+<li>whether monitoring signals remain within limits.</li>
+</ul>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Execute -&gt; Confirm Result -&gt; Monitor -&gt; Complete or Escalate</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Execute -&gt; Confirm Result -&gt; Monitor -&gt; Complete or Escalate">Copy</button></figure>
+<p>An API status code is not always proof that the user's goal was achieved. The application may need to query the target system, reconcile records, or compare logs.</p>
+<p>If verification fails, pause before attempting a retry. A duplicate payment, notification, deployment, or deletion can be worse than a slower workflow.</p>
+<h2 id="designing-the-human-control-plane">Designing the human control plane</h2>
+<p>A useful HITL architecture separates the agent loop from control decisions:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Agent Service</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">├── Task state</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">├── Proposed actions</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">├── Execution history</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">└── Evidence</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Human Control Plane</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">├── Approval</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">├── Clarification</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">├── Editing</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">├── Takeover</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">└── Feedback</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Execution Services</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">├── APIs</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">├── Databases</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">├── Queues</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">└── Infrastructure</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Agent Service&#xA;  ├── Task state&#xA;  ├── Proposed actions&#xA;  ├── Execution history&#xA;  └── Evidence&#xA;&#xA;Human Control Plane&#xA;  ├── Approval&#xA;  ├── Clarification&#xA;  ├── Editing&#xA;  ├── Takeover&#xA;  └── Feedback&#xA;&#xA;Execution Services&#xA;  ├── APIs&#xA;  ├── Databases&#xA;  ├── Queues&#xA;  └── Infrastructure">Copy</button></figure>
+<p>The agent recommends and gathers evidence. The control plane authorizes, pauses, edits, or redirects. Execution services perform the approved side effect.</p>
+<p>This separation makes the system easier to audit and gives the application a single place to enforce authorization, timeouts, and non-repudiation.</p>
+<h2 id="a-practical-policy-table">A practical policy table</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Human pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search or summarize internal data</td>
+<td>No human review</td>
+</tr>
+<tr>
+<td>Generate a draft</td>
+<td>Edit and optionally approve</td>
+</tr>
+<tr>
+<td>Ask a question</td>
+<td>Clarification</td>
+</tr>
+<tr>
+<td>Send a customer message</td>
+<td>Approval or post-action review</td>
+</tr>
+<tr>
+<td>Change billing records</td>
+<td>Approval plus verification</td>
+</tr>
+<tr>
+<td>Delete data</td>
+<td>Explicit approval plus confirmation</td>
+</tr>
+<tr>
+<td>Deploy production infrastructure</td>
+<td>Approval, rollback plan, and monitoring</td>
+</tr>
+<tr>
+<td>Modify permissions</td>
+<td>Separate approval and audit</td>
+</tr>
+<tr>
+<td>Recover from an unknown failure</td>
+<td>Human takeover</td>
+</tr>
+</tbody>
+</table>
+<p>The exact policy depends on your organization, but every side effect should have a documented autonomy level.</p>
+<h2 id="avoiding-review-fatigue">Avoiding review fatigue</h2>
+<p>HITL does not mean asking people to approve every generated character or function call. It means placing control where consequences justify it.</p>
+<p>To reduce fatigue:</p>
+<ul>
+<li>batch low-risk reviews;</li>
+<li>show only the material difference;</li>
+<li>preselect a recommendation, but require intent;</li>
+<li>expire old approval requests;</li>
+<li>route decisions to the right role;</li>
+<li>let humans set exceptions;</li>
+<li>measure review time and override frequency;</li>
+<li>remove unnecessary gates after evidence proves they add no safety.</li>
+</ul>
+<p>If every action requires approval, autonomy becomes a progress bar and review becomes rubber stamping. If no consequential action requires approval, the system can be fast and unsafe.</p>
+<h2 id="observability-and-accountability">Observability and accountability</h2>
+<p>Every human decision should be linked to:</p>
+<ul>
+<li>the task;</li>
+<li>the proposed action;</li>
+<li>the evidence presented;</li>
+<li>the reviewer;</li>
+<li>the decision;</li>
+<li>the timestamp;</li>
+<li>the reason;</li>
+<li>the resulting execution.</li>
+</ul>
+<p>This record answers more than &quot;who clicked approve?&quot; It reconstructs why the system acted and whether the decision matched the evidence.</p>
+<p>Logs should never contain more sensitive data than necessary. Capture identifiers and redacted summaries when the full value is not needed for an audit.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Human-in-the-loop is an architecture pattern, not a warning label.</p>
+<p>The strongest agentic applications distinguish between recommending, deciding, executing, and verifying. They ask for clarification before assumptions become actions, require approval before consequential changes, preserve interruptible state, and provide clear takeover paths.</p>
+<p>The aim is not to remove people from the loop. It is to keep people in the loop where judgment, authority, and accountability cannot be delegated.</p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
+</body>
+</html>

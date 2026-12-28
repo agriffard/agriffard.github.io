@@ -1,0 +1,1250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Antoine Griffard</title>
+    <link>https://antoinegriffard.com/</link>
+    <description>.NET developer</description>
+    <language>fr</language>
+    <lastBuildDate>Sun, 27 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <atom:link href="https://antoinegriffard.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Turning Your ASP.NET Core API into an MCP Server</title>
+      <link>https://antoinegriffard.com/posts/turning-your-aspnet-core-api-into-an-mcp-server/</link>
+      <guid>https://antoinegriffard.com/posts/turning-your-aspnet-core-api-into-an-mcp-server/</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 +0000</pubDate>
+      <category>MCP</category>
+      <category>ASP.NET Core</category>
+      <category>CSharp</category>
+      <category>AI</category>
+      <category>Security</category>
+      <description>&lt;p&gt;Learn what to expose when turning an ASP.NET Core API into an MCP server, which operations to keep private, and how to protect tools with authentication and authorization.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>When to Use a Union Instead of an Interface or Inheritance</title>
+      <link>https://antoinegriffard.com/posts/when-to-use-a-union-instead-of-interface-or-inheritance/</link>
+      <guid>https://antoinegriffard.com/posts/when-to-use-a-union-instead-of-interface-or-inheritance/</guid>
+      <pubDate>Sun, 29 Nov 2026 13:00:00 +0000</pubDate>
+      <category>C#</category>
+      <category>C# 15</category>
+      <category>.NET 11</category>
+      <category>Inheritance</category>
+      <category>Interfaces</category>
+      <description>&lt;p&gt;Compare C# union types with interfaces and inheritance, and choose the right abstraction for closed variants, shared behavior, and extensible models.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Union Types in C# 15 and .NET 11</title>
+      <link>https://antoinegriffard.com/posts/union-types-csharp-15-dotnet-11/</link>
+      <guid>https://antoinegriffard.com/posts/union-types-csharp-15-dotnet-11/</guid>
+      <pubDate>Sun, 15 Nov 2026 12:00:00 +0000</pubDate>
+      <category>C#</category>
+      <description>&lt;p&gt;C# 15 adds union types to represent values that belong to several existing types, with pattern matching and type-safe construction.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>What Changed in .NET 11: A Practical Developer Overview</title>
+      <link>https://antoinegriffard.com/posts/what-changed-in-dotnet-11-practical-overview/</link>
+      <guid>https://antoinegriffard.com/posts/what-changed-in-dotnet-11-practical-overview/</guid>
+      <pubDate>Wed, 11 Nov 2026 12:00:00 +0000</pubDate>
+      <category>.NET 11</category>
+      <category>CSharp</category>
+      <category>ASP.NET Core</category>
+      <category>SDK</category>
+      <description>&lt;p&gt;A practical guide to the .NET 11 runtime, SDK, ASP.NET Core, Blazor, Native AOT, security, and migration changes that matter to application developers.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Domain-Driven Design in a Small .NET Application</title>
+      <link>https://antoinegriffard.com/posts/domain-driven-design-in-a-small-net-application/</link>
+      <guid>https://antoinegriffard.com/posts/domain-driven-design-in-a-small-net-application/</guid>
+      <pubDate>Fri, 30 Oct 2026 12:00:00 +0000</pubDate>
+      <category>DDD</category>
+      <category>CSharp</category>
+      <category>.NET</category>
+      <category>DomainModeling</category>
+      <description>&lt;p&gt;A practical guide to applying Domain-Driven Design selectively in a small .NET application without adding ceremony or premature abstractions.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Human-in-the-Loop Patterns for Agentic Applications</title>
+      <link>https://antoinegriffard.com/posts/human-in-the-loop-patterns-for-agentic-applications/</link>
+      <guid>https://antoinegriffard.com/posts/human-in-the-loop-patterns-for-agentic-applications/</guid>
+      <pubDate>Tue, 20 Oct 2026 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Agents</category>
+      <category>architecture</category>
+      <category>HITL</category>
+      <description>&lt;p&gt;Design agentic applications that know when to ask, approve, interrupt, resume, or defer to people instead of relying on human review as an afterthought.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Measuring the Quality of AI-Generated Code</title>
+      <link>https://antoinegriffard.com/posts/measuring-the-quality-of-ai-generated-code/</link>
+      <guid>https://antoinegriffard.com/posts/measuring-the-quality-of-ai-generated-code/</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>CodeQuality</category>
+      <category>Testing</category>
+      <category>SoftwareEngineering</category>
+      <description>&lt;p&gt;A practical framework for measuring AI-generated code with build checks, tests, static analysis, security review, maintainability signals, and delivery metrics.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core and Blazor: Combining CMS and Modern UI</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-and-blazor-combining-cms-and-modern-ui/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-and-blazor-combining-cms-and-modern-ui/</guid>
+      <pubDate>Mon, 05 Oct 2026 12:00:00 +0000</pubDate>
+      <category>OrchardCore</category>
+      <category>Blazor</category>
+      <category>DotNet</category>
+      <category>CMS</category>
+      <description>&lt;p&gt;Combine Orchard Core&amp;#x27;s CMS, content model, and modular rendering with Blazor components, choosing between server-side, WebAssembly, and API-hosted integration.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Vertical Slices versus Clean Architecture</title>
+      <link>https://antoinegriffard.com/posts/vertical-slices-versus-clean-architecture/</link>
+      <guid>https://antoinegriffard.com/posts/vertical-slices-versus-clean-architecture/</guid>
+      <pubDate>Mon, 21 Sep 2026 12:00:00 +0000</pubDate>
+      <category>CleanArchitecture</category>
+      <category>VerticalSlices</category>
+      <category>Design</category>
+      <description>&lt;p&gt;Compare vertical slice architecture and Clean Architecture, understand their tradeoffs, and learn how to combine them in a maintainable .NET application.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>How to get your Principal Id from Azure to set variables for azd deploy</title>
+      <link>https://antoinegriffard.com/posts/azure-principal-id-azd-deploy/</link>
+      <guid>https://antoinegriffard.com/posts/azure-principal-id-azd-deploy/</guid>
+      <pubDate>Thu, 20 Aug 2026 12:00:00 +0000</pubDate>
+      <category>Azure</category>
+      <category>Azd</category>
+      <category>Cli</category>
+      <description>&lt;p&gt;Retrieve the Principal Id of the signed-in Azure user with the Azure CLI and use it to set environment variables for azd deployments.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>How to provision Azure infrastructure with Bicep and azd</title>
+      <link>https://antoinegriffard.com/posts/provision-azure-infrastructure-bicep-azd/</link>
+      <guid>https://antoinegriffard.com/posts/provision-azure-infrastructure-bicep-azd/</guid>
+      <pubDate>Thu, 13 Aug 2026 12:00:00 +0000</pubDate>
+      <category>Azure</category>
+      <category>Azd</category>
+      <category>Bicep</category>
+      <description>&lt;p&gt;Provision Azure infrastructure as code with Bicep templates and the Azure Developer CLI (azd), from project initialization to deployment.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Microsoft MVP 2026-2027</title>
+      <link>https://antoinegriffard.com/posts/microsoft-mvp-2026-2027/</link>
+      <guid>https://antoinegriffard.com/posts/microsoft-mvp-2026-2027/</guid>
+      <pubDate>Thu, 06 Aug 2026 12:00:00 +0000</pubDate>
+      <category>MVP</category>
+      <description>&lt;p&gt;Renewed as Microsoft MVP for 2026-2027.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The Shovel Sellers</title>
+      <link>https://antoinegriffard.com/posts/shovel-sellers/</link>
+      <guid>https://antoinegriffard.com/posts/shovel-sellers/</guid>
+      <pubDate>Mon, 13 Jul 2026 12:00:00 +0000</pubDate>
+      <category>Opinion</category>
+      <description>&lt;p&gt;You&amp;#x27;ve been digging with a pickaxe for years? Good news: here comes a revolutionary machine. You just need to rent it, pay for the energy, the training... Any resemblance to an existing technology would be purely coincidental.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Les vendeurs de pelles</title>
+      <link>https://antoinegriffard.com/posts/vendeurs-de-pelles/</link>
+      <guid>https://antoinegriffard.com/posts/vendeurs-de-pelles/</guid>
+      <pubDate>Mon, 13 Jul 2026 12:00:00 +0000</pubDate>
+      <category>Opinion</category>
+      <description>&lt;p&gt;Vous creusez à la pioche depuis des années ? Bonne nouvelle : voici une machine révolutionnaire. Il suffit de la louer, de payer l&amp;#x27;énergie, la formation... Toute ressemblance avec une technologie existante serait purement fortuite.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 3.0.1 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-3.0.1/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-3.0.1/</guid>
+      <pubDate>Thu, 09 Jul 2026 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 3.0.1 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 3.0.0 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-3.0.0/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-3.0.0/</guid>
+      <pubDate>Thu, 18 Jun 2026 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 3.0.0 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>From &lt;.../&gt; to &gt;/...</title>
+      <link>https://antoinegriffard.com/posts/from-code-to-prompt-en/</link>
+      <guid>https://antoinegriffard.com/posts/from-code-to-prompt-en/</guid>
+      <pubDate>Sun, 07 Jun 2026 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <description>&lt;p&gt;How my job as a developer, after 20 years of experience, shifted from writing code to steering AI agents that generate it.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Understanding Shapes in Orchard Core</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-shapes/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-shapes/</guid>
+      <pubDate>Thu, 04 Jun 2026 12:00:00 +0000</pubDate>
+      <category>OrchardCore</category>
+      <category>DotNet</category>
+      <description>&lt;p&gt;Shapes are the dynamic building blocks of every Orchard Core page. Here is what they are, how the rendering pipeline turns them into HTML, and why alternates and placement give you so much control without touching code.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Too busy to try</title>
+      <link>https://antoinegriffard.com/posts/too-busy-to-try/</link>
+      <guid>https://antoinegriffard.com/posts/too-busy-to-try/</guid>
+      <pubDate>Mon, 18 May 2026 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <description>&lt;p&gt;A cartoon about cavemen too busy dragging a square box to try the wheel — and what it tells us about how teams adopt (or refuse) AI.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>From &lt;.../&gt; to &gt;/...</title>
+      <link>https://antoinegriffard.com/posts/from-code-to-prompt/</link>
+      <guid>https://antoinegriffard.com/posts/from-code-to-prompt/</guid>
+      <pubDate>Thu, 07 May 2026 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <description>&lt;p&gt;Comment mon métier de développeur, après 20 ans d&amp;#x27;expérience, est passé de l&amp;#x27;écriture de code au pilotage d&amp;#x27;agents IA qui le génèrent.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The Land of Waves: Naruto's First Real Production Experience</title>
+      <link>https://antoinegriffard.com/posts/naruto-land-of-waves/</link>
+      <guid>https://antoinegriffard.com/posts/naruto-land-of-waves/</guid>
+      <pubDate>Sat, 02 May 2026 12:30:00 +0000</pubDate>
+      <category>Naruto</category>
+      <category>Teamwork</category>
+      <category>Management</category>
+      <description>&lt;p&gt;A C-rank escort mission that turns out to be S-rank with a rogue jōnin. The Zabuza arc from Naruto volume 2 teaches scope creep, bus factor, and why fundamentals beat flashy techniques.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The Bell Test: Naruto's First Lesson in teamwork</title>
+      <link>https://antoinegriffard.com/posts/naruto-bell-test/</link>
+      <guid>https://antoinegriffard.com/posts/naruto-bell-test/</guid>
+      <pubDate>Fri, 24 Apr 2026 12:00:00 +0000</pubDate>
+      <category>Naruto</category>
+      <category>Teamwork</category>
+      <category>Management</category>
+      <description>&lt;p&gt;Two bells, three genin, one trap. Kakashi&amp;#x27;s bell test from Naruto volume 1 is a masterclass in team 7 — and it maps surprisingly well onto software development teams.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Laws of Software Engineering</title>
+      <link>https://antoinegriffard.com/posts/laws-of-software-engineering/</link>
+      <guid>https://antoinegriffard.com/posts/laws-of-software-engineering/</guid>
+      <pubDate>Sun, 19 Apr 2026 12:00:00 +0000</pubDate>
+      <category>software-engineering</category>
+      <category>architecture</category>
+      <category>teams</category>
+      <description>&lt;p&gt;A quick tour of lawsofsoftwareengineering.com and five laws that help teams make better technical and product decisions.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>PEMDAS, or why 80-40/10*4 is not 16</title>
+      <link>https://antoinegriffard.com/posts/pemdas-operator-precedence/</link>
+      <guid>https://antoinegriffard.com/posts/pemdas-operator-precedence/</guid>
+      <pubDate>Sat, 04 Apr 2026 12:00:00 +0000</pubDate>
+      <category>pemdas</category>
+      <category>operator-precedence</category>
+      <description>&lt;p&gt;A refresher on math operator precedence with the PEMDAS mnemonic (My Dear Aunt Sally), a step-by-step calculation of 80-40/10*4, and examples with parentheses.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The 7 Stages of AI Grief: A Developer's Journey from Denial to Integration</title>
+      <link>https://antoinegriffard.com/posts/stages-of-ai-grief/</link>
+      <guid>https://antoinegriffard.com/posts/stages-of-ai-grief/</guid>
+      <pubDate>Sat, 28 Mar 2026 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Agents</category>
+      <description>&lt;p&gt;From shock to acceptance — every developer goes through a grieving process when AI agents enter their workflow. Here are the 7 stages, what you gain, what you risk losing, and what remains irreplaceable.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>AI &amp; Development: Sharpen your axe before coding</title>
+      <link>https://antoinegriffard.com/posts/sharpen-your-axe/</link>
+      <guid>https://antoinegriffard.com/posts/sharpen-your-axe/</guid>
+      <pubDate>Wed, 25 Mar 2026 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Agents</category>
+      <description>&lt;p&gt;&amp;quot;Give me six hours to chop down a tree and I will spend the first four sharpening the axe.&amp;quot; In the age of AI agents, the time spent thinking, framing and detailing what you actually want has become the real productivity lever.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Développeur et IA : La suspension consentie d'incrédulité</title>
+      <link>https://antoinegriffard.com/posts/suspension-d-incredulite/</link>
+      <guid>https://antoinegriffard.com/posts/suspension-d-incredulite/</guid>
+      <pubDate>Sun, 22 Mar 2026 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Agents</category>
+      <description>&lt;p&gt;Quand un développeur commence à utiliser des agents IA pour coder, il traverse les mêmes étapes qu&amp;#x27;un spectateur au cinéma : le refus, le doute, puis cette acceptation volontaire qui permet d&amp;#x27;en tirer le meilleur — sans jamais perdre son esprit critique.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Developer and AI: The Willing Suspension of Disbelief</title>
+      <link>https://antoinegriffard.com/posts/suspension-of-disbelief/</link>
+      <guid>https://antoinegriffard.com/posts/suspension-of-disbelief/</guid>
+      <pubDate>Sun, 22 Mar 2026 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Agents</category>
+      <description>&lt;p&gt;When a developer starts using AI agents to code, they go through the same stages as a moviegoer: denial, doubt, then that voluntary acceptance that lets you get the most out of it — without ever losing your critical thinking.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Bienvenue sur Blarkdown</title>
+      <link>https://antoinegriffard.com/posts/blarkdown/</link>
+      <guid>https://antoinegriffard.com/posts/blarkdown/</guid>
+      <pubDate>Sat, 21 Mar 2026 12:00:00 +0000</pubDate>
+      <category>Blazor</category>
+      <category>wasm</category>
+      <category>DotNet</category>
+      <category>blog</category>
+      <description>&lt;p&gt;Premier article de ce blog propulsé par Blazor WebAssembly et hébergé sur GitHub Pages.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Développement : De la boîte manuelle au pilote automatique</title>
+      <link>https://antoinegriffard.com/posts/pilotage-automatique/</link>
+      <guid>https://antoinegriffard.com/posts/pilotage-automatique/</guid>
+      <pubDate>Thu, 19 Mar 2026 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>.NET</category>
+      <category>Visual Studio</category>
+      <category>Copilot</category>
+      <description>&lt;p&gt;Un parallèle entre l&amp;#x27;évolution de l&amp;#x27;automobile et celle du développement informatique ces 25 dernières années. De la boîte manuelle sans direction assistée à la voiture électrique autonome, du code sans IntelliSense aux agents IA.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Understanding IOptions&lt;T&gt; in .NET</title>
+      <link>https://antoinegriffard.com/posts/ioptions/</link>
+      <guid>https://antoinegriffard.com/posts/ioptions/</guid>
+      <pubDate>Sat, 14 Feb 2026 10:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Configuration</category>
+      <category>Best Practices</category>
+      <category>ASP.NET Core</category>
+      <description>&lt;p&gt;Master strongly-typed configuration in .NET with IOptions&amp;lt;T&amp;gt;, IOptionsSnapshot&amp;lt;T&amp;gt;, and IOptionsMonitor&amp;lt;T&amp;gt;. Learn validation, named options, reloadable config, and production best practices.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Dependency Injection: Lifetimes, Composition Root, Decorators, and Anti-Patterns</title>
+      <link>https://antoinegriffard.com/posts/dependency-injection/</link>
+      <guid>https://antoinegriffard.com/posts/dependency-injection/</guid>
+      <pubDate>Mon, 09 Feb 2026 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>DependencyInjection</category>
+      <category>Design Patterns</category>
+      <category>SOLID</category>
+      <description>&lt;p&gt;Master Dependency Injection in .NET with comprehensive coverage of lifetimes, composition root patterns, decorators, and common anti-patterns to avoid.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Information theory, Claude Shannon, and why Anthropic chose the name Claude</title>
+      <link>https://antoinegriffard.com/posts/information-theory-claude-shannon/</link>
+      <guid>https://antoinegriffard.com/posts/information-theory-claude-shannon/</guid>
+      <pubDate>Mon, 02 Feb 2026 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>information-theory</category>
+      <category>claude-shannon</category>
+      <category>anthropic</category>
+      <description>&lt;p&gt;An introduction to information theory, the pioneering work of Claude Shannon, and the likely reason why Anthropic named its AI assistant Claude.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Pourquoi un cercle est-il divisé en 360 degrés ?</title>
+      <link>https://antoinegriffard.com/posts/cercle-360-degres/</link>
+      <guid>https://antoinegriffard.com/posts/cercle-360-degres/</guid>
+      <pubDate>Sat, 31 Jan 2026 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Histoire</category>
+      <category>Géométrie</category>
+      <category>Degrés</category>
+      <description>&lt;p&gt;Découvrez les origines historiques et mathématiques du choix des 360 degrés pour diviser un cercle.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The Darwin Incident</title>
+      <link>https://antoinegriffard.com/posts/darwins-incident/</link>
+      <guid>https://antoinegriffard.com/posts/darwins-incident/</guid>
+      <pubDate>Thu, 08 Jan 2026 00:00:00 +0000</pubDate>
+      <category>Manga</category>
+      <description>&lt;p&gt;Premier épisode de l&amp;#x27;anime The Darwin Incident basé sur le manga de Shun Umezawa.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Post Title Here</title>
+      <link>https://antoinegriffard.com/posts/post-slug-here/</link>
+      <guid>https://antoinegriffard.com/posts/post-slug-here/</guid>
+      <pubDate>Thu, 01 Jan 2026 12:00:00 +0000</pubDate>
+      <category>Tag1</category>
+      <category>Tag2</category>
+      <description>&lt;p&gt;One or two sentences shown in listings, search results, and OG/meta description. Keep it punchy.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Prototyping with AI Agents</title>
+      <link>https://antoinegriffard.com/posts/prototyping-with-ai-agents/</link>
+      <guid>https://antoinegriffard.com/posts/prototyping-with-ai-agents/</guid>
+      <pubDate>Wed, 31 Dec 2025 10:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Copilot</category>
+      <category>CSharp</category>
+      <category>DotNet</category>
+      <category>GitHub</category>
+      <description>&lt;p&gt;Exploring how AI agents like GitHub Copilot can accelerate development - creating multiple C# .NET libraries and samples during holiday break.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2025</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2025/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2025/</guid>
+      <pubDate>Sat, 15 Nov 2025 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Orchard Harvest 2025 in Prague.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>JWT JSON Web Tokens: A Comprehensive Guide</title>
+      <link>https://antoinegriffard.com/posts/jwt-json-web-tokens/</link>
+      <guid>https://antoinegriffard.com/posts/jwt-json-web-tokens/</guid>
+      <pubDate>Tue, 21 Oct 2025 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Jwt</category>
+      <description>&lt;p&gt;JSON Web Tokens explained.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.2.1 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.2.1/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.2.1/</guid>
+      <pubDate>Fri, 10 Oct 2025 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.2.1 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Organizing ASP.NET Configuration with WebApplicationBuilder Extensions</title>
+      <link>https://antoinegriffard.com/posts/webapplicationbuilder-extensions/</link>
+      <guid>https://antoinegriffard.com/posts/webapplicationbuilder-extensions/</guid>
+      <pubDate>Fri, 19 Sep 2025 12:00:00 +0000</pubDate>
+      <category>BestPractices</category>
+      <category>ExtensionMethods</category>
+      <description>&lt;p&gt;Learn how to organize your ASP.NET application configuration using extension methods for better maintainability and separation of concerns.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Good Practices in C# Web APIs: Avoiding Common Pitfalls</title>
+      <link>https://antoinegriffard.com/posts/csharp-web-api-best-practices/</link>
+      <guid>https://antoinegriffard.com/posts/csharp-web-api-best-practices/</guid>
+      <pubDate>Sat, 13 Sep 2025 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>CSharp</category>
+      <category>WebAPI</category>
+      <category>BestPractices</category>
+      <description>&lt;p&gt;Web APIs drive modern applications, but small mistakes can cause big problems. Learn about 20 common pitfalls in C# Web API development and how to avoid them for better performance, security, and maintainability.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Mastering Mermaid.js: The Complete Guide to Creating Stunning Diagrams with Code</title>
+      <link>https://antoinegriffard.com/posts/mermaid-js-comprehensive-guide/</link>
+      <guid>https://antoinegriffard.com/posts/mermaid-js-comprehensive-guide/</guid>
+      <pubDate>Sat, 06 Sep 2025 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Mermaid</category>
+      <category>Diagrams</category>
+      <description>&lt;p&gt;Master the art of creating beautiful diagrams with Mermaid.js! From flowcharts to sequence diagrams, learn how to visualize complex concepts using simple text-based syntax that integrates seamlessly into your documentation workflow.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Bootstrap</title>
+      <link>https://antoinegriffard.com/posts/bootstrap/</link>
+      <guid>https://antoinegriffard.com/posts/bootstrap/</guid>
+      <pubDate>Sat, 30 Aug 2025 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <description>&lt;p&gt;De la botte à l&amp;#x27;amorçage, l&amp;#x27;étonnante histoire du mot Bootstrap en informatique.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Mnémoniques</title>
+      <link>https://antoinegriffard.com/posts/mnemoniques/</link>
+      <guid>https://antoinegriffard.com/posts/mnemoniques/</guid>
+      <pubDate>Sat, 23 Aug 2025 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Mémoire</category>
+      <description>&lt;p&gt;Découvrez comment les mnémoniques facilitent la mémorisation et comment créer les vôtres.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.2.0 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.2.0/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.2.0/</guid>
+      <pubDate>Tue, 19 Aug 2025 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.2.0 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.1.9 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.1.9/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.1.9/</guid>
+      <pubDate>Tue, 19 Aug 2025 11:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.1.9 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.1.8 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.1.8/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.1.8/</guid>
+      <pubDate>Thu, 14 Aug 2025 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.1.8 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Microsoft MVP 2025-2026</title>
+      <link>https://antoinegriffard.com/posts/microsoft-mvp-2025-2026/</link>
+      <guid>https://antoinegriffard.com/posts/microsoft-mvp-2025-2026/</guid>
+      <pubDate>Thu, 10 Jul 2025 12:00:00 +0000</pubDate>
+      <category>MVP</category>
+      <description>&lt;p&gt;Renewed as Microsoft MVP for 2025-2026.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.1.7 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.1.7/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.1.7/</guid>
+      <pubDate>Wed, 16 Apr 2025 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.1.7 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.1.6 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.1.6/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.1.6/</guid>
+      <pubDate>Wed, 19 Feb 2025 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.1.6 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.1.5 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.1.5/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.1.5/</guid>
+      <pubDate>Tue, 04 Feb 2025 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.1.5 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.1.4 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.1.4/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.1.4/</guid>
+      <pubDate>Fri, 17 Jan 2025 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.1.4 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The Pitt</title>
+      <link>https://antoinegriffard.com/posts/the-pitt/</link>
+      <guid>https://antoinegriffard.com/posts/the-pitt/</guid>
+      <pubDate>Fri, 10 Jan 2025 12:00:00 +0000</pubDate>
+      <category>Serie</category>
+      <description>&lt;p&gt;Ce que j&amp;#x27;ai aimé dans les 2 premiers épisodes de la série The Pitt.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.1.3 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.1.3/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.1.3/</guid>
+      <pubDate>Thu, 12 Dec 2024 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.1.3 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.1.2 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.1.2/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.1.2/</guid>
+      <pubDate>Thu, 28 Nov 2024 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.1.2 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.1.1 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.1.1/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.1.1/</guid>
+      <pubDate>Mon, 25 Nov 2024 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.1.1 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.1.0 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.1.0/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.1.0/</guid>
+      <pubDate>Thu, 21 Nov 2024 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.1.0 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.0.2 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.0.2/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.0.2/</guid>
+      <pubDate>Thu, 26 Sep 2024 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.0.2 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.0.1 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.0.1/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.0.1/</guid>
+      <pubDate>Wed, 25 Sep 2024 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.0.1 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2024</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2024/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2024/</guid>
+      <pubDate>Thu, 12 Sep 2024 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Orchard Harvest 2024 in Las Vegas.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 2.0.0 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-2.0.0/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-2.0.0/</guid>
+      <pubDate>Mon, 09 Sep 2024 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 2.0.0 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.8.4 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.8.4/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.8.4/</guid>
+      <pubDate>Wed, 04 Sep 2024 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.8.4 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.8.3 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.8.3/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.8.3/</guid>
+      <pubDate>Thu, 25 Apr 2024 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.8.3 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Les approximations remarquables du nombre Pi</title>
+      <link>https://antoinegriffard.com/posts/approximations-nombre-pi/</link>
+      <guid>https://antoinegriffard.com/posts/approximations-nombre-pi/</guid>
+      <pubDate>Thu, 14 Mar 2024 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Pi</category>
+      <description>&lt;p&gt;Exploration des meilleures approximations fractionnaires du nombre π, de l&amp;#x27;antique 22/7 aux fractions continues modernes.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.8.2 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.8.2/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.8.2/</guid>
+      <pubDate>Wed, 17 Jan 2024 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.8.2 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.8.1 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.8.1/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.8.1/</guid>
+      <pubDate>Tue, 09 Jan 2024 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.8.1 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.8 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.8/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.8/</guid>
+      <pubDate>Tue, 02 Jan 2024 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.8 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Building Resilient C# Applications</title>
+      <link>https://antoinegriffard.com/posts/resilience/</link>
+      <guid>https://antoinegriffard.com/posts/resilience/</guid>
+      <pubDate>Tue, 19 Dec 2023 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Resilience</category>
+      <description>&lt;p&gt;Learn how to build resilient C# applications.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Blazor Server vs Blazor WebAssembly: How to Choose</title>
+      <link>https://antoinegriffard.com/posts/blazor-server-vs-webassembly-guide/</link>
+      <guid>https://antoinegriffard.com/posts/blazor-server-vs-webassembly-guide/</guid>
+      <pubDate>Sun, 19 Nov 2023 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>Blazor</category>
+      <category>WebAssembly</category>
+      <description>&lt;p&gt;Complete guide to choosing between Blazor Server and Blazor WebAssembly for your next project. Compare performance, deployment, and use cases.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.7.2 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.7.2/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.7.2/</guid>
+      <pubDate>Wed, 18 Oct 2023 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.7.2 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.7.1 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.7.1/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.7.1/</guid>
+      <pubDate>Fri, 13 Oct 2023 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.7.1 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.7 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.7/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.7/</guid>
+      <pubDate>Tue, 05 Sep 2023 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.7 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.6 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.6/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.6/</guid>
+      <pubDate>Thu, 13 Apr 2023 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.6 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.5 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.5/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.5/</guid>
+      <pubDate>Fri, 04 Nov 2022 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.5 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>MVP award 2022</title>
+      <link>https://antoinegriffard.com/posts/mvp-award-2022/</link>
+      <guid>https://antoinegriffard.com/posts/mvp-award-2022/</guid>
+      <pubDate>Mon, 01 Aug 2022 12:00:00 +0000</pubDate>
+      <category>MVP</category>
+      <description>&lt;p&gt;This year, my Microsoft MVP title has been renewed for the 10th time.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.4 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.4/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.4/</guid>
+      <pubDate>Wed, 01 Jun 2022 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.4 Release is available.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Learn Kana</title>
+      <link>https://antoinegriffard.com/posts/learn-kana/</link>
+      <guid>https://antoinegriffard.com/posts/learn-kana/</guid>
+      <pubDate>Sat, 23 Apr 2022 12:00:00 +0000</pubDate>
+      <category>Language</category>
+      <category>Japanese</category>
+      <description>&lt;p&gt;Kana (仮名) refer to syllabaries used to write Japanese phonological units.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.3 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.3/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.3/</guid>
+      <pubDate>Thu, 10 Mar 2022 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.3 Release&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.2 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.2/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.2/</guid>
+      <pubDate>Thu, 06 Jan 2022 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.2 Release&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.1 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.1/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.1/</guid>
+      <pubDate>Tue, 02 Nov 2021 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.1 Release&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>MVP award 2021</title>
+      <link>https://antoinegriffard.com/posts/mvp-award-2021/</link>
+      <guid>https://antoinegriffard.com/posts/mvp-award-2021/</guid>
+      <pubDate>Sun, 01 Aug 2021 12:00:00 +0000</pubDate>
+      <category>MVP</category>
+      <description>&lt;p&gt;MVP award 2021&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core 1.0 Release</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-1.0/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-1.0/</guid>
+      <pubDate>Thu, 22 Jul 2021 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core 1.0 Release&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Morse</title>
+      <link>https://antoinegriffard.com/posts/morse/</link>
+      <guid>https://antoinegriffard.com/posts/morse/</guid>
+      <pubDate>Sun, 06 Jun 2021 12:00:00 +0000</pubDate>
+      <category>Language</category>
+      <description>&lt;p&gt;Morse&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>winget</title>
+      <link>https://antoinegriffard.com/posts/winget/</link>
+      <guid>https://antoinegriffard.com/posts/winget/</guid>
+      <pubDate>Sun, 14 Mar 2021 12:00:00 +0000</pubDate>
+      <category>Tool</category>
+      <description>&lt;p&gt;WinGet&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>3d</title>
+      <link>https://antoinegriffard.com/posts/3d/</link>
+      <guid>https://antoinegriffard.com/posts/3d/</guid>
+      <pubDate>Sun, 31 Jan 2021 12:00:00 +0000</pubDate>
+      <category>3d</category>
+      <description>&lt;p&gt;3d&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Bonjour</title>
+      <link>https://antoinegriffard.com/posts/bonjour/</link>
+      <guid>https://antoinegriffard.com/posts/bonjour/</guid>
+      <pubDate>Sat, 31 Oct 2020 12:00:00 +0000</pubDate>
+      <category>Language</category>
+      <description>&lt;p&gt;Bonjour&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>MVP award 2020</title>
+      <link>https://antoinegriffard.com/posts/mvp-award-2020/</link>
+      <guid>https://antoinegriffard.com/posts/mvp-award-2020/</guid>
+      <pubDate>Sat, 01 Aug 2020 12:00:00 +0000</pubDate>
+      <category>MVP</category>
+      <description>&lt;p&gt;MVP award 2020&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core RC 2</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-rc-2/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-rc-2/</guid>
+      <pubDate>Sat, 13 Jun 2020 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core RC 2&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Fibonacci sequence</title>
+      <link>https://antoinegriffard.com/posts/fibonacci-sequence/</link>
+      <guid>https://antoinegriffard.com/posts/fibonacci-sequence/</guid>
+      <pubDate>Wed, 06 May 2020 12:00:00 +0000</pubDate>
+      <category>Maths</category>
+      <description>&lt;p&gt;Fibonacci sequence&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>LINQ</title>
+      <link>https://antoinegriffard.com/posts/linq/</link>
+      <guid>https://antoinegriffard.com/posts/linq/</guid>
+      <pubDate>Sat, 14 Mar 2020 12:00:00 +0000</pubDate>
+      <category>.NET</category>
+      <description>&lt;p&gt;LINQ&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>How to fix a bug?</title>
+      <link>https://antoinegriffard.com/posts/how-to-fix-a-bug/</link>
+      <guid>https://antoinegriffard.com/posts/how-to-fix-a-bug/</guid>
+      <pubDate>Fri, 31 Jan 2020 12:00:00 +0000</pubDate>
+      <category>Howto</category>
+      <description>&lt;p&gt;How to fix a bug?&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core RC 1</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-rc-1/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-rc-1/</guid>
+      <pubDate>Tue, 24 Sep 2019 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core RC 1&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>MVP award 2019</title>
+      <link>https://antoinegriffard.com/posts/mvp-award-2019/</link>
+      <guid>https://antoinegriffard.com/posts/mvp-award-2019/</guid>
+      <pubDate>Thu, 01 Aug 2019 12:00:00 +0000</pubDate>
+      <category>MVP</category>
+      <description>&lt;p&gt;MVP award 2019&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>NATO phonetic alphabet</title>
+      <link>https://antoinegriffard.com/posts/nato-phonetic-alphabet/</link>
+      <guid>https://antoinegriffard.com/posts/nato-phonetic-alphabet/</guid>
+      <pubDate>Thu, 06 Jun 2019 12:00:00 +0000</pubDate>
+      <category>Alphabet</category>
+      <description>&lt;p&gt;NATO phonetic alphabet&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core Beta 3</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-beta-3/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-beta-3/</guid>
+      <pubDate>Thu, 04 Apr 2019 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core Beta 3&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Pi animation</title>
+      <link>https://antoinegriffard.com/posts/pi-animation/</link>
+      <guid>https://antoinegriffard.com/posts/pi-animation/</guid>
+      <pubDate>Thu, 14 Mar 2019 12:00:00 +0000</pubDate>
+      <category>Pi</category>
+      <description>&lt;p&gt;Pi animation&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Dunning-Kruger effect</title>
+      <link>https://antoinegriffard.com/posts/dunning-kruger-effect/</link>
+      <guid>https://antoinegriffard.com/posts/dunning-kruger-effect/</guid>
+      <pubDate>Thu, 31 Jan 2019 12:00:00 +0000</pubDate>
+      <category>Psychology</category>
+      <description>&lt;p&gt;Dunning-Kruger effect&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Strategy Design Pattern</title>
+      <link>https://antoinegriffard.com/posts/strategy-design-pattern-csharp/</link>
+      <guid>https://antoinegriffard.com/posts/strategy-design-pattern-csharp/</guid>
+      <pubDate>Fri, 21 Dec 2018 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>DesignPatterns</category>
+      <category>CSharp</category>
+      <description>&lt;p&gt;Master the Strategy design pattern in C# with practical examples, best practices, and real-world implementations. Learn to create flexible, maintainable algorithms that can be swapped at runtime.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Factory Design Pattern in C#: Complete Guide with Examples</title>
+      <link>https://antoinegriffard.com/posts/factory-design-pattern-csharp/</link>
+      <guid>https://antoinegriffard.com/posts/factory-design-pattern-csharp/</guid>
+      <pubDate>Fri, 19 Oct 2018 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>DesignPatterns</category>
+      <category>CSharp</category>
+      <description>&lt;p&gt;Master the Factory design pattern in C# with practical examples, best practices, and real-world implementations. Learn Simple Factory, Factory Method, and Abstract Factory patterns.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>MVP award 2018</title>
+      <link>https://antoinegriffard.com/posts/mvp-award-2018/</link>
+      <guid>https://antoinegriffard.com/posts/mvp-award-2018/</guid>
+      <pubDate>Wed, 01 Aug 2018 12:00:00 +0000</pubDate>
+      <category>MVP</category>
+      <description>&lt;p&gt;MVP award 2018&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core Beta 2</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-beta-2/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-beta-2/</guid>
+      <pubDate>Sat, 23 Jun 2018 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core Beta 2&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Pi</title>
+      <link>https://antoinegriffard.com/posts/pi/</link>
+      <guid>https://antoinegriffard.com/posts/pi/</guid>
+      <pubDate>Wed, 14 Mar 2018 12:00:00 +0000</pubDate>
+      <category>Pi</category>
+      <description>&lt;p&gt;Pi&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Four stages of competence</title>
+      <link>https://antoinegriffard.com/posts/four-stages-of-competence/</link>
+      <guid>https://antoinegriffard.com/posts/four-stages-of-competence/</guid>
+      <pubDate>Wed, 31 Jan 2018 12:00:00 +0000</pubDate>
+      <category>Psychology</category>
+      <description>&lt;p&gt;Four stages of competence&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Core Beta</title>
+      <link>https://antoinegriffard.com/posts/orchard-core-beta/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-core-beta/</guid>
+      <pubDate>Tue, 21 Nov 2017 12:00:00 +0000</pubDate>
+      <category>Release</category>
+      <description>&lt;p&gt;Orchard Core Beta&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Builder Design Pattern in C#: Constructing Complex Objects Step by Step</title>
+      <link>https://antoinegriffard.com/posts/builder-design-pattern-csharp/</link>
+      <guid>https://antoinegriffard.com/posts/builder-design-pattern-csharp/</guid>
+      <pubDate>Tue, 19 Sep 2017 12:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>DesignPatterns</category>
+      <category>CSharp</category>
+      <category>FluentAPI</category>
+      <description>&lt;p&gt;Master the Builder design pattern in C# with fluent interfaces, method chaining, and practical examples. Learn to construct complex objects elegantly and maintainably.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Dots</title>
+      <link>https://antoinegriffard.com/posts/dots/</link>
+      <guid>https://antoinegriffard.com/posts/dots/</guid>
+      <pubDate>Tue, 06 Jun 2017 12:00:00 +0000</pubDate>
+      <category>Illusion</category>
+      <description>&lt;p&gt;Dots&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Je ne sais rien</title>
+      <link>https://antoinegriffard.com/posts/je-ne-sais-rien/</link>
+      <guid>https://antoinegriffard.com/posts/je-ne-sais-rien/</guid>
+      <pubDate>Fri, 31 Mar 2017 12:00:00 +0000</pubDate>
+      <category>Philosophie</category>
+      <description>&lt;p&gt;Ce que je sais, c&amp;#x27;est que je ne sais rien.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest in New York</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-in-new-york/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-in-new-york/</guid>
+      <pubDate>Tue, 28 Feb 2017 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Orchard Harvest in New York&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Singleton Design Pattern in C#: Thread-Safe Implementation and Modern Alternatives</title>
+      <link>https://antoinegriffard.com/posts/singleton-design-pattern-csharp/</link>
+      <guid>https://antoinegriffard.com/posts/singleton-design-pattern-csharp/</guid>
+      <pubDate>Thu, 19 Jan 2017 16:00:00 +0000</pubDate>
+      <category>AI</category>
+      <category>DesignPatterns</category>
+      <category>CSharp</category>
+      <description>&lt;p&gt;Master the Singleton design pattern in C# with thread-safe implementations, performance considerations, and modern dependency injection alternatives.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Conférence Orchard Harvest 2017</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2017/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2017/</guid>
+      <pubDate>Wed, 28 Dec 2016 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Orchard Harvest 2017 à New York&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Microsoft MVP Summit 2016</title>
+      <link>https://antoinegriffard.com/posts/microsoft-mvp-summit-2016./</link>
+      <guid>https://antoinegriffard.com/posts/microsoft-mvp-summit-2016./</guid>
+      <pubDate>Sat, 03 Dec 2016 12:00:00 +0000</pubDate>
+      <category>MVP</category>
+      <description>&lt;p&gt;Microsoft MVP Summit 2016&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>MVP award 2016</title>
+      <link>https://antoinegriffard.com/posts/mvp-award-2016/</link>
+      <guid>https://antoinegriffard.com/posts/mvp-award-2016/</guid>
+      <pubDate>Mon, 01 Aug 2016 12:00:00 +0000</pubDate>
+      <category>MVP</category>
+      <description>&lt;p&gt;MVP award 2016&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Less is more</title>
+      <link>https://antoinegriffard.com/posts/less-is-more/</link>
+      <guid>https://antoinegriffard.com/posts/less-is-more/</guid>
+      <pubDate>Mon, 06 Jun 2016 12:00:00 +0000</pubDate>
+      <category>Minimal</category>
+      <description>&lt;p&gt;Less is more&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>⸮ ƧIHT ꓷAƎЯ UOY ИAƆ</title>
+      <link>https://antoinegriffard.com/posts/ƧIHT-ꓷAƎЯ-UOY-ИAƆ/</link>
+      <guid>https://antoinegriffard.com/posts/ƧIHT-ꓷAƎЯ-UOY-ИAƆ/</guid>
+      <pubDate>Thu, 31 Mar 2016 12:00:00 +0000</pubDate>
+      <category>Language</category>
+      <description>&lt;p&gt;Seriously, can you read this?&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>SOLID</title>
+      <link>https://antoinegriffard.com/posts/solid/</link>
+      <guid>https://antoinegriffard.com/posts/solid/</guid>
+      <pubDate>Sun, 31 Jan 2016 12:00:00 +0000</pubDate>
+      <category>Acronym</category>
+      <description>&lt;p&gt;SOLID&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2015 summary</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2015-summary/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2015-summary/</guid>
+      <pubDate>Thu, 08 Oct 2015 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Orchard Harvest 2015 summary&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2015</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2015/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2015/</guid>
+      <pubDate>Sun, 13 Sep 2015 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Orchard Harvest 2015&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>MVP award 2015</title>
+      <link>https://antoinegriffard.com/posts/mvp-award-2015/</link>
+      <guid>https://antoinegriffard.com/posts/mvp-award-2015/</guid>
+      <pubDate>Sat, 01 Aug 2015 12:00:00 +0000</pubDate>
+      <category>MVP</category>
+      <description>&lt;p&gt;MVP award 2015&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Look to your left</title>
+      <link>https://antoinegriffard.com/posts/look-to-your-left/</link>
+      <guid>https://antoinegriffard.com/posts/look-to-your-left/</guid>
+      <pubDate>Sat, 06 Jun 2015 12:00:00 +0000</pubDate>
+      <category>Fun</category>
+      <description>&lt;p&gt;Look to your left&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Pangrams - When Every Letter Counts</title>
+      <link>https://antoinegriffard.com/posts/pangrams/</link>
+      <guid>https://antoinegriffard.com/posts/pangrams/</guid>
+      <pubDate>Sat, 21 Mar 2015 12:00:00 +0000</pubDate>
+      <category>Language</category>
+      <description>&lt;p&gt;Explore the fascinating world of pangrams - sentences that contain every letter of the alphabet, from the classic &amp;quot;quick brown fox&amp;quot; to modern variations.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Règle d'or</title>
+      <link>https://antoinegriffard.com/posts/regle-d-or/</link>
+      <guid>https://antoinegriffard.com/posts/regle-d-or/</guid>
+      <pubDate>Sat, 31 Jan 2015 12:00:00 +0000</pubDate>
+      <category>Philosophie</category>
+      <description>&lt;p&gt;Règle d&amp;#x27;or&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>PEBKAC</title>
+      <link>https://antoinegriffard.com/posts/pebkac/</link>
+      <guid>https://antoinegriffard.com/posts/pebkac/</guid>
+      <pubDate>Sat, 06 Dec 2014 12:00:00 +0000</pubDate>
+      <category>Dev</category>
+      <description>&lt;p&gt;PEBKAC&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>MVP award 2014</title>
+      <link>https://antoinegriffard.com/posts/mvp-award-2014/</link>
+      <guid>https://antoinegriffard.com/posts/mvp-award-2014/</guid>
+      <pubDate>Fri, 01 Aug 2014 12:00:00 +0000</pubDate>
+      <category>MVP</category>
+      <description>&lt;p&gt;MVP award 2014&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Microsoft Most Valuable Professional ASP.NET/IIS</title>
+      <link>https://antoinegriffard.com/posts/microsoft-most-valuable-professional-asp-net-iis/</link>
+      <guid>https://antoinegriffard.com/posts/microsoft-most-valuable-professional-asp-net-iis/</guid>
+      <pubDate>Tue, 01 Jul 2014 12:00:00 +0000</pubDate>
+      <category>MVP</category>
+      <description>&lt;p&gt;Microsoft Most Valuable Professional 2014&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Récapitulatif conférence Orchard Harvest 2014</title>
+      <link>https://antoinegriffard.com/posts/recapitulatif-conference-orchard-harvest-2014/</link>
+      <guid>https://antoinegriffard.com/posts/recapitulatif-conference-orchard-harvest-2014/</guid>
+      <pubDate>Tue, 17 Jun 2014 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Récapitulatif Orchard Harvest 2014&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2014</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2014/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2014/</guid>
+      <pubDate>Fri, 09 May 2014 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Orchard Harvest 2014 in Redmond&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>KISS</title>
+      <link>https://antoinegriffard.com/posts/kiss/</link>
+      <guid>https://antoinegriffard.com/posts/kiss/</guid>
+      <pubDate>Fri, 31 Jan 2014 12:00:00 +0000</pubDate>
+      <category>Acronym</category>
+      <description>&lt;p&gt;KISS&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The Principles of Software Craftsmanship - Building Excellence in Code</title>
+      <link>https://antoinegriffard.com/posts/software-craftsmanship-principles/</link>
+      <guid>https://antoinegriffard.com/posts/software-craftsmanship-principles/</guid>
+      <pubDate>Thu, 21 Nov 2013 12:00:00 +0000</pubDate>
+      <category>SoftwareCraftsmanship</category>
+      <description>&lt;p&gt;Explore the fundamental principles of Software Craftsmanship that elevate programming from mere coding to an art form focused on quality, continuous learning, and professional excellence.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard community member</title>
+      <link>https://antoinegriffard.com/posts/orchard-community-member/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-community-member/</guid>
+      <pubDate>Wed, 11 Sep 2013 12:00:00 +0000</pubDate>
+      <category>Community</category>
+      <description>&lt;p&gt;Orchard community member&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2013 Keynote Jour 2</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2013-jour-2/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2013-jour-2/</guid>
+      <pubDate>Wed, 19 Jun 2013 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Keynote Jour 2&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Conférence Orchard Harvest 2013 à Amsterdam Jour 1</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2013-jour-1/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2013-jour-1/</guid>
+      <pubDate>Tue, 18 Jun 2013 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Jour 1&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Les trois filtres de Socrate</title>
+      <link>https://antoinegriffard.com/posts/les-trois-filtres-de-socrate/</link>
+      <guid>https://antoinegriffard.com/posts/les-trois-filtres-de-socrate/</guid>
+      <pubDate>Wed, 06 Mar 2013 12:00:00 +0000</pubDate>
+      <category>Philosophie</category>
+      <description>&lt;p&gt;Les trois filtres de Socrate&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>RTFM</title>
+      <link>https://antoinegriffard.com/posts/rtfm/</link>
+      <guid>https://antoinegriffard.com/posts/rtfm/</guid>
+      <pubDate>Thu, 31 Jan 2013 12:00:00 +0000</pubDate>
+      <category>Acronym</category>
+      <description>&lt;p&gt;RTFM&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2012 Sessions Day 2</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2012-sessions-day-2/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2012-sessions-day-2/</guid>
+      <pubDate>Wed, 26 Sep 2012 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Sessions Day 2&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2012 Performance</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2012-performance/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2012-performance/</guid>
+      <pubDate>Fri, 21 Sep 2012 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Performance&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2012 Theming</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2012-theming/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2012-theming/</guid>
+      <pubDate>Wed, 19 Sep 2012 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Theming&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2012 Managing a community</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2012-managing-a-community/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2012-managing-a-community/</guid>
+      <pubDate>Tue, 18 Sep 2012 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Managing a community&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2012 Sessions Day 1</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2012-sessions-day-1/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2012-sessions-day-1/</guid>
+      <pubDate>Mon, 17 Sep 2012 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Sessions Day 1&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2012 Sessions Ecommerce</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2012-sessions-ecommerce/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2012-sessions-ecommerce/</guid>
+      <pubDate>Sun, 16 Sep 2012 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Ecommerce&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2012 Sessions The future of Orchard</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2012-sessions-the-future-of-orchard/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2012-sessions-the-future-of-orchard/</guid>
+      <pubDate>Sat, 15 Sep 2012 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;The future of Orchard&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orchard Harvest 2012 Keynote</title>
+      <link>https://antoinegriffard.com/posts/orchard-harvest-2012-keynote/</link>
+      <guid>https://antoinegriffard.com/posts/orchard-harvest-2012-keynote/</guid>
+      <pubDate>Sun, 09 Sep 2012 12:00:00 +0000</pubDate>
+      <category>Harvest</category>
+      <description>&lt;p&gt;Ce week end (8 et 9 Septembre 2012), j&amp;#x27;ai eu la chance de participer à la première conférence organisée autour d&amp;#x27;Orchard.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The IT Crowd</title>
+      <link>https://antoinegriffard.com/posts/the-it-crowd/</link>
+      <guid>https://antoinegriffard.com/posts/the-it-crowd/</guid>
+      <pubDate>Wed, 06 Jun 2012 12:00:00 +0000</pubDate>
+      <category>Meme</category>
+      <description>&lt;p&gt;The IT crowd&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Hello World!</title>
+      <link>https://antoinegriffard.com/posts/hello-world/</link>
+      <guid>https://antoinegriffard.com/posts/hello-world/</guid>
+      <pubDate>Tue, 31 Jan 2012 12:00:00 +0000</pubDate>
+      <category>Hello</category>
+      <description>&lt;p&gt;« Hello, World! » programs are often the first a student learns to write in a given language.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
+

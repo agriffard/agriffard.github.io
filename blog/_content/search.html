@@ -2,15 +2,19 @@
 title: Recherche
 description: Rechercher dans les articles
 permalink: /search/
+search: false
 ---
 <section class="search-page">
   <h1 class="page-title">Recherche</h1>
-  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
-  <script src="/pagefind/pagefind-ui.js"></script>
+  <link rel="stylesheet" href="/search/search.css" />
   <div id="search"></div>
+  <script src="/search/search.js"></script>
   <script>
-    window.addEventListener("DOMContentLoaded", () => {
-      new PagefindUI({ element: "#search", showSubResults: true });
+    new DouzeSearchUI({
+      element: "#search",
+      base: "/search/",
+      placeholder: "Rechercher...",
+      showSubResults: true
     });
   </script>
 </section>

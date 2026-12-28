@@ -17,21 +17,40 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '11.x'
-
-      - name: Install Douze
+      - name: Install Bouze
         run: |
-          dotnet tool install --global douze
-          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
-
-      - name: Install site tools
-        run: douze tools install --source blog
+          version=0.2.0
+          archive="bouze-${version}-linux-x64.tar.gz"
+          curl --fail --location --silent --show-error \
+            "https://github.com/sebastienros/bouze/releases/download/v${version}/${archive}" \
+            --output "$RUNNER_TEMP/$archive"
+          echo "38f370b559152c3869aab22373f43221898e9237bb82f94bebe65a4cd0fc3299  $RUNNER_TEMP/$archive" \
+            | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/bouze"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/bouze" --strip-components=1
+          echo "$RUNNER_TEMP/bouze" >> "$GITHUB_PATH"
 
       - name: Build site
-        run: douze build --source blog --output publish
+        run: bouze --source blog --output publish --no-cache
+
+      - name: Verify static output
+        run: |
+          test -f publish/index.html
+          test -f publish/posts/orchard-core-3.0.1/index.html
+          test -f publish/rss.xml
+          grep -Fq 'https://antoinegriffard.com/posts/orchard-core-3.0.1/' publish/rss.xml
+          test -f publish/search/search.css
+          test -f publish/search/search.js
+          grep -Fq 'class="featured-section"' publish/index.html
+          grep -Fq 'Page 2 of ' publish/1/index.html
+          if grep -R -Fq '_framework/blazor.webassembly.js' publish; then
+            echo "Unexpected Blazor WebAssembly boot script in static output"
+            exit 1
+          fi
+          if grep -R -Fq 'Link to this heading' publish; then
+            echo "Unexpected generated heading-anchor text in static output"
+            exit 1
+          fi
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

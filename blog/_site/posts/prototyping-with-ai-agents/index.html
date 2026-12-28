@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prototyping with AI Agents — Antoine Griffard</title>
+  <meta name="description" content="Exploring how AI agents like GitHub Copilot can accelerate development - creating multiple C# .NET libraries and samples during holiday break." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/prototyping-with-ai-agents/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
+  <meta property="og:title" content="Prototyping with AI Agents" />
+  <meta property="og:description" content="Exploring how AI agents like GitHub Copilot can accelerate development - creating multiple C# .NET libraries and samples during holiday break." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/prototyping-with-ai-agents/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
+  <meta property="og:site_name" content="Antoine Griffard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>Prototyping with AI Agents</h1>
+    <p class="post-meta">
+      <time datetime="2025-12-31">31/12/2025</time>
+       · agriffard
+    </p>
+    <div class="post-tags">
+      <a href="/tags/ai/" class="tag">AI</a><a href="/tags/copilot/" class="tag">Copilot</a><a href="/tags/csharp/" class="tag">CSharp</a><a href="/tags/dotnet/" class="tag">DotNet</a><a href="/tags/github/" class="tag">GitHub</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#overview">Overview</a></li><li><a href="#the-experiment">The Experiment</a></li><li><a href="#projects-created">Projects Created</a><ul><li><a href="#core-libraries">Core Libraries</a></li><li><a href="#data--query-libraries">Data &amp; Query Libraries</a></li><li><a href="#data-access--caching">Data Access &amp; Caching</a></li><li><a href="#business-logic--tracking">Business Logic &amp; Tracking</a></li><li><a href="#permissions--workflows">Permissions &amp; Workflows</a></li><li><a href="#applications--tools">Applications &amp; Tools</a></li></ul></li><li><a href="#key-learnings-ai-assisted-development">Key Learnings: AI-Assisted Development</a><ul><li><a href="#✅-what-worked-exceptionally-well">✅ What Worked Exceptionally Well</a></li><li><a href="#⚠️-challenges--limitations">⚠️ Challenges &amp; Limitations</a></li></ul></li><li><a href="#best-practices-for-ai-assisted-development">Best Practices for AI-Assisted Development</a><ul><li><a href="#1-write-comprehensive-prds">1. Write Comprehensive PRDs</a></li><li><a href="#2-start-with-interfaces">2. Start with Interfaces</a></li><li><a href="#3-review-unit-tests-first">3. Review Unit Tests First</a></li><li><a href="#4-maintain-human-oversight">4. Maintain Human Oversight</a></li><li><a href="#5-use-focused-sessions">5. Use Focused Sessions</a></li><li><a href="#6-version-control-everything">6. Version Control Everything</a></li></ul></li><li><a href="#tools--models-used">Tools &amp; Models Used</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#next-steps">Next Steps</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><h2 id="overview">Overview</h2>
+<p>During the end-of-year holidays 2025, I embarked on an ambitious experiment: <strong>leverage AI agents to rapidly prototype and implement a suite of C# .NET libraries and application samples</strong>. This post shares my findings on how GitHub Copilot and Claude Opus can effectively co-work with a senior developer to validate ideas, build prototypes, and test new features at unprecedented speed.</p>
+<h2 id="the-experiment">The Experiment</h2>
+<p>As a Senior Developer, I wanted to test the hypothesis: <em>Can AI agents help bridge the gap between architecture and rapid implementation, enabling faster iteration and validation?</em></p>
+<p><strong>Methodology:</strong></p>
+<ol>
+<li>Define project requirements using PRD (Product Requirements Document) files</li>
+<li>Request GitHub Copilot/Claude Opus to implement the features</li>
+<li>Review and validate the generated code</li>
+<li>Iterate based on feedback and requirements</li>
+<li>Document learnings and best practices</li>
+</ol>
+<p>This approach allowed me to create <strong>multiple production-ready libraries and samples</strong> in weeks rather than months.</p>
+<h2 id="projects-created">Projects Created</h2>
+<p>All repositories are available at: <a href="https://github.com/agriffard?tab=repositories">github.com/agriffard?tab=repositories</a></p>
+<h3 id="core-libraries">Core Libraries</h3>
+<h4 id="aspnetcorefoundation"><strong>AspNetCore.Foundation</strong></h4>
+<p>A plug &amp; play middleware pack for ASP.NET Core applications including:</p>
+<ul>
+<li>Correlation ID tracking</li>
+<li>Exception handling</li>
+<li>Request timing</li>
+</ul>
+<h4 id="efcoretagging"><strong>EFCore.Tagging</strong></h4>
+<p>A simple and standardized API to automatically apply <code>TagWith</code> to EF Core queries for improved debugging, observability, and SQL performance analysis.</p>
+<h4 id="efinsight"><strong>EFInsight</strong></h4>
+<p>A lightweight library for detecting, logging, and analyzing slow or problematic EF Core queries.</p>
+<h4 id="entitykit"><strong>EntityKit</strong></h4>
+<p>A standardized set of interfaces and base classes for structuring C# and EF Core entities.</p>
+<h4 id="entitymappergenerator"><strong>EntityMapper.Generator</strong></h4>
+<p>A high-performance C# Incremental Source Generator for .NET 10 that generates compile-time-safe mapping extension methods between Entity Framework Core entities and DTOs.</p>
+<h3 id="data--query-libraries">Data &amp; Query Libraries</h3>
+<h4 id="efsearch"><strong>EFSearch</strong></h4>
+<p>A dynamic, type-safe search library for .NET that transforms search requests into Expression Trees for <code>IQueryable</code>. Perfect for building APIs with filtering, sorting, and pagination capabilities.</p>
+<h4 id="querify"><strong>Querify</strong></h4>
+<p>A lightweight .NET library for building dynamic LINQ expressions and <code>IQueryable</code> extensions for filtering, sorting, and pagination.</p>
+<h4 id="dynamicviews"><strong>DynamicViews</strong></h4>
+<p>A .NET library for creating, organizing and saving dynamic views with customizable filters, sorting, and pagination. Compatible with EF Core and Blazor.</p>
+<h4 id="exprmap"><strong>ExprMap</strong></h4>
+<p>A source generator for EF Core that automatically generates DTOs and type-safe projection expressions from your entity models.</p>
+<h3 id="data-access--caching">Data Access &amp; Caching</h3>
+<h4 id="efprojectioncache"><strong>EFProjectionCache</strong></h4>
+<p>A strongly-typed projection cache for EF Core with automatic and transitive invalidation using FusionCache.</p>
+<h4 id="decoratory"><strong>Decoratory</strong></h4>
+<p>A .NET library providing composable, Scrutor-based decorators over generic repositories. It enables clean, extensible data-access pipelines for cross-cutting concerns such as logging, validation, caching, metrics, resilience, and security.</p>
+<h3 id="business-logic--tracking">Business Logic &amp; Tracking</h3>
+<h4 id="softtrack"><strong>SoftTrack</strong></h4>
+<p>A .NET library for managing entities with Soft Delete and Version Tracking support for Entity Framework Core.</p>
+<h4 id="audit"><strong>Audit</strong></h4>
+<p>A centralized mechanism for tracking and historizing all EF Core entity modifications, enabling audit, compliance, and change analysis.</p>
+<h4 id="reportengine"><strong>ReportEngine</strong></h4>
+<p>A .NET library for generating dynamic reports and exports from EF Core entities, with support for filtering, sorting, pagination, and multiple export formats (CSV, Excel, JSON).</p>
+<h3 id="permissions--workflows">Permissions &amp; Workflows</h3>
+<h4 id="permissionmatrix"><strong>PermissionMatrix</strong></h4>
+<p>A centralized .NET library for managing and applying dynamic permissions by role and resource, secure, typed and extensible.</p>
+<h4 id="statusflow"><strong>StatusFlow</strong></h4>
+<p>A lightweight .NET library for modeling, visualizing, and executing business status workflows based on enums, with actions, rules, and integrated Blazor UI components.</p>
+<h3 id="applications--tools">Applications &amp; Tools</h3>
+<h4 id="neat-admin"><strong>Neat Admin</strong></h4>
+<p>A Blazor Server admin panel for managing Countries, Contacts, and Addresses with RBAC features.</p>
+<h4 id="blazorchoices"><strong>BlazorChoices</strong></h4>
+<p>A Blazor component library that wraps Choices.js to provide enhanced select and input elements with search, tags, and more.
+See live demo: <a href="https://antoinegriffard.com/BlazorChoices/">antoinegriffard.com/BlazorChoices/</a></p>
+<h2 id="key-learnings-ai-assisted-development">Key Learnings: AI-Assisted Development</h2>
+<h3 id="✅-what-worked-exceptionally-well">✅ What Worked Exceptionally Well</h3>
+<p><strong>1. PRD-Driven Development</strong>
+Creating detailed Product Requirements Documents before coding sessions yielded the best results. AI agents performed excellently when given:</p>
+<ul>
+<li>Clear use cases and examples</li>
+<li>Specific API design expectations</li>
+<li>Edge cases and validation rules</li>
+<li>Performance requirements</li>
+</ul>
+<p><strong>2. Rapid Iteration</strong>
+The feedback loop between human review and AI implementation was remarkably fast. Typical workflow:</p>
+<ul>
+<li>Request feature implementation: 2-5 minutes</li>
+<li>Review generated code: 10-15 minutes</li>
+<li>Request refinements: 5-10 minutes per iteration</li>
+<li>Ship to production: negligible</li>
+</ul>
+<p><strong>3. Boilerplate Reduction</strong>
+AI agents excelled at generating:</p>
+<ul>
+<li>Repetitive infrastructure code (configuration, DI setup)</li>
+<li>Test scaffolding and fixtures</li>
+<li>Documentation and XML comments</li>
+<li>Configuration files (csproj, launchSettings, etc.)</li>
+</ul>
+<p><strong>4. Architecture Validation</strong>
+AI agents helped validate architectural decisions by implementing them end-to-end, revealing issues early that might otherwise surface in production.</p>
+<p><strong>5. Cross-Cutting Concerns</strong>
+Pattern implementation for logging, validation, caching, and error handling was swift and consistent across projects.</p>
+<h3 id="⚠️-challenges--limitations">⚠️ Challenges &amp; Limitations</h3>
+<p><strong>1. Deep Domain Logic</strong>
+Complex business logic involving multiple entities and state transitions required human oversight. AI agents sometimes oversimplified or missed edge cases.</p>
+<p><strong>2. Performance Optimization</strong>
+Initial implementations were functionally correct but not optimized. SQL query generation in LINQ providers needed refinement for production workloads.</p>
+<p><strong>3. Context Window Management</strong>
+Larger projects sometimes exceeded context limits, requiring strategic file breakdowns and focused sessions.</p>
+<p><strong>4. Dependency Management</strong>
+AI occasionally suggested packages without considering existing ecosystem compatibility or project constraints.</p>
+<h2 id="best-practices-for-ai-assisted-development">Best Practices for AI-Assisted Development</h2>
+<h3 id="1-write-comprehensive-prds">1. <strong>Write Comprehensive PRDs</strong></h3>
+<figure class="code code-code"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Problem statement</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- User stories with examples</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- API design expectations</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Validation &amp; error handling rules</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Performance requirements</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Extensibility points</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="- Problem statement&#xA;- User stories with examples&#xA;- API design expectations&#xA;- Validation &amp; error handling rules&#xA;- Performance requirements&#xA;- Extensibility points">Copy</button></figure>
+<h3 id="2-start-with-interfaces">2. <strong>Start with Interfaces</strong></h3>
+<p>Define public APIs and contracts before requesting implementations. This guides AI agents toward better architecture.</p>
+<h3 id="3-review-unit-tests-first">3. <strong>Review Unit Tests First</strong></h3>
+<p>Always ask AI to implement tests alongside features. Good tests reveal implementation quality immediately.</p>
+<h3 id="4-maintain-human-oversight">4. <strong>Maintain Human Oversight</strong></h3>
+<p>AI agents should be co-workers, not replacements. Critical decisions about:</p>
+<ul>
+<li>Architecture patterns</li>
+<li>Dependency choices</li>
+<li>Performance trade-offs</li>
+<li>Security implications</li>
+</ul>
+<p>...should remain with experienced developers.</p>
+<h3 id="5-use-focused-sessions">5. <strong>Use Focused Sessions</strong></h3>
+<p>Break large projects into 30-60 minute focused sessions with specific scopes. This prevents context bloat and maintains quality.</p>
+<h3 id="6-version-control-everything">6. <strong>Version Control Everything</strong></h3>
+<p>Treat AI-generated code like any external contribution. Use branches, code review, and CI/CD pipelines.</p>
+<h2 id="tools--models-used">Tools &amp; Models Used</h2>
+<ul>
+<li><strong>GitHub Copilot</strong>: Quick implementation and code suggestions</li>
+<li><strong>Claude Opus</strong>: Strategic architecture guidance and complex logic</li>
+<li><strong>Visual Studio</strong>: IDE integration for seamless workflow</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>AI agents have demonstrated exceptional value in <strong>rapid prototyping, boilerplate reduction, and productivity acceleration</strong>. However, they work best as <strong>co-workers alongside experienced developers</strong>, not as replacements.</p>
+<p>The projects created during this holiday break prove that:</p>
+<ul>
+<li>✅ Senior developers can leverage AI to validate and implement multiple ideas quickly</li>
+<li>✅ PRD-driven development + AI implementation = faster iteration</li>
+<li>✅ Code quality remains high when guided by human oversight</li>
+<li>✅ AI excels at well-defined, structured problems</li>
+</ul>
+<p>Whether you're prototyping new ideas, exploring architectural patterns, or building a library ecosystem, <strong>AI agents can be your most productive pair programmer</strong>.</p>
+<h2 id="next-steps">Next Steps</h2>
+<p>All projects are open-source and available on GitHub. Contributions and feedback are welcome!</p>
+<p>Looking forward to exploring more ways to collaborate with AI agents in 2026.</p>
+<hr />
+<p><strong>What's your experience with AI-assisted development? Share your thoughts in the comments!</strong></p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
+</body>
+</html>

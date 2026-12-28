@@ -18,10 +18,9 @@
     {% else %}
     <div class="article-card-excerpt">{{ post | excerpt }}</div>
     {% endif %}
-    {% assign post_tags = post.data.tags | terms: "tags" %}
-    {% if post_tags.size > 0 %}
+    {% if post.data.tags.size > 0 %}
     <div class="article-card-tags">
-      {% for tag in post_tags %}<a href="/tags/{{ tag.slug }}/" class="tag">{{ tag.label }}</a>{% endfor %}
+      {% for tag in post.data.tags %}<a href="/tags/{{ tag | slug }}/" class="tag">{{ tag }}</a>{% endfor %}
     </div>
     {% endif %}
   </div>

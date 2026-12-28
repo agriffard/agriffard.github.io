@@ -1,5 +1,6 @@
 ---
 title: "Articles tagués « {{ pagination.group.label }} »"
+pageSize: 5
 pagination:
   data: collections.post
   by: tags
@@ -10,7 +11,7 @@ permalink: /tags/{{ pagination.group.slug }}/
 ---
 <section class="posts-list" id="posts-list">
   <h1 class="page-title">{{ title }}</h1>
-  {% for post in pagination.items %}
+  {% for post in posts %}
     {% include "article-card.html" %}
   {% endfor %}
   {% include "pagination.html" %}

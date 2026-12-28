@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Measuring the Quality of AI-Generated Code — Antoine Griffard</title>
+  <meta name="description" content="A practical framework for measuring AI-generated code with build checks, tests, static analysis, security review, maintainability signals, and delivery metrics." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/measuring-the-quality-of-ai-generated-code/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
+  <meta property="og:title" content="Measuring the Quality of AI-Generated Code" />
+  <meta property="og:description" content="A practical framework for measuring AI-generated code with build checks, tests, static analysis, security review, maintainability signals, and delivery metrics." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/measuring-the-quality-of-ai-generated-code/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
+  <meta property="og:site_name" content="Antoine Griffard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>Measuring the Quality of AI-Generated Code</h1>
+    <p class="post-meta">
+      <time datetime="2026-10-10">10/10/2026</time>
+       · agriffard
+    </p>
+    <div class="post-tags">
+      <a href="/tags/ai/" class="tag">AI</a><a href="/tags/codequality/" class="tag">CodeQuality</a><a href="/tags/testing/" class="tag">Testing</a><a href="/tags/softwareengineering/" class="tag">SoftwareEngineering</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#do-not-optimize-for-lines-or-acceptance">Do not optimize for lines or acceptance</a></li><li><a href="#build-a-quality-scorecard">Build a quality scorecard</a></li><li><a href="#start-with-correctness">Start with correctness</a><ul><li><a href="#mutation-testing">Mutation testing</a></li></ul></li><li><a href="#verify-reproducible-builds">Verify reproducible builds</a></li><li><a href="#measure-test-quality-not-only-test-count">Measure test quality, not only test count</a></li><li><a href="#review-the-diff-as-a-change">Review the diff as a change</a></li><li><a href="#measure-complexity-carefully">Measure complexity carefully</a></li><li><a href="#check-security-as-a-separate-dimension">Check security as a separate dimension</a></li><li><a href="#measure-maintainability-through-rework">Measure maintainability through rework</a></li><li><a href="#add-runtime-and-operational-measurements">Add runtime and operational measurements</a></li><li><a href="#evaluate-observability">Evaluate observability</a></li><li><a href="#a-practical-evaluation-pipeline">A practical evaluation pipeline</a></li><li><a href="#code-review-prompts">Code review prompts</a></li><li><a href="#human-measurement-matters-too">Human measurement matters too</a></li><li><a href="#avoiding-benchmark-theater">Avoiding benchmark theater</a></li><li><a href="#a-balanced-quality-model">A balanced quality model</a></li><li><a href="#conclusion">Conclusion</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>AI-generated code can compile, pass tests, and still be a poor contribution. It can also implement a feature correctly while introducing an abstraction that is costly to maintain.</p>
+<p>The problem is not only whether the code is correct. It is whether it is correct in the intended environment, secure against realistic misuse, understandable to the team, and economical to operate and change.</p>
+<p>Measuring AI-generated code therefore requires a system of evidence, not a single score.</p>
+<h2 id="do-not-optimize-for-lines-or-acceptance">Do not optimize for lines or acceptance</h2>
+<p>Counting generated lines is almost useless. A shorter implementation is not automatically better, and a longer implementation may be justified by validation, observability, or maintainability.</p>
+<p>Likewise, measuring the percentage of suggestions accepted by a developer says little about quality. An accepted patch may:</p>
+<ul>
+<li>solve a trivial task;</li>
+<li>introduce a subtle bug;</li>
+<li>duplicate existing behavior;</li>
+<li>create a dependency;</li>
+<li>expose a security flaw;</li>
+<li>save ten minutes of typing and create hours of maintenance.</li>
+</ul>
+<p>Code quality needs outcomes that correspond to engineering risk.</p>
+<h2 id="build-a-quality-scorecard">Build a quality scorecard</h2>
+<p>A practical scorecard has several independent categories:</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Primary evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctness</td>
+<td>Tests, integration tests, property tests</td>
+</tr>
+<tr>
+<td>Build health</td>
+<td>Compilation, warnings, analyzers</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Secret detection, dependency checks, threat-based review</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Error handling, timeouts, retries, observability</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Diff size, complexity, naming, duplication</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Benchmarks, allocations, latency</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>Review time, cycle time, rework</td>
+</tr>
+<tr>
+<td>Operability</td>
+<td>Logs, metrics, traces, rollback</td>
+</tr>
+</tbody>
+</table>
+<p>No category should compensate for a critical failure in another. An implementation with excellent benchmarks but no authentication is not acceptable, regardless of its benchmark score.</p>
+<h2 id="start-with-correctness">Start with correctness</h2>
+<p>Correctness is still the first measurable quality.</p>
+<p>At minimum, run:</p>
+<ul>
+<li>unit tests;</li>
+<li>integration tests;</li>
+<li>API contract tests;</li>
+<li>database tests;</li>
+<li>deterministic end-to-end tests;</li>
+<li>targeted security tests.</li>
+</ul>
+<p>Where behavior is difficult to express as examples, property-based testing can add coverage:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">bool</span><span style="--0:#24292E;--1:#E1E4E8"> NormalizePreservesInvariants(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">IReadOnlyList</span><span style="--0:#BF3441;--1:#F97583">&lt;string&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> values)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var normalized </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> Normalizer.Normalize(values);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> normalized.Distinct(StringComparer.OrdinalIgnoreCase)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.Count() </span><span style="--0:#BF3441;--1:#F97583">==</span><span style="--0:#24292E;--1:#E1E4E8"> normalized.Count;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public static bool NormalizePreservesInvariants(&#xA;    IReadOnlyList&lt;string&gt; values)&#xA;{&#xA;    var normalized = Normalizer.Normalize(values);&#xA;&#xA;    return normalized.Distinct(StringComparer.OrdinalIgnoreCase)&#xA;        .Count() == normalized.Count;&#xA;}">Copy</button></figure>
+<p>This example should not be treated as a complete test. It is a reminder that some quality properties are easier to express as invariants than as isolated examples.</p>
+<h3 id="mutation-testing">Mutation testing</h3>
+<p>Tests that pass can still be weak.</p>
+<p>Mutation testing changes small parts of the implementation and verifies whether the tests detect the change. A useful mutation may change a comparison, remove a guard, or replace a value.</p>
+<p>If a mutant survives, the test suite cannot distinguish the incorrect behavior from the original implementation.</p>
+<p>For AI-generated code, mutation testing is valuable when the implementation appears overly generic and the tests mainly confirm the happy path.</p>
+<h2 id="verify-reproducible-builds">Verify reproducible builds</h2>
+<p>A generated change should compile in the same environment used by the project.</p>
+<p>Measure:</p>
+<ul>
+<li>clean build success;</li>
+<li>warning count;</li>
+<li>analyzer failure count;</li>
+<li>target framework compatibility;</li>
+<li>platform-specific behavior;</li>
+<li>formatting compliance;</li>
+<li>dependency drift.</li>
+</ul>
+<p>Treat warnings as policy-sensitive. A warning introduced by generated code is not necessarily a build failure, but silently increasing the warning count creates technical debt.</p>
+<figure class="code code-terminal" data-language="bash"><figcaption class="code-title"></figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">build</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--configuration</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Release</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--warnaserror</span></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">test</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--configuration</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Release</span></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">format</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--verify-no-changes</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="dotnet build --configuration Release --warnaserror&#xA;dotnet test --configuration Release&#xA;dotnet format --verify-no-changes">Copy</button></figure>
+<p>These commands establish a baseline, but the CI configuration should use the repository's supported framework and test strategy.</p>
+<h2 id="measure-test-quality-not-only-test-count">Measure test quality, not only test count</h2>
+<p>The number of tests generated for a feature says very little.</p>
+<p>Ask:</p>
+<ul>
+<li>Do the tests verify behavior or implementation details?</li>
+<li>Can a test catch the realistic bug?</li>
+<li>Does the test use production-like dependencies?</li>
+<li>Is the setup longer than the behavior being tested?</li>
+<li>Does the test depend on wall-clock time or machine state?</li>
+<li>Does it still pass after removing the implementation under test?</li>
+</ul>
+<p>For example, a test that asserts private field values is generally less useful than a test that verifies a returned state or observable side effect.</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Fact</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> Task CreateOrder_WhenInventoryIsAvailable_ReturnsCreatedOrder()</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var handler </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new CreateOrderHandler(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">new FakeInventoryStore(</span><span style="--0:#6F42C1;--1:#B392F0">available</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">new FakeOrderStore());</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var result </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> await handler.HandleAsync(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">new CreateOrderCommand(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;SKU-42&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">Quantity</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">CancellationToken.None);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Assert.True(result.IsSuccess);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Assert.NotEqual(Guid.Empty, result.Value.OrderId);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[Fact]&#xA;public async Task CreateOrder_WhenInventoryIsAvailable_ReturnsCreatedOrder()&#xA;{&#xA;    var handler = new CreateOrderHandler(&#xA;        new FakeInventoryStore(available: true),&#xA;        new FakeOrderStore());&#xA;&#xA;    var result = await handler.HandleAsync(&#xA;        new CreateOrderCommand(&quot;SKU-42&quot;, Quantity: 1),&#xA;        CancellationToken.None);&#xA;&#xA;    Assert.True(result.IsSuccess);&#xA;    Assert.NotEqual(Guid.Empty, result.Value.OrderId);&#xA;}">Copy</button></figure>
+<p>The test should cover the outcome and important state, not merely prove that mocked methods were called.</p>
+<h2 id="review-the-diff-as-a-change">Review the diff as a change</h2>
+<p>AI tools can produce a large diff for a small feature. Diff quality matters.</p>
+<p>Track:</p>
+<ul>
+<li>files changed;</li>
+<li>lines added and removed;</li>
+<li>unrelated modifications;</li>
+<li>dependencies added;</li>
+<li>public API changes;</li>
+<li>configuration changes;</li>
+<li>generated or vendored files.</li>
+</ul>
+<p>A 300-line solution for a 20-line feature is not automatically wrong, but it deserves a reason.</p>
+<p>The review should ask:</p>
+<ul>
+<li>Does the implementation match the repository's conventions?</li>
+<li>Did the tool change an unrelated file?</li>
+<li>Is a framework abstraction needed or invented?</li>
+<li>Does it reuse existing services?</li>
+<li>Is a new library justified?</li>
+<li>Would a team member accept this patch independently?</li>
+</ul>
+<p>The final question is important: do not judge the code because it was generated. Judge whether a human author would pass the same review.</p>
+<h2 id="measure-complexity-carefully">Measure complexity carefully</h2>
+<p>Cyclomatic complexity, coupling, and cognitive complexity can reveal hot spots, but they are indicators rather than verdicts.</p>
+<p>Useful comparisons include:</p>
+<ul>
+<li>complexity before and after;</li>
+<li>complexity against similar features;</li>
+<li>complexity in high-risk modules;</li>
+<li>the number of dependencies in a public type;</li>
+<li>the depth of method calls;</li>
+<li>the duplication of a domain rule.</li>
+</ul>
+<p>Do not set a low complexity threshold and automatically fail every useful implementation. A state machine, parser, or retry policy may legitimately have more branches than a simple service.</p>
+<p>Instead, investigate the outlier:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Before: 4</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">After: 18</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Reason: state validation, parsing, retries, fallback logic</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Action: extract named operations or model a state transition</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Before: 4&#xA;After: 18&#xA;Reason: state validation, parsing, retries, fallback logic&#xA;Action: extract named operations or model a state transition">Copy</button></figure>
+<p>A high score should trigger review, not mechanically penalize correct behavior.</p>
+<h2 id="check-security-as-a-separate-dimension">Check security as a separate dimension</h2>
+<p>Generated code is not secure simply because it uses parameters, HTTPS, or an identity library.</p>
+<p>Review:</p>
+<ul>
+<li>authentication and authorization boundaries;</li>
+<li>tenant isolation;</li>
+<li>SQL and command injection;</li>
+<li>deserialization;</li>
+<li>path traversal;</li>
+<li>SSRF;</li>
+<li>secrets;</li>
+<li>logging of sensitive data;</li>
+<li>dependency vulnerabilities;</li>
+<li>unsafe reflection;</li>
+<li>insecure random values;</li>
+<li>resource exhaustion;</li>
+<li>file and upload handling.</li>
+</ul>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Review with the route, principal, and tenant context.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.MapDelete(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;/customers/{customerId:guid}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, async (</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Guid customerId,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">ClaimsPrincipal user,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">DeleteCustomerHandler handler,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">CancellationToken cancellationToken) =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">if (</span><span style="--0:#BF3441;--1:#F97583">!</span><span style="--0:#24292E;--1:#E1E4E8">user.HasClaim(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;permission&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;customers.delete&quot;</span><span style="--0:#24292E;--1:#E1E4E8">))</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">return Results.Forbid();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">await handler.HandleAsync(customerId, cancellationToken);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">return Results.NoContent();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Review with the route, principal, and tenant context.&#xA;app.MapDelete(&quot;/customers/{customerId:guid}&quot;, async (&#xA;    Guid customerId,&#xA;    ClaimsPrincipal user,&#xA;    DeleteCustomerHandler handler,&#xA;    CancellationToken cancellationToken) =&gt;&#xA;{&#xA;    if (!user.HasClaim(&quot;permission&quot;, &quot;customers.delete&quot;))&#xA;    {&#xA;        return Results.Forbid();&#xA;    }&#xA;&#xA;    await handler.HandleAsync(customerId, cancellationToken);&#xA;    return Results.NoContent();&#xA;});">Copy</button></figure>
+<p>The framework call is not enough. The test suite should verify who can delete a customer, whether one tenant can target another tenant, and whether a failure is audited.</p>
+<h2 id="measure-maintainability-through-rework">Measure maintainability through rework</h2>
+<p>Static metrics alone do not reveal whether the team can maintain a change.</p>
+<p>Track rework after merging:</p>
+<ul>
+<li>follow-up fixes;</li>
+<li>reverted commits;</li>
+<li>reopened bugs;</li>
+<li>hotfixes;</li>
+<li>review comments reopened after implementation;</li>
+<li>time spent understanding the change;</li>
+<li>defects found in similar generated features.</li>
+</ul>
+<p>For agentic workflows, compare rework by task type:</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th style="text-align: right;">Defect escape rate</th>
+<th style="text-align: right;">Review time</th>
+<th style="text-align: right;">Rework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test-only change</td>
+<td style="text-align: right;">Low</td>
+<td style="text-align: right;">Low</td>
+<td style="text-align: right;">Low</td>
+</tr>
+<tr>
+<td>CRUD endpoint</td>
+<td style="text-align: right;">Medium</td>
+<td style="text-align: right;">Medium</td>
+<td style="text-align: right;">Medium</td>
+</tr>
+<tr>
+<td>Domain behavior</td>
+<td style="text-align: right;">Medium</td>
+<td style="text-align: right;">High</td>
+<td style="text-align: right;">Medium</td>
+</tr>
+<tr>
+<td>Concurrency change</td>
+<td style="text-align: right;">High</td>
+<td style="text-align: right;">High</td>
+<td style="text-align: right;">High</td>
+</tr>
+<tr>
+<td>Security change</td>
+<td style="text-align: right;">High</td>
+<td style="text-align: right;">High</td>
+<td style="text-align: right;">High</td>
+</tr>
+</tbody>
+</table>
+<p>These values should come from your telemetry and defect database, not from a generic benchmark.</p>
+<p>High rework is a signal to constrain the agent or require stronger review. It is not automatically a reason to prohibit AI usage for the task.</p>
+<h2 id="add-runtime-and-operational-measurements">Add runtime and operational measurements</h2>
+<p>Correct code can still be difficult to operate.</p>
+<p>Measure:</p>
+<ul>
+<li>latency and tail latency;</li>
+<li>memory usage;</li>
+<li>allocations;</li>
+<li>database round trips;</li>
+<li>lock contention;</li>
+<li>queue depth;</li>
+<li>retry volume;</li>
+<li>cancellation behavior;</li>
+<li>failure rate;</li>
+<li>recovery time.</li>
+</ul>
+<p>For example, an agent may implement pagination but perform an extra database query for every page item. Unit tests pass, but the implementation does not scale.</p>
+<p>Benchmarks should compare the implementation against a baseline or a defined performance budget:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Baseline: 25 ms p95</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Budget: 40 ms p95</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Measured: 31 ms p95</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Result: Pass</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Baseline: 25 ms p95&#xA;Budget: 40 ms p95&#xA;Measured: 31 ms p95&#xA;Result: Pass">Copy</button></figure>
+<p>An implementation that improves average latency but worsens p95 or memory use is not clearly better.</p>
+<h2 id="evaluate-observability">Evaluate observability</h2>
+<p>Generated code should answer operational questions:</p>
+<ul>
+<li>Which operation failed?</li>
+<li>Which tenant or request was affected?</li>
+<li>What was the external dependency?</li>
+<li>How long did it take?</li>
+<li>Was the operation retried?</li>
+<li>How was the request correlated?</li>
+</ul>
+<p>Tests can verify that an exception handler writes the required log fields or emits a metric. This is easier than expecting an engineer to notice missing telemetry during a production incident.</p>
+<p>Avoid high-cardinality labels and logging secrets. The quality goal is useful diagnostics, not the largest possible telemetry volume.</p>
+<h2 id="a-practical-evaluation-pipeline">A practical evaluation pipeline</h2>
+<p>For pull requests that may contain AI-generated code, a pipeline can enforce a baseline:</p>
+<ol>
+<li><strong>Build and format</strong></li>
+<li><strong>Run unit and integration tests</strong></li>
+<li><strong>Run analyzers</strong></li>
+<li><strong>Check dependencies and secrets</strong></li>
+<li><strong>Compare complexity and diff size</strong></li>
+<li><strong>Run relevant benchmarks</strong></li>
+<li><strong>Require human review</strong></li>
+<li><strong>Deploy behind a controlled rollout</strong></li>
+<li><strong>Measure errors and rework</strong></li>
+</ol>
+<p>The strongest signals should stop the pipeline when necessary. Static metrics can inform review, but critical build, test, security, and policy failures should remain blocking.</p>
+<h2 id="code-review-prompts">Code review prompts</h2>
+<p>The reviewer can ask the tool or the author to answer the following:</p>
+<ul>
+<li>What behavior is untested?</li>
+<li>Which external dependency can fail?</li>
+<li>What assumptions are hidden in the implementation?</li>
+<li>Where can a user exceed normal limits?</li>
+<li>Which new abstraction is required and which is speculative?</li>
+<li>What happens after cancellation or timeout?</li>
+<li>How is the data isolated by tenant or principal?</li>
+<li>How can this change be reversed?</li>
+</ul>
+<p>The answers should be used to improve the implementation and the review, not as a substitute for verifying it.</p>
+<h2 id="human-measurement-matters-too">Human measurement matters too</h2>
+<p>Several useful human metrics are easy to collect:</p>
+<ul>
+<li>developer confidence;</li>
+<li>reviewer confidence;</li>
+<li>time to understand the change;</li>
+<li>time to implement and repair;</li>
+<li>percentage of review comments requiring a code change;</li>
+<li>number of follow-up commits;</li>
+<li>whether the generated solution matched existing conventions.</li>
+</ul>
+<p>Use surveys cautiously. Ask about the code contribution immediately after the review, not weeks later, and keep the responses separate from performance evaluations.</p>
+<p>The purpose is to improve the workflow. A developer should not be penalized for rejecting unsafe or poorly designed generated code.</p>
+<h2 id="avoiding-benchmark-theater">Avoiding benchmark theater</h2>
+<p>A benchmark can look scientific while measuring the wrong thing.</p>
+<p>Poor benchmarks include:</p>
+<ul>
+<li>comparing speed only by characters accepted;</li>
+<li>counting test cases without checking test validity;</li>
+<li>assigning an arbitrary &quot;AI quality&quot; number;</li>
+<li>rewarding test generation instead of bug detection;</li>
+<li>comparing tools on toy tasks unrelated to the repository;</li>
+<li>using pass/fail results that ignore cost and rework.</li>
+</ul>
+<p>A good benchmark should:</p>
+<ul>
+<li>use representative tasks;</li>
+<li>include hidden edge cases;</li>
+<li>run repeatedly;</li>
+<li>preserve repository context;</li>
+<li>measure the total workflow;</li>
+<li>compare against a human-authored baseline;</li>
+<li>verify the result independently.</li>
+</ul>
+<h2 id="a-balanced-quality-model">A balanced quality model</h2>
+<p>Code quality in this context can be summarized as:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Quality =</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Correctness</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">+ Security</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">+ Reliability</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">+ Maintainability</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">+ Operability</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">- Avoidable complexity</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">- Rework</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">- Delivery risk</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Quality =&#xA;    Correctness&#xA;  + Security&#xA;  + Reliability&#xA;  + Maintainability&#xA;  + Operability&#xA;  - Avoidable complexity&#xA;  - Rework&#xA;  - Delivery risk">Copy</button></figure>
+<p>It is not a formula for every organization, and the values must come from the system. It is a reminder that &quot;the code ran&quot; is not enough.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>AI-generated code should be measured the same way serious teams measure any code: with reproducible builds, relevant tests, static and security analysis, runtime evidence, review quality, and operational outcomes.</p>
+<p>The most effective organization is not the one that declares every generated contribution acceptable or rejects all of it. It is the one that knows where AI performs well, where human judgment is essential, and which evidence is required before a change reaches production.</p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
+</body>
+</html>

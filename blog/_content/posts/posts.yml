@@ -1,4 +1,4 @@
 layout: post.html
 collection: post
-permalink: /posts/{{ slug }}/
+permalink: /posts/{{ slug }}/index.html
 ogType: article

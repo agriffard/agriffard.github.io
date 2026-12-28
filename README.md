@@ -1,25 +1,31 @@
 # Antoine Griffard
 
-This site is built with [Douze](https://github.com/sebastienros/douze) and published to GitHub Pages.
+This site is built with [Bouze](https://github.com/sebastienros/bouze) and published to GitHub Pages.
 
 ## Local development
 
-Restore the repository's pinned [Douze from NuGet Gallery](https://www.nuget.org/packages/douze):
+Install Bouze v0.2.0 with the official installer:
 
-```sh
-dotnet tool restore
+```powershell
+& ([scriptblock]::Create((irm https://github.com/sebastienros/bouze/releases/download/v0.2.0/install.ps1))) -Version 0.2.0
 ```
 
-Start the local site with live reload:
+On Linux or macOS:
 
 ```sh
-dotnet tool run douze -- serve --source blog
+curl -fsSL https://github.com/sebastienros/bouze/releases/download/v0.2.0/install.sh | sh -s -- --version 0.2.0
+```
+
+Start the local site:
+
+```sh
+bouze serve --source blog
 ```
 
 Build the static site into `publish`:
 
 ```sh
-dotnet tool run douze -- build --source blog --output publish
+bouze --source blog --output publish
 ```
 
 Articles and pages are Markdown or Liquid templates in `blog/_content`. Shared layouts and includes are in `blog/_includes`, and site settings and project/skill data are in `blog/_data`. The GitHub Actions workflow builds the site and deploys it to the `gh-pages` branch.

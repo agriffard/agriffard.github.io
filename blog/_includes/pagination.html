@@ -1,11 +1,53 @@
-{% if pagination.pages.size > 1 %}
-<nav class="pagination" aria-label="Pagination">
-  {% if pagination.page.previous %}
-  <a rel="prev" href="{{ pagination.page.previous.href | replace: "index.html", "" }}">←</a>
+{% comment %} Bouze 0.2.0 exposes page slices through aliases, but not pageNumber or pages in layouts. {% endcomment %}
+{% assign page_path = url | remove: "/index.html" %}
+{% assign path_parts = page_path | split: "/" %}
+{% assign base_path = "/" %}
+{% assign total_items = collections.post | size %}
+{% assign current_page = 1 %}
+{% if url contains "/tags/" %}
+  {% assign term_slug = page_path | remove_first: "/tags/" | split: "/" | first %}
+  {% assign groups = collections.post | group_by: "tags" %}
+  {% assign current_group = groups | where: "slug", term_slug | first %}
+  {% assign total_items = current_group.size %}
+  {% capture base_path %}/tags/{{ term_slug }}/{% endcapture %}
+  {% if path_parts.size > 3 %}
+    {% assign page_segment = path_parts | last %}
+    {% assign current_page = page_segment | plus: 1 %}
   {% endif %}
-  <span class="pagination-info">Page {{ pagination.pageNumber | plus: 1 }} of {{ pagination.pages.size }}</span>
-  {% if pagination.page.next %}
-  <a rel="next" href="{{ pagination.page.next.href | replace: "index.html", "" }}">→</a>
+{% elsif url contains "/categories/" %}
+  {% assign term_slug = page_path | remove_first: "/categories/" | split: "/" | first %}
+  {% assign groups = collections.post | group_by: "categories" %}
+  {% assign current_group = groups | where: "slug", term_slug | first %}
+  {% assign total_items = current_group.size %}
+  {% capture base_path %}/categories/{{ term_slug }}/{% endcapture %}
+  {% if path_parts.size > 3 %}
+    {% assign page_segment = path_parts | last %}
+    {% assign current_page = page_segment | plus: 1 %}
+  {% endif %}
+{% elsif path_parts.size > 1 %}
+  {% assign page_segment = path_parts | last %}
+  {% assign current_page = page_segment | plus: 1 %}
+{% endif %}
+{% assign page_count = total_items | divided_by: pageSize %}
+{% assign remainder = total_items | modulo: pageSize %}
+{% if remainder > 0 %}
+  {% assign page_count = page_count | plus: 1 %}
+{% endif %}
+{% if page_count > 1 %}
+<nav class="pagination" aria-label="Pagination">
+  {% if current_page > 1 %}
+    {% assign previous_number = current_page | minus: 2 %}
+    {% if previous_number == 0 %}
+      {% assign previous_href = base_path %}
+    {% else %}
+      {% assign previous_href = base_path | append: previous_number | append: "/" %}
+    {% endif %}
+  <a rel="prev" href="{{ previous_href }}">←</a>
+  {% endif %}
+  <span class="pagination-info">Page {{ current_page }} of {{ page_count }}</span>
+  {% if current_page < page_count %}
+    {% assign next_href = base_path | append: current_page | append: "/" %}
+  <a rel="next" href="{{ next_href }}">→</a>
   {% endif %}
 </nav>
 {% endif %}

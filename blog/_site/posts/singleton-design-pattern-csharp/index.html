@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Singleton Design Pattern in C#: Thread-Safe Implementation and Modern Alternatives — Antoine Griffard</title>
+  <meta name="description" content="Master the Singleton design pattern in C# with thread-safe implementations, performance considerations, and modern dependency injection alternatives." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/singleton-design-pattern-csharp/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
+  <meta property="og:title" content="Singleton Design Pattern in C#: Thread-Safe Implementation and Modern Alternatives" />
+  <meta property="og:description" content="Master the Singleton design pattern in C# with thread-safe implementations, performance considerations, and modern dependency injection alternatives." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/singleton-design-pattern-csharp/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
+  <meta property="og:site_name" content="Antoine Griffard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>Singleton Design Pattern in C#: Thread-Safe Implementation and Modern Alternatives</h1>
+    <p class="post-meta">
+      <time datetime="2017-01-19">19/01/2017</time>
+       · agriffard
+    </p>
+    <div class="post-tags">
+      <a href="/tags/ai/" class="tag">AI</a><a href="/tags/designpatterns/" class="tag">DesignPatterns</a><a href="/tags/csharp/" class="tag">CSharp</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#table-of-contents">Table of Contents</a></li><li><a href="#what-is-the-singleton-pattern">What is the Singleton Pattern?</a><ul><li><a href="#common-use-cases">Common Use Cases</a></li><li><a href="#key-characteristics">Key Characteristics</a></li></ul></li><li><a href="#basic-singleton-implementation">Basic Singleton Implementation</a><ul><li><a href="#1-naive-implementation-not-thread-safe">1. Naive Implementation (Not Thread-Safe)</a></li></ul></li><li><a href="#thread-safe-singleton-implementations">Thread-Safe Singleton Implementations</a><ul><li><a href="#2-simple-thread-safe-version-lock-based">2. Simple Thread-Safe Version (Lock-Based)</a></li><li><a href="#3-double-checked-locking-pattern">3. Double-Checked Locking Pattern</a></li><li><a href="#4-lazy-implementation-recommended">4. Lazy Implementation (Recommended)</a></li><li><a href="#5-static-constructor-implementation">5. Static Constructor Implementation</a></li></ul></li><li><a href="#real-world-singleton-examples">Real-World Singleton Examples</a><ul><li><a href="#configuration-manager">Configuration Manager</a></li><li><a href="#logger-service">Logger Service</a></li><li><a href="#database-connection-manager">Database Connection Manager</a></li></ul></li><li><a href="#generic-singleton-base-class">Generic Singleton Base Class</a></li><li><a href="#modern-alternatives-dependency-injection">Modern Alternatives: Dependency Injection</a><ul><li><a href="#using-microsoftextensionsdependencyinjection">Using Microsoft.Extensions.DependencyInjection</a></li><li><a href="#benefits-of-di-over-traditional-singleton">Benefits of DI over Traditional Singleton</a></li></ul></li><li><a href="#testing-singleton-classes">Testing Singleton Classes</a><ul><li><a href="#1-making-singleton-testable">1. Making Singleton Testable</a></li><li><a href="#2-unit-tests">2. Unit Tests</a></li></ul></li><li><a href="#performance-considerations">Performance Considerations</a><ul><li><a href="#benchmarking-different-implementations">Benchmarking Different Implementations</a></li></ul></li><li><a href="#best-practices-and-guidelines">Best Practices and Guidelines</a><ul><li><a href="#1-when-to-use-singleton">1. When to Use Singleton</a></li><li><a href="#2-implementation-guidelines">2. Implementation Guidelines</a></li><li><a href="#3-error-handling">3. Error Handling</a></li></ul></li><li><a href="#common-pitfalls-and-how-to-avoid-them">Common Pitfalls and How to Avoid Them</a><ul><li><a href="#1-the-problem-with-inheritance">1. The Problem with Inheritance</a></li><li><a href="#2-serialization-issues">2. Serialization Issues</a></li></ul></li><li><a href="#conclusion">Conclusion</a><ul><li><a href="#recommended-approaches">Recommended Approaches:</a></li><li><a href="#best-practices">Best Practices:</a></li><li><a href="#modern-c-approach">Modern C# Approach:</a></li></ul></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>The <strong>Singleton design pattern</strong> ensures that a class has only one instance throughout the application's lifetime and provides global access to that instance. While it's one of the most well-known design patterns, it's also one of the most controversial due to potential issues with testability, thread safety, and coupling.</p>
+<p>In this comprehensive guide, we'll explore various implementations of the Singleton pattern in C#, from basic approaches to thread-safe versions, and discuss modern alternatives using dependency injection containers.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h2 id="what-is-the-singleton-pattern">What is the Singleton Pattern?</h2>
+<p>The Singleton pattern restricts the instantiation of a class to a single instance and provides a global point of access to that instance. It's useful when you need exactly one instance of a class to coordinate actions across your application.</p>
+<h3 id="common-use-cases">Common Use Cases</h3>
+<ul>
+<li><strong>Configuration Management</strong>: Application settings that should be shared globally</li>
+<li><strong>Logging Services</strong>: Centralized logging throughout the application</li>
+<li><strong>Database Connection Pools</strong>: Managing shared database connections</li>
+<li><strong>Cache Managers</strong>: Application-wide caching mechanisms</li>
+<li><strong>Hardware Interface Access</strong>: Printer spoolers, file systems</li>
+</ul>
+<h3 id="key-characteristics">Key Characteristics</h3>
+<ul>
+<li><strong>Single Instance</strong>: Only one instance can exist</li>
+<li><strong>Global Access</strong>: Accessible from anywhere in the application</li>
+<li><strong>Lazy or Eager Initialization</strong>: Instance created when needed or at startup</li>
+<li><strong>Thread Safety</strong>: Must handle concurrent access properly</li>
+</ul>
+<h2 id="basic-singleton-implementation">Basic Singleton Implementation</h2>
+<p>Let's start with the simplest implementation and progressively improve it:</p>
+<h3 id="1-naive-implementation-not-thread-safe">1. Naive Implementation (Not Thread-Safe)</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">NaiveSingleton</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> NaiveSingleton _instance;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Private constructor prevents external instantiation</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">NaiveSingleton</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;NaiveSingleton instance created&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> NaiveSingleton </span><span style="--0:#6F42C1;--1:#B392F0">Instance</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">get</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (_instance </span><span style="--0:#BF3441;--1:#F97583">==</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">_instance </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new NaiveSingleton();</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> _instance;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">DoSomething</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Doing something with the singleton instance&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Usage</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">var singleton1 </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> NaiveSingleton.Instance;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">var singleton2 </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> NaiveSingleton.Instance;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(ReferenceEquals(singleton1, singleton2)); </span><span style="--0:#616972;--1:#99A0A6">// True</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public class NaiveSingleton&#xA;{&#xA;    private static NaiveSingleton _instance;&#xA;&#xA;    // Private constructor prevents external instantiation&#xA;    private NaiveSingleton()&#xA;    {&#xA;        Console.WriteLine(&quot;NaiveSingleton instance created&quot;);&#xA;    }&#xA;&#xA;    public static NaiveSingleton Instance&#xA;    {&#xA;        get&#xA;        {&#xA;            if (_instance == null)&#xA;            {&#xA;                _instance = new NaiveSingleton();&#xA;            }&#xA;            return _instance;&#xA;        }&#xA;    }&#xA;&#xA;    public void DoSomething()&#xA;    {&#xA;        Console.WriteLine(&quot;Doing something with the singleton instance&quot;);&#xA;    }&#xA;}&#xA;&#xA;// Usage&#xA;var singleton1 = NaiveSingleton.Instance;&#xA;var singleton2 = NaiveSingleton.Instance;&#xA;Console.WriteLine(ReferenceEquals(singleton1, singleton2)); // True">Copy</button></figure>
+<p><strong>Problems with this approach:</strong></p>
+<ul>
+<li><strong>Not thread-safe</strong>: Multiple threads can create multiple instances</li>
+<li><strong>Race conditions</strong>: Two threads might both see <code>_instance</code> as null</li>
+</ul>
+<h2 id="thread-safe-singleton-implementations">Thread-Safe Singleton Implementations</h2>
+<h3 id="2-simple-thread-safe-version-lock-based">2. Simple Thread-Safe Version (Lock-Based)</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ThreadSafeSingleton</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> ThreadSafeSingleton _instance;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> object _lock </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new </span><span style="--0:#BF3441;--1:#F97583">object</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ThreadSafeSingleton</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;ThreadSafeSingleton instance created&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> ThreadSafeSingleton </span><span style="--0:#6F42C1;--1:#B392F0">Instance</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">get</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">lock</span><span style="--0:#24292E;--1:#E1E4E8"> (_lock)</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (_instance </span><span style="--0:#BF3441;--1:#F97583">==</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">                    </span><span style="--0:#24292E;--1:#E1E4E8">_instance </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new ThreadSafeSingleton();</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> _instance;</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">DoSomething</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Thread-safe singleton doing something&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public class ThreadSafeSingleton&#xA;{&#xA;    private static ThreadSafeSingleton _instance;&#xA;    private static readonly object _lock = new object();&#xA;&#xA;    private ThreadSafeSingleton()&#xA;    {&#xA;        Console.WriteLine(&quot;ThreadSafeSingleton instance created&quot;);&#xA;    }&#xA;&#xA;    public static ThreadSafeSingleton Instance&#xA;    {&#xA;        get&#xA;        {&#xA;            lock (_lock)&#xA;            {&#xA;                if (_instance == null)&#xA;                {&#xA;                    _instance = new ThreadSafeSingleton();&#xA;                }&#xA;                return _instance;&#xA;            }&#xA;        }&#xA;    }&#xA;&#xA;    public void DoSomething()&#xA;    {&#xA;        Console.WriteLine(&quot;Thread-safe singleton doing something&quot;);&#xA;    }&#xA;}">Copy</button></figure>
+<p><strong>Improvement:</strong> Thread-safe, but has performance overhead due to locking on every access.</p>
+<h3 id="3-double-checked-locking-pattern">3. Double-Checked Locking Pattern</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DoubleCheckedLockingSingleton</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> DoubleCheckedLockingSingleton _instance;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> object _lock </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new </span><span style="--0:#BF3441;--1:#F97583">object</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DoubleCheckedLockingSingleton</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;DoubleCheckedLockingSingleton instance created&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> DoubleCheckedLockingSingleton </span><span style="--0:#6F42C1;--1:#B392F0">Instance</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">get</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#616972;--1:#99A0A6">// First check without locking</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (_instance </span><span style="--0:#BF3441;--1:#F97583">==</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#BF3441;--1:#F97583">lock</span><span style="--0:#24292E;--1:#E1E4E8"> (_lock)</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">                    </span><span style="--0:#616972;--1:#99A0A6">// Second check with locking</span></span>
+<span class="line"><span class="indent">                    </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (_instance </span><span style="--0:#BF3441;--1:#F97583">==</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">                    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">                        </span><span style="--0:#24292E;--1:#E1E4E8">_instance </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new DoubleCheckedLockingSingleton();</span></span>
+<span class="line"><span class="indent">                    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> _instance;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">DoSomething</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Double-checked locking singleton doing something&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public class DoubleCheckedLockingSingleton&#xA;{&#xA;    private static DoubleCheckedLockingSingleton _instance;&#xA;    private static readonly object _lock = new object();&#xA;&#xA;    private DoubleCheckedLockingSingleton()&#xA;    {&#xA;        Console.WriteLine(&quot;DoubleCheckedLockingSingleton instance created&quot;);&#xA;    }&#xA;&#xA;    public static DoubleCheckedLockingSingleton Instance&#xA;    {&#xA;        get&#xA;        {&#xA;            // First check without locking&#xA;            if (_instance == null)&#xA;            {&#xA;                lock (_lock)&#xA;                {&#xA;                    // Second check with locking&#xA;                    if (_instance == null)&#xA;                    {&#xA;                        _instance = new DoubleCheckedLockingSingleton();&#xA;                    }&#xA;                }&#xA;            }&#xA;            return _instance;&#xA;        }&#xA;    }&#xA;&#xA;    public void DoSomething()&#xA;    {&#xA;        Console.WriteLine(&quot;Double-checked locking singleton doing something&quot;);&#xA;    }&#xA;}">Copy</button></figure>
+<p><strong>Benefits:</strong> Reduces locking overhead while maintaining thread safety.</p>
+<h3 id="4-lazy-implementation-recommended">4. Lazy<T> Implementation (Recommended)</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">LazySingleton</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> Lazy&lt;LazySingleton&gt; _lazy </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">new Lazy</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">LazySingleton</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(() =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> new LazySingleton());</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">LazySingleton</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;LazySingleton instance created&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> LazySingleton Instance =&gt; _lazy.Value;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">DoSomething</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Lazy singleton doing something&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public class LazySingleton&#xA;{&#xA;    private static readonly Lazy&lt;LazySingleton&gt; _lazy =&#xA;        new Lazy&lt;LazySingleton&gt;(() =&gt; new LazySingleton());&#xA;&#xA;    private LazySingleton()&#xA;    {&#xA;        Console.WriteLine(&quot;LazySingleton instance created&quot;);&#xA;    }&#xA;&#xA;    public static LazySingleton Instance =&gt; _lazy.Value;&#xA;&#xA;    public void DoSomething()&#xA;    {&#xA;        Console.WriteLine(&quot;Lazy singleton doing something&quot;);&#xA;    }&#xA;}">Copy</button></figure>
+<p><strong>Benefits:</strong></p>
+<ul>
+<li>Thread-safe by default</li>
+<li>Lazy initialization</li>
+<li>Clean and simple code</li>
+<li>No explicit locking required</li>
+</ul>
+<h3 id="5-static-constructor-implementation">5. Static Constructor Implementation</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">StaticConstructorSingleton</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> StaticConstructorSingleton _instance </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new StaticConstructorSingleton();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Static constructor ensures thread safety</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">StaticConstructorSingleton</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Static constructor called&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">StaticConstructorSingleton</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;StaticConstructorSingleton instance created&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> StaticConstructorSingleton Instance =&gt; _instance;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">DoSomething</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Static constructor singleton doing something&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public class StaticConstructorSingleton&#xA;{&#xA;    private static readonly StaticConstructorSingleton _instance = new StaticConstructorSingleton();&#xA;&#xA;    // Static constructor ensures thread safety&#xA;    static StaticConstructorSingleton()&#xA;    {&#xA;        Console.WriteLine(&quot;Static constructor called&quot;);&#xA;    }&#xA;&#xA;    private StaticConstructorSingleton()&#xA;    {&#xA;        Console.WriteLine(&quot;StaticConstructorSingleton instance created&quot;);&#xA;    }&#xA;&#xA;    public static StaticConstructorSingleton Instance =&gt; _instance;&#xA;&#xA;    public void DoSomething()&#xA;    {&#xA;        Console.WriteLine(&quot;Static constructor singleton doing something&quot;);&#xA;    }&#xA;}">Copy</button></figure>
+<p><strong>Benefits:</strong></p>
+<ul>
+<li>Thread-safe</li>
+<li>Simple implementation</li>
+<li><strong>Note:</strong> Eager initialization (instance created at class load time)</li>
+</ul>
+<h2 id="real-world-singleton-examples">Real-World Singleton Examples</h2>
+<h3 id="configuration-manager">Configuration Manager</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ConfigurationManager</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> Lazy&lt;ConfigurationManager&gt; _lazy </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">new Lazy</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ConfigurationManager</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(() =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> new ConfigurationManager());</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> Dictionary&lt;string, string&gt; _settings;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ConfigurationManager</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_settings </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> LoadConfiguration();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> ConfigurationManager Instance =&gt; _lazy.Value;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> Dictionary&lt;string, string&gt; </span><span style="--0:#6F42C1;--1:#B392F0">LoadConfiguration</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Simulate loading configuration from file/database</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> new Dictionary</span><span style="--0:#BF3441;--1:#F97583">&lt;string</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">string&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{ </span><span style="--0:#032F62;--1:#9ECBFF">&quot;DatabaseConnectionString&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Server=localhost;Database=MyApp;&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> },</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{ </span><span style="--0:#032F62;--1:#9ECBFF">&quot;ApiBaseUrl&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;https://api.myapp.com&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> },</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{ </span><span style="--0:#032F62;--1:#9ECBFF">&quot;MaxRetryAttempts&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;3&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> }</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">};</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> string </span><span style="--0:#6F42C1;--1:#B392F0">GetSetting</span><span style="--0:#24292E;--1:#E1E4E8">(string key)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> _settings.TryGetValue(key, out var value) </span><span style="--0:#BF3441;--1:#F97583">?</span><span style="--0:#24292E;--1:#E1E4E8"> value </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">SetSetting</span><span style="--0:#24292E;--1:#E1E4E8">(string key, string value)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_settings[key] </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> value;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> T GetSetting&lt;T&gt;(string key, T defaultValue </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">if</span><span style="--0:#24292E;--1:#E1E4E8"> (!_settings.TryGetValue(key, out var stringValue))</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">return defaultValue;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">try</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> (T)Convert.ChangeType(stringValue, </span><span style="--0:#BF3441;--1:#F97583">typeof</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">T</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">catch</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> defaultValue;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Usage</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">var config </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ConfigurationManager.Instance;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">var connectionString </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> config.GetSetting(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;DatabaseConnectionString&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">var maxRetries </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> config.GetSetting</span><span style="--0:#BF3441;--1:#F97583">&lt;int&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;MaxRetryAttempts&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public class ConfigurationManager&#xA;{&#xA;    private static readonly Lazy&lt;ConfigurationManager&gt; _lazy =&#xA;        new Lazy&lt;ConfigurationManager&gt;(() =&gt; new ConfigurationManager());&#xA;&#xA;    private readonly Dictionary&lt;string, string&gt; _settings;&#xA;&#xA;    private ConfigurationManager()&#xA;    {&#xA;        _settings = LoadConfiguration();&#xA;    }&#xA;&#xA;    public static ConfigurationManager Instance =&gt; _lazy.Value;&#xA;&#xA;    private Dictionary&lt;string, string&gt; LoadConfiguration()&#xA;    {&#xA;        // Simulate loading configuration from file/database&#xA;        return new Dictionary&lt;string, string&gt;&#xA;        {&#xA;            { &quot;DatabaseConnectionString&quot;, &quot;Server=localhost;Database=MyApp;&quot; },&#xA;            { &quot;ApiBaseUrl&quot;, &quot;https://api.myapp.com&quot; },&#xA;            { &quot;MaxRetryAttempts&quot;, &quot;3&quot; }&#xA;        };&#xA;    }&#xA;&#xA;    public string GetSetting(string key)&#xA;    {&#xA;        return _settings.TryGetValue(key, out var value) ? value : null;&#xA;    }&#xA;&#xA;    public void SetSetting(string key, string value)&#xA;    {&#xA;        _settings[key] = value;&#xA;    }&#xA;&#xA;    public T GetSetting&lt;T&gt;(string key, T defaultValue = default)&#xA;    {&#xA;        if (!_settings.TryGetValue(key, out var stringValue))&#xA;            return defaultValue;&#xA;&#xA;        try&#xA;        {&#xA;            return (T)Convert.ChangeType(stringValue, typeof(T));&#xA;        }&#xA;        catch&#xA;        {&#xA;            return defaultValue;&#xA;        }&#xA;    }&#xA;}&#xA;&#xA;// Usage&#xA;var config = ConfigurationManager.Instance;&#xA;var connectionString = config.GetSetting(&quot;DatabaseConnectionString&quot;);&#xA;var maxRetries = config.GetSetting&lt;int&gt;(&quot;MaxRetryAttempts&quot;, 1);">Copy</button></figure>
+<h3 id="logger-service">Logger Service</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Logger</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> Lazy&lt;Logger&gt; _lazy </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new Lazy</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">Logger</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(() =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> new Logger());</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> object _lock </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new </span><span style="--0:#BF3441;--1:#F97583">object</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> List&lt;string&gt; _logs </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new List</span><span style="--0:#BF3441;--1:#F97583">&lt;string&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Logger</span><span style="--0:#24292E;--1:#E1E4E8">() { }</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> Logger Instance =&gt; _lazy.Value;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">LogInfo</span><span style="--0:#24292E;--1:#E1E4E8">(string message)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Log(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;INFO&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, message);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">LogWarning</span><span style="--0:#24292E;--1:#E1E4E8">(string message)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Log(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;WARNING&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, message);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">LogError</span><span style="--0:#24292E;--1:#E1E4E8">(string message)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Log(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;ERROR&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, message);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">LogError</span><span style="--0:#24292E;--1:#E1E4E8">(Exception exception)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Log(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;ERROR&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">$&quot;{</span><span style="--0:#24292E;--1:#E1E4E8">exception</span><span style="--0:#032F62;--1:#9ECBFF">.</span><span style="--0:#24292E;--1:#E1E4E8">Message</span><span style="--0:#032F62;--1:#9ECBFF">}</span><span style="--0:#005CC5;--1:#79B8FF">\n</span><span style="--0:#032F62;--1:#9ECBFF">{</span><span style="--0:#24292E;--1:#E1E4E8">exception</span><span style="--0:#032F62;--1:#9ECBFF">.</span><span style="--0:#24292E;--1:#E1E4E8">StackTrace</span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">Log</span><span style="--0:#24292E;--1:#E1E4E8">(string level, string message)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">var logEntry </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">$&quot;[{</span><span style="--0:#24292E;--1:#E1E4E8">DateTime</span><span style="--0:#032F62;--1:#9ECBFF">.</span><span style="--0:#24292E;--1:#E1E4E8">UtcNow</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">yyyy</span><span style="--0:#BF3441;--1:#F97583">-</span><span style="--0:#24292E;--1:#E1E4E8">MM</span><span style="--0:#BF3441;--1:#F97583">-</span><span style="--0:#24292E;--1:#E1E4E8">dd</span><span style="--0:#032F62;--1:#9ECBFF"> </span><span style="--0:#24292E;--1:#E1E4E8">HH</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">mm</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">ss</span><span style="--0:#032F62;--1:#9ECBFF">}] [{</span><span style="--0:#24292E;--1:#E1E4E8">level</span><span style="--0:#032F62;--1:#9ECBFF">}] {</span><span style="--0:#24292E;--1:#E1E4E8">message</span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">lock</span><span style="--0:#24292E;--1:#E1E4E8"> (_lock)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">_logs.Add(logEntry);</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(logEntry);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">            </span><span style="--0:#616972;--1:#99A0A6">// In real implementation, write to file or external service</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">WriteToFile(logEntry);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">WriteToFile</span><span style="--0:#24292E;--1:#E1E4E8">(string logEntry)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Simulate file writing</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// File.AppendAllTextAsync(&quot;app.log&quot;, logEntry + Environment.NewLine);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> IReadOnlyList&lt;string&gt; </span><span style="--0:#6F42C1;--1:#B392F0">GetLogs</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">lock</span><span style="--0:#24292E;--1:#E1E4E8"> (_lock)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> new List</span><span style="--0:#BF3441;--1:#F97583">&lt;string&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(_logs);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">ClearLogs</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">lock</span><span style="--0:#24292E;--1:#E1E4E8"> (_lock)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">_logs.Clear();</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Usage</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Logger.Instance.LogInfo(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Application started&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Logger.Instance.LogWarning(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Low disk space detected&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Logger.Instance.LogError(new InvalidOperationException(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Something went wrong&quot;</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">var allLogs </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> Logger.Instance.GetLogs();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public class Logger&#xA;{&#xA;    private static readonly Lazy&lt;Logger&gt; _lazy = new Lazy&lt;Logger&gt;(() =&gt; new Logger());&#xA;    private readonly object _lock = new object();&#xA;    private readonly List&lt;string&gt; _logs = new List&lt;string&gt;();&#xA;&#xA;    private Logger() { }&#xA;&#xA;    public static Logger Instance =&gt; _lazy.Value;&#xA;&#xA;    public void LogInfo(string message)&#xA;    {&#xA;        Log(&quot;INFO&quot;, message);&#xA;    }&#xA;&#xA;    public void LogWarning(string message)&#xA;    {&#xA;        Log(&quot;WARNING&quot;, message);&#xA;    }&#xA;&#xA;    public void LogError(string message)&#xA;    {&#xA;        Log(&quot;ERROR&quot;, message);&#xA;    }&#xA;&#xA;    public void LogError(Exception exception)&#xA;    {&#xA;        Log(&quot;ERROR&quot;, $&quot;{exception.Message}\n{exception.StackTrace}&quot;);&#xA;    }&#xA;&#xA;    private void Log(string level, string message)&#xA;    {&#xA;        var logEntry = $&quot;[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] [{level}] {message}&quot;;&#xA;&#xA;        lock (_lock)&#xA;        {&#xA;            _logs.Add(logEntry);&#xA;            Console.WriteLine(logEntry);&#xA;&#xA;            // In real implementation, write to file or external service&#xA;            WriteToFile(logEntry);&#xA;        }&#xA;    }&#xA;&#xA;    private void WriteToFile(string logEntry)&#xA;    {&#xA;        // Simulate file writing&#xA;        // File.AppendAllTextAsync(&quot;app.log&quot;, logEntry + Environment.NewLine);&#xA;    }&#xA;&#xA;    public IReadOnlyList&lt;string&gt; GetLogs()&#xA;    {&#xA;        lock (_lock)&#xA;        {&#xA;            return new List&lt;string&gt;(_logs);&#xA;        }&#xA;    }&#xA;&#xA;    public void ClearLogs()&#xA;    {&#xA;        lock (_lock)&#xA;        {&#xA;            _logs.Clear();&#xA;        }&#xA;    }&#xA;}&#xA;&#xA;// Usage&#xA;Logger.Instance.LogInfo(&quot;Application started&quot;);&#xA;Logger.Instance.LogWarning(&quot;Low disk space detected&quot;);&#xA;Logger.Instance.LogError(new InvalidOperationException(&quot;Something went wrong&quot;));&#xA;&#xA;var allLogs = Logger.Instance.GetLogs();">Copy</button></figure>
+<h3 id="database-connection-manager">Database Connection Manager</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DatabaseConnectionManager</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> Lazy&lt;DatabaseConnectionManager&gt; _lazy </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">new Lazy</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">DatabaseConnectionManager</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(() =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> new DatabaseConnectionManager());</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> ConcurrentQueue&lt;IDbConnection&gt; _connectionPool;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> string _connectionString;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> int _maxPoolSize;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DatabaseConnectionManager</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_connectionString </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ConfigurationManager.Instance.GetSetting(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;DatabaseConnectionString&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_maxPoolSize </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ConfigurationManager.Instance.GetSetting</span><span style="--0:#BF3441;--1:#F97583">&lt;int&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;MaxPoolSize&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">10</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_connectionPool </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new ConcurrentQueue</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IDbConnection</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">InitializePool();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> DatabaseConnectionManager Instance =&gt; _lazy.Value;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">InitializePool</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">for</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> i </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">; i </span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8"> _maxPoolSize; i</span><span style="--0:#BF3441;--1:#F97583">++</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">var connection </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> CreateConnection();</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">_connectionPool.Enqueue(connection);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> IDbConnection </span><span style="--0:#6F42C1;--1:#B392F0">CreateConnection</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// In real implementation, return actual database connection</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> new SqlConnection(_connectionString);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> IDbConnection </span><span style="--0:#6F42C1;--1:#B392F0">GetConnection</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (_connectionPool.TryDequeue(out var connection))</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (connection.State </span><span style="--0:#BF3441;--1:#F97583">!=</span><span style="--0:#24292E;--1:#E1E4E8"> ConnectionState.Open)</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">connection.Open();</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> connection;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// If pool is empty, create new connection</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> CreateConnection();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">ReturnConnection</span><span style="--0:#24292E;--1:#E1E4E8">(IDbConnection connection)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (connection </span><span style="--0:#BF3441;--1:#F97583">!=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">&amp;&amp;</span><span style="--0:#24292E;--1:#E1E4E8"> connection.State </span><span style="--0:#BF3441;--1:#F97583">==</span><span style="--0:#24292E;--1:#E1E4E8"> ConnectionState.Open)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">_connectionPool.Enqueue(connection);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> int AvailableConnections =&gt; _connectionPool.Count;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Usage</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">var dbManager </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> DatabaseConnectionManager.Instance;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">var connection </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> dbManager.GetConnection();</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">try</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Use connection for database operations</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// var command = connection.CreateCommand();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// ...</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">finally</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">dbManager.ReturnConnection(connection);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public class DatabaseConnectionManager&#xA;{&#xA;    private static readonly Lazy&lt;DatabaseConnectionManager&gt; _lazy =&#xA;        new Lazy&lt;DatabaseConnectionManager&gt;(() =&gt; new DatabaseConnectionManager());&#xA;&#xA;    private readonly ConcurrentQueue&lt;IDbConnection&gt; _connectionPool;&#xA;    private readonly string _connectionString;&#xA;    private readonly int _maxPoolSize;&#xA;&#xA;    private DatabaseConnectionManager()&#xA;    {&#xA;        _connectionString = ConfigurationManager.Instance.GetSetting(&quot;DatabaseConnectionString&quot;);&#xA;        _maxPoolSize = ConfigurationManager.Instance.GetSetting&lt;int&gt;(&quot;MaxPoolSize&quot;, 10);&#xA;        _connectionPool = new ConcurrentQueue&lt;IDbConnection&gt;();&#xA;&#xA;        InitializePool();&#xA;    }&#xA;&#xA;    public static DatabaseConnectionManager Instance =&gt; _lazy.Value;&#xA;&#xA;    private void InitializePool()&#xA;    {&#xA;        for (int i = 0; i &lt; _maxPoolSize; i++)&#xA;        {&#xA;            var connection = CreateConnection();&#xA;            _connectionPool.Enqueue(connection);&#xA;        }&#xA;    }&#xA;&#xA;    private IDbConnection CreateConnection()&#xA;    {&#xA;        // In real implementation, return actual database connection&#xA;        return new SqlConnection(_connectionString);&#xA;    }&#xA;&#xA;    public IDbConnection GetConnection()&#xA;    {&#xA;        if (_connectionPool.TryDequeue(out var connection))&#xA;        {&#xA;            if (connection.State != ConnectionState.Open)&#xA;            {&#xA;                connection.Open();&#xA;            }&#xA;            return connection;&#xA;        }&#xA;&#xA;        // If pool is empty, create new connection&#xA;        return CreateConnection();&#xA;    }&#xA;&#xA;    public void ReturnConnection(IDbConnection connection)&#xA;    {&#xA;        if (connection != null &amp;&amp; connection.State == ConnectionState.Open)&#xA;        {&#xA;            _connectionPool.Enqueue(connection);&#xA;        }&#xA;    }&#xA;&#xA;    public int AvailableConnections =&gt; _connectionPool.Count;&#xA;}&#xA;&#xA;// Usage&#xA;var dbManager = DatabaseConnectionManager.Instance;&#xA;var connection = dbManager.GetConnection();&#xA;try&#xA;{&#xA;    // Use connection for database operations&#xA;    // var command = connection.CreateCommand();&#xA;    // ...&#xA;}&#xA;finally&#xA;{&#xA;    dbManager.ReturnConnection(connection);&#xA;}">Copy</button></figure>
+<h2 id="generic-singleton-base-class">Generic Singleton Base Class</h2>
+<p>For scenarios where you need multiple singleton classes, you can create a generic base:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">abstract</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Singleton</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">T</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#BF3441;--1:#F97583">where</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">T</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> Lazy&lt;T&gt; _lazy </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new Lazy</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">T</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(() =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> new T());</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> T Instance =&gt; _lazy.Value;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Usage</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">MyService</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">Singleton</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">MyService</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">DoWork</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;MyService doing work&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">AnotherService</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">Singleton</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">AnotherService</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">ProcessData</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;AnotherService processing data&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Usage</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">MyService.Instance.DoWork();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">AnotherService.Instance.ProcessData();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public abstract class Singleton&lt;T&gt; where T : class, new()&#xA;{&#xA;    private static readonly Lazy&lt;T&gt; _lazy = new Lazy&lt;T&gt;(() =&gt; new T());&#xA;&#xA;    public static T Instance =&gt; _lazy.Value;&#xA;}&#xA;&#xA;// Usage&#xA;public class MyService : Singleton&lt;MyService&gt;&#xA;{&#xA;    public void DoWork()&#xA;    {&#xA;        Console.WriteLine(&quot;MyService doing work&quot;);&#xA;    }&#xA;}&#xA;&#xA;public class AnotherService : Singleton&lt;AnotherService&gt;&#xA;{&#xA;    public void ProcessData()&#xA;    {&#xA;        Console.WriteLine(&quot;AnotherService processing data&quot;);&#xA;    }&#xA;}&#xA;&#xA;// Usage&#xA;MyService.Instance.DoWork();&#xA;AnotherService.Instance.ProcessData();">Copy</button></figure>
+<h2 id="modern-alternatives-dependency-injection">Modern Alternatives: Dependency Injection</h2>
+<p>While Singleton pattern works, modern C# applications often use dependency injection containers instead:</p>
+<h3 id="using-microsoftextensionsdependencyinjection">Using Microsoft.Extensions.DependencyInjection</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Service interface</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IConfigurationService</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">string GetSetting(string key);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">T GetSetting&lt;T&gt;(string key, T defaultValue = default);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Service implementation</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ConfigurationService</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">IConfigurationService</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> Dictionary&lt;string, string&gt; _settings;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ConfigurationService</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_settings </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> LoadConfiguration();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> Dictionary&lt;string, string&gt; </span><span style="--0:#6F42C1;--1:#B392F0">LoadConfiguration</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> new Dictionary</span><span style="--0:#BF3441;--1:#F97583">&lt;string</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">string&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{ </span><span style="--0:#032F62;--1:#9ECBFF">&quot;DatabaseConnectionString&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Server=localhost;Database=MyApp;&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> },</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{ </span><span style="--0:#032F62;--1:#9ECBFF">&quot;ApiBaseUrl&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;https://api.myapp.com&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> },</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{ </span><span style="--0:#032F62;--1:#9ECBFF">&quot;MaxRetryAttempts&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;3&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> }</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">};</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> string </span><span style="--0:#6F42C1;--1:#B392F0">GetSetting</span><span style="--0:#24292E;--1:#E1E4E8">(string key)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> _settings.TryGetValue(key, out var value) </span><span style="--0:#BF3441;--1:#F97583">?</span><span style="--0:#24292E;--1:#E1E4E8"> value </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> T GetSetting&lt;T&gt;(string key, T defaultValue </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">if</span><span style="--0:#24292E;--1:#E1E4E8"> (!_settings.TryGetValue(key, out var stringValue))</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">return defaultValue;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">try</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> (T)Convert.ChangeType(stringValue, </span><span style="--0:#BF3441;--1:#F97583">typeof</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">T</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">catch</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> defaultValue;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Registration in Program.cs or Startup.cs</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">void</span><span style="--0:#24292E;--1:#E1E4E8"> ConfigureServices(IServiceCollection services)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Register as singleton using DI container</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">services.AddSingleton</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IConfigurationService, ConfigurationService</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Register other services that depend on it</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">services.AddScoped</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IUserService, UserService</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Usage in controllers or services</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">UserController</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">ControllerBase</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> IConfigurationService _configService;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">UserController</span><span style="--0:#24292E;--1:#E1E4E8">(IConfigurationService configService)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_configService </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> configService;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">HttpGet</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> IActionResult </span><span style="--0:#6F42C1;--1:#B392F0">GetSettings</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">var apiUrl </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> _configService.GetSetting(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;ApiBaseUrl&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> Ok(</span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> { ApiUrl </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> apiUrl });</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Service interface&#xA;public interface IConfigurationService&#xA;{&#xA;    string GetSetting(string key);&#xA;    T GetSetting&lt;T&gt;(string key, T defaultValue = default);&#xA;}&#xA;&#xA;// Service implementation&#xA;public class ConfigurationService : IConfigurationService&#xA;{&#xA;    private readonly Dictionary&lt;string, string&gt; _settings;&#xA;&#xA;    public ConfigurationService()&#xA;    {&#xA;        _settings = LoadConfiguration();&#xA;    }&#xA;&#xA;    private Dictionary&lt;string, string&gt; LoadConfiguration()&#xA;    {&#xA;        return new Dictionary&lt;string, string&gt;&#xA;        {&#xA;            { &quot;DatabaseConnectionString&quot;, &quot;Server=localhost;Database=MyApp;&quot; },&#xA;            { &quot;ApiBaseUrl&quot;, &quot;https://api.myapp.com&quot; },&#xA;            { &quot;MaxRetryAttempts&quot;, &quot;3&quot; }&#xA;        };&#xA;    }&#xA;&#xA;    public string GetSetting(string key)&#xA;    {&#xA;        return _settings.TryGetValue(key, out var value) ? value : null;&#xA;    }&#xA;&#xA;    public T GetSetting&lt;T&gt;(string key, T defaultValue = default)&#xA;    {&#xA;        if (!_settings.TryGetValue(key, out var stringValue))&#xA;            return defaultValue;&#xA;&#xA;        try&#xA;        {&#xA;            return (T)Convert.ChangeType(stringValue, typeof(T));&#xA;        }&#xA;        catch&#xA;        {&#xA;            return defaultValue;&#xA;        }&#xA;    }&#xA;}&#xA;&#xA;// Registration in Program.cs or Startup.cs&#xA;public void ConfigureServices(IServiceCollection services)&#xA;{&#xA;    // Register as singleton using DI container&#xA;    services.AddSingleton&lt;IConfigurationService, ConfigurationService&gt;();&#xA;&#xA;    // Register other services that depend on it&#xA;    services.AddScoped&lt;IUserService, UserService&gt;();&#xA;}&#xA;&#xA;// Usage in controllers or services&#xA;public class UserController : ControllerBase&#xA;{&#xA;    private readonly IConfigurationService _configService;&#xA;&#xA;    public UserController(IConfigurationService configService)&#xA;    {&#xA;        _configService = configService;&#xA;    }&#xA;&#xA;    [HttpGet]&#xA;    public IActionResult GetSettings()&#xA;    {&#xA;        var apiUrl = _configService.GetSetting(&quot;ApiBaseUrl&quot;);&#xA;        return Ok(new { ApiUrl = apiUrl });&#xA;    }&#xA;}">Copy</button></figure>
+<h3 id="benefits-of-di-over-traditional-singleton">Benefits of DI over Traditional Singleton</h3>
+<ol>
+<li><strong>Better Testability</strong>: Easy to mock dependencies</li>
+<li><strong>Loose Coupling</strong>: Dependencies are injected, not hardcoded</li>
+<li><strong>Lifecycle Management</strong>: Container manages object lifetime</li>
+<li><strong>Configuration</strong>: Lifetime can be changed without code modification</li>
+</ol>
+<h2 id="testing-singleton-classes">Testing Singleton Classes</h2>
+<p>Testing singleton classes can be challenging. Here are some strategies:</p>
+<h3 id="1-making-singleton-testable">1. Making Singleton Testable</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ILogger</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">void LogInfo(string message);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">void LogError(string message);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Logger</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">ILogger</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> Lazy&lt;Logger&gt; _lazy </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new Lazy</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">Logger</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(() =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> new Logger());</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> List&lt;string&gt; _logs </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new List</span><span style="--0:#BF3441;--1:#F97583">&lt;string&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Logger</span><span style="--0:#24292E;--1:#E1E4E8">() { }</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> Logger Instance =&gt; _lazy.Value;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">LogInfo</span><span style="--0:#24292E;--1:#E1E4E8">(string message)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Log(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;INFO&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, message);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">LogError</span><span style="--0:#24292E;--1:#E1E4E8">(string message)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Log(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;ERROR&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, message);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">Log</span><span style="--0:#24292E;--1:#E1E4E8">(string level, string message)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">var logEntry </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">$&quot;[{</span><span style="--0:#24292E;--1:#E1E4E8">DateTime</span><span style="--0:#032F62;--1:#9ECBFF">.</span><span style="--0:#24292E;--1:#E1E4E8">UtcNow</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">yyyy</span><span style="--0:#BF3441;--1:#F97583">-</span><span style="--0:#24292E;--1:#E1E4E8">MM</span><span style="--0:#BF3441;--1:#F97583">-</span><span style="--0:#24292E;--1:#E1E4E8">dd</span><span style="--0:#032F62;--1:#9ECBFF"> </span><span style="--0:#24292E;--1:#E1E4E8">HH</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">mm</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">ss</span><span style="--0:#032F62;--1:#9ECBFF">}] [{</span><span style="--0:#24292E;--1:#E1E4E8">level</span><span style="--0:#032F62;--1:#9ECBFF">}] {</span><span style="--0:#24292E;--1:#E1E4E8">message</span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_logs.Add(logEntry);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(logEntry);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// For testing purposes</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">internal</span><span style="--0:#24292E;--1:#E1E4E8"> IReadOnlyList&lt;string&gt; </span><span style="--0:#6F42C1;--1:#B392F0">GetLogs</span><span style="--0:#24292E;--1:#E1E4E8">() </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> _logs.AsReadOnly();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">internal</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">ClearLogs</span><span style="--0:#24292E;--1:#E1E4E8">() </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> _logs.Clear();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Service that uses logger</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">UserService</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> ILogger _logger;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">UserService</span><span style="--0:#24292E;--1:#E1E4E8">(ILogger logger </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_logger </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> logger </span><span style="--0:#BF3441;--1:#F97583">??</span><span style="--0:#24292E;--1:#E1E4E8"> Logger.Instance;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">CreateUser</span><span style="--0:#24292E;--1:#E1E4E8">(string username)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_logger.LogInfo(</span><span style="--0:#032F62;--1:#9ECBFF">$&quot;Creating user: {</span><span style="--0:#24292E;--1:#E1E4E8">username</span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// User creation logic</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public interface ILogger&#xA;{&#xA;    void LogInfo(string message);&#xA;    void LogError(string message);&#xA;}&#xA;&#xA;public class Logger : ILogger&#xA;{&#xA;    private static readonly Lazy&lt;Logger&gt; _lazy = new Lazy&lt;Logger&gt;(() =&gt; new Logger());&#xA;    private readonly List&lt;string&gt; _logs = new List&lt;string&gt;();&#xA;&#xA;    private Logger() { }&#xA;&#xA;    public static Logger Instance =&gt; _lazy.Value;&#xA;&#xA;    public void LogInfo(string message)&#xA;    {&#xA;        Log(&quot;INFO&quot;, message);&#xA;    }&#xA;&#xA;    public void LogError(string message)&#xA;    {&#xA;        Log(&quot;ERROR&quot;, message);&#xA;    }&#xA;&#xA;    private void Log(string level, string message)&#xA;    {&#xA;        var logEntry = $&quot;[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] [{level}] {message}&quot;;&#xA;        _logs.Add(logEntry);&#xA;        Console.WriteLine(logEntry);&#xA;    }&#xA;&#xA;    // For testing purposes&#xA;    internal IReadOnlyList&lt;string&gt; GetLogs() =&gt; _logs.AsReadOnly();&#xA;    internal void ClearLogs() =&gt; _logs.Clear();&#xA;}&#xA;&#xA;// Service that uses logger&#xA;public class UserService&#xA;{&#xA;    private readonly ILogger _logger;&#xA;&#xA;    public UserService(ILogger logger = null)&#xA;    {&#xA;        _logger = logger ?? Logger.Instance;&#xA;    }&#xA;&#xA;    public void CreateUser(string username)&#xA;    {&#xA;        _logger.LogInfo($&quot;Creating user: {username}&quot;);&#xA;        // User creation logic&#xA;    }&#xA;}">Copy</button></figure>
+<h3 id="2-unit-tests">2. Unit Tests</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Test</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">void</span><span style="--0:#24292E;--1:#E1E4E8"> UserService_CreateUser_LogsCorrectMessage()</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Arrange</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var mockLogger </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new Mock</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ILogger</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var userService </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new UserService(mockLogger.Object);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Act</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">userService.CreateUser(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;testuser&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Assert</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">mockLogger.Verify(l =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> l.LogInfo(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Creating user: testuser&quot;</span><span style="--0:#24292E;--1:#E1E4E8">), Times.Once);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Test</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">void</span><span style="--0:#24292E;--1:#E1E4E8"> Logger_Instance_ReturnsSameInstance()</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Arrange &amp; Act</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var logger1 </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> Logger.Instance;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var logger2 </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> Logger.Instance;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Assert</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Assert.AreSame(logger1, logger2);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Test</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">void</span><span style="--0:#24292E;--1:#E1E4E8"> Logger_LogInfo_AddsMessageToLogs()</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Arrange</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var logger </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> Logger.Instance;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">logger.ClearLogs(); </span><span style="--0:#616972;--1:#99A0A6">// Clear previous test logs</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Act</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">logger.LogInfo(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Test message&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Assert</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var logs </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> logger.GetLogs();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Assert.That(logs.Count, Is.EqualTo(</span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Assert.That(logs[</span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">], Does.Contain(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Test message&quot;</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Assert.That(logs[</span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">], Does.Contain(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;[INFO]&quot;</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[Test]&#xA;public void UserService_CreateUser_LogsCorrectMessage()&#xA;{&#xA;    // Arrange&#xA;    var mockLogger = new Mock&lt;ILogger&gt;();&#xA;    var userService = new UserService(mockLogger.Object);&#xA;&#xA;    // Act&#xA;    userService.CreateUser(&quot;testuser&quot;);&#xA;&#xA;    // Assert&#xA;    mockLogger.Verify(l =&gt; l.LogInfo(&quot;Creating user: testuser&quot;), Times.Once);&#xA;}&#xA;&#xA;[Test]&#xA;public void Logger_Instance_ReturnsSameInstance()&#xA;{&#xA;    // Arrange &amp; Act&#xA;    var logger1 = Logger.Instance;&#xA;    var logger2 = Logger.Instance;&#xA;&#xA;    // Assert&#xA;    Assert.AreSame(logger1, logger2);&#xA;}&#xA;&#xA;[Test]&#xA;public void Logger_LogInfo_AddsMessageToLogs()&#xA;{&#xA;    // Arrange&#xA;    var logger = Logger.Instance;&#xA;    logger.ClearLogs(); // Clear previous test logs&#xA;&#xA;    // Act&#xA;    logger.LogInfo(&quot;Test message&quot;);&#xA;&#xA;    // Assert&#xA;    var logs = logger.GetLogs();&#xA;    Assert.That(logs.Count, Is.EqualTo(1));&#xA;    Assert.That(logs[0], Does.Contain(&quot;Test message&quot;));&#xA;    Assert.That(logs[0], Does.Contain(&quot;[INFO]&quot;));&#xA;}">Copy</button></figure>
+<h2 id="performance-considerations">Performance Considerations</h2>
+<h3 id="benchmarking-different-implementations">Benchmarking Different Implementations</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">MemoryDiagnoser</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SingletonBenchmark</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">const</span><span style="--0:#24292E;--1:#E1E4E8"> int IterationCount </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1000000</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Benchmark</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">LazySingleton_Performance</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">for</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> i </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">; i </span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8"> IterationCount; i</span><span style="--0:#BF3441;--1:#F97583">++</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">var instance </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> LazySingleton.Instance;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Benchmark</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">DoubleCheckedLocking_Performance</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">for</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> i </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">; i </span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8"> IterationCount; i</span><span style="--0:#BF3441;--1:#F97583">++</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">var instance </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> DoubleCheckedLockingSingleton.Instance;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Benchmark</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">StaticConstructor_Performance</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">for</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> i </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">; i </span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8"> IterationCount; i</span><span style="--0:#BF3441;--1:#F97583">++</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">var instance </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> StaticConstructorSingleton.Instance;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[MemoryDiagnoser]&#xA;public class SingletonBenchmark&#xA;{&#xA;    private const int IterationCount = 1000000;&#xA;&#xA;    [Benchmark]&#xA;    public void LazySingleton_Performance()&#xA;    {&#xA;        for (int i = 0; i &lt; IterationCount; i++)&#xA;        {&#xA;            var instance = LazySingleton.Instance;&#xA;        }&#xA;    }&#xA;&#xA;    [Benchmark]&#xA;    public void DoubleCheckedLocking_Performance()&#xA;    {&#xA;        for (int i = 0; i &lt; IterationCount; i++)&#xA;        {&#xA;            var instance = DoubleCheckedLockingSingleton.Instance;&#xA;        }&#xA;    }&#xA;&#xA;    [Benchmark]&#xA;    public void StaticConstructor_Performance()&#xA;    {&#xA;        for (int i = 0; i &lt; IterationCount; i++)&#xA;        {&#xA;            var instance = StaticConstructorSingleton.Instance;&#xA;        }&#xA;    }&#xA;}">Copy</button></figure>
+<p><strong>Results typically show:</strong></p>
+<ul>
+<li><code>Lazy&lt;T&gt;</code> implementation has excellent performance</li>
+<li>Static constructor is fastest for repeated access</li>
+<li>Double-checked locking has slight overhead</li>
+</ul>
+<h2 id="best-practices-and-guidelines">Best Practices and Guidelines</h2>
+<h3 id="1-when-to-use-singleton">1. When to Use Singleton</h3>
+<p><strong>✅ Good Use Cases:</strong></p>
+<ul>
+<li>Configuration management</li>
+<li>Logging services</li>
+<li>Hardware access (printers, file system)</li>
+<li>Cache management</li>
+<li>Thread pools</li>
+</ul>
+<p><strong>❌ Avoid Singleton When:</strong></p>
+<ul>
+<li>You need multiple instances in the future</li>
+<li>The class has mutable state that varies per context</li>
+<li>You're using it just to avoid passing parameters</li>
+<li>Testing is difficult due to global state</li>
+</ul>
+<h3 id="2-implementation-guidelines">2. Implementation Guidelines</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">BestPracticeSingleton</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Use Lazy&lt;T&gt; for thread-safe lazy initialization</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> Lazy&lt;BestPracticeSingleton&gt; _lazy </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">new Lazy</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">BestPracticeSingleton</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(() =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> new BestPracticeSingleton());</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Private constructor to prevent external instantiation</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">BestPracticeSingleton</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Initialize resources here</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">InitializeResources();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Public property for accessing the instance</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> BestPracticeSingleton Instance =&gt; _lazy.Value;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Initialize any required resources</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">InitializeResources</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Initialization logic</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Public methods for singleton functionality</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">DoWork</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Implementation</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Implement IDisposable if needed for cleanup</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">Dispose</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Cleanup resources</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public class BestPracticeSingleton&#xA;{&#xA;    // Use Lazy&lt;T&gt; for thread-safe lazy initialization&#xA;    private static readonly Lazy&lt;BestPracticeSingleton&gt; _lazy =&#xA;        new Lazy&lt;BestPracticeSingleton&gt;(() =&gt; new BestPracticeSingleton());&#xA;&#xA;    // Private constructor to prevent external instantiation&#xA;    private BestPracticeSingleton()&#xA;    {&#xA;        // Initialize resources here&#xA;        InitializeResources();&#xA;    }&#xA;&#xA;    // Public property for accessing the instance&#xA;    public static BestPracticeSingleton Instance =&gt; _lazy.Value;&#xA;&#xA;    // Initialize any required resources&#xA;    private void InitializeResources()&#xA;    {&#xA;        // Initialization logic&#xA;    }&#xA;&#xA;    // Public methods for singleton functionality&#xA;    public void DoWork()&#xA;    {&#xA;        // Implementation&#xA;    }&#xA;&#xA;    // Implement IDisposable if needed for cleanup&#xA;    public void Dispose()&#xA;    {&#xA;        // Cleanup resources&#xA;    }&#xA;}">Copy</button></figure>
+<h3 id="3-error-handling">3. Error Handling</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">RobustSingleton</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> Lazy&lt;RobustSingleton&gt; _lazy </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">new Lazy</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">RobustSingleton</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(CreateInstance);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> RobustSingleton </span><span style="--0:#6F42C1;--1:#B392F0">CreateInstance</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">try</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> new RobustSingleton();</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">catch</span><span style="--0:#24292E;--1:#E1E4E8"> (Exception ex)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#616972;--1:#99A0A6">// Log the error</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">$&quot;Failed to create singleton instance: {</span><span style="--0:#24292E;--1:#E1E4E8">ex</span><span style="--0:#032F62;--1:#9ECBFF">.</span><span style="--0:#24292E;--1:#E1E4E8">Message</span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">            </span><span style="--0:#616972;--1:#99A0A6">// You might want to retry or throw a more specific exception</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">throw</span><span style="--0:#24292E;--1:#E1E4E8"> new SingletonCreationException(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Failed to initialize singleton&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, ex);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">RobustSingleton</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Initialization that might fail</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">InitializeWithPossibleFailure();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> RobustSingleton Instance =&gt; _lazy.Value;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">InitializeWithPossibleFailure</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Simulate initialization that might throw</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (DateTime.Now.Millisecond </span><span style="--0:#BF3441;--1:#F97583">%</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">==</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">throw</span><span style="--0:#24292E;--1:#E1E4E8"> new InvalidOperationException(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Random initialization failure&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SingletonCreationException</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">Exception</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SingletonCreationException</span><span style="--0:#24292E;--1:#E1E4E8">(string message, Exception innerException)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">base</span><span style="--0:#24292E;--1:#E1E4E8">(message, innerException)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public class RobustSingleton&#xA;{&#xA;    private static readonly Lazy&lt;RobustSingleton&gt; _lazy =&#xA;        new Lazy&lt;RobustSingleton&gt;(CreateInstance);&#xA;&#xA;    private static RobustSingleton CreateInstance()&#xA;    {&#xA;        try&#xA;        {&#xA;            return new RobustSingleton();&#xA;        }&#xA;        catch (Exception ex)&#xA;        {&#xA;            // Log the error&#xA;            Console.WriteLine($&quot;Failed to create singleton instance: {ex.Message}&quot;);&#xA;&#xA;            // You might want to retry or throw a more specific exception&#xA;            throw new SingletonCreationException(&quot;Failed to initialize singleton&quot;, ex);&#xA;        }&#xA;    }&#xA;&#xA;    private RobustSingleton()&#xA;    {&#xA;        // Initialization that might fail&#xA;        InitializeWithPossibleFailure();&#xA;    }&#xA;&#xA;    public static RobustSingleton Instance =&gt; _lazy.Value;&#xA;&#xA;    private void InitializeWithPossibleFailure()&#xA;    {&#xA;        // Simulate initialization that might throw&#xA;        if (DateTime.Now.Millisecond % 2 == 0)&#xA;        {&#xA;            throw new InvalidOperationException(&quot;Random initialization failure&quot;);&#xA;        }&#xA;    }&#xA;}&#xA;&#xA;public class SingletonCreationException : Exception&#xA;{&#xA;    public SingletonCreationException(string message, Exception innerException)&#xA;        : base(message, innerException)&#xA;    {&#xA;    }&#xA;}">Copy</button></figure>
+<h2 id="common-pitfalls-and-how-to-avoid-them">Common Pitfalls and How to Avoid Them</h2>
+<h3 id="1-the-problem-with-inheritance">1. The Problem with Inheritance</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// ❌ Don't do this - Singleton with inheritance</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">BaseSingleton</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> BaseSingleton _instance;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">protected</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">BaseSingleton</span><span style="--0:#24292E;--1:#E1E4E8">() { }</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> BaseSingleton </span><span style="--0:#6F42C1;--1:#B392F0">Instance</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">get</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (_instance </span><span style="--0:#BF3441;--1:#F97583">==</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">_instance </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new BaseSingleton();</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> _instance;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DerivedSingleton</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">BaseSingleton</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// This breaks the singleton pattern!</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DerivedSingleton</span><span style="--0:#24292E;--1:#E1E4E8">() : </span><span style="--0:#005CC5;--1:#79B8FF">base</span><span style="--0:#24292E;--1:#E1E4E8">() { }</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// ✅ Better approach - Use composition over inheritance</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ISingletonService</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">void DoWork();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SingletonService</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">ISingletonService</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> Lazy&lt;SingletonService&gt; _lazy </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">new Lazy</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SingletonService</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(() =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> new SingletonService());</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SingletonService</span><span style="--0:#24292E;--1:#E1E4E8">() { }</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> SingletonService Instance =&gt; _lazy.Value;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">DoWork</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Console.WriteLine(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Doing work in singleton service&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// ❌ Don't do this - Singleton with inheritance&#xA;public class BaseSingleton&#xA;{&#xA;    private static BaseSingleton _instance;&#xA;&#xA;    protected BaseSingleton() { }&#xA;&#xA;    public static BaseSingleton Instance&#xA;    {&#xA;        get&#xA;        {&#xA;            if (_instance == null)&#xA;                _instance = new BaseSingleton();&#xA;            return _instance;&#xA;        }&#xA;    }&#xA;}&#xA;&#xA;public class DerivedSingleton : BaseSingleton&#xA;{&#xA;    // This breaks the singleton pattern!&#xA;    private DerivedSingleton() : base() { }&#xA;}&#xA;&#xA;// ✅ Better approach - Use composition over inheritance&#xA;public interface ISingletonService&#xA;{&#xA;    void DoWork();&#xA;}&#xA;&#xA;public class SingletonService : ISingletonService&#xA;{&#xA;    private static readonly Lazy&lt;SingletonService&gt; _lazy =&#xA;        new Lazy&lt;SingletonService&gt;(() =&gt; new SingletonService());&#xA;&#xA;    private SingletonService() { }&#xA;&#xA;    public static SingletonService Instance =&gt; _lazy.Value;&#xA;&#xA;    public void DoWork()&#xA;    {&#xA;        Console.WriteLine(&quot;Doing work in singleton service&quot;);&#xA;    }&#xA;}">Copy</button></figure>
+<h3 id="2-serialization-issues">2. Serialization Issues</h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">Serializable</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SerializableSingleton</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">ISerializable</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> Lazy&lt;SerializableSingleton&gt; _lazy </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">new Lazy</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SerializableSingleton</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(() =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> new SerializableSingleton());</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SerializableSingleton</span><span style="--0:#24292E;--1:#E1E4E8">() { }</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> SerializableSingleton Instance =&gt; _lazy.Value;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Prevent multiple instances during deserialization</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">protected</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SerializableSingleton</span><span style="--0:#24292E;--1:#E1E4E8">(SerializationInfo info, StreamingContext context)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Return existing instance instead of creating new one</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> void </span><span style="--0:#6F42C1;--1:#B392F0">GetObjectData</span><span style="--0:#24292E;--1:#E1E4E8">(SerializationInfo info, StreamingContext context)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// Serialization logic</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Ensure singleton pattern during deserialization</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> object </span><span style="--0:#6F42C1;--1:#B392F0">ReadResolve</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> Instance;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[Serializable]&#xA;public class SerializableSingleton : ISerializable&#xA;{&#xA;    private static readonly Lazy&lt;SerializableSingleton&gt; _lazy =&#xA;        new Lazy&lt;SerializableSingleton&gt;(() =&gt; new SerializableSingleton());&#xA;&#xA;    private SerializableSingleton() { }&#xA;&#xA;    public static SerializableSingleton Instance =&gt; _lazy.Value;&#xA;&#xA;    // Prevent multiple instances during deserialization&#xA;    protected SerializableSingleton(SerializationInfo info, StreamingContext context)&#xA;    {&#xA;        // Return existing instance instead of creating new one&#xA;    }&#xA;&#xA;    public void GetObjectData(SerializationInfo info, StreamingContext context)&#xA;    {&#xA;        // Serialization logic&#xA;    }&#xA;&#xA;    // Ensure singleton pattern during deserialization&#xA;    private object ReadResolve()&#xA;    {&#xA;        return Instance;&#xA;    }&#xA;}">Copy</button></figure>
+<h2 id="conclusion">Conclusion</h2>
+<p>The Singleton pattern is a powerful tool when used appropriately, but it should be applied judiciously. Here are the key takeaways:</p>
+<h3 id="recommended-approaches"><strong>Recommended Approaches:</strong></h3>
+<ol>
+<li><strong>Use <code>Lazy&lt;T&gt;</code></strong> for most singleton implementations - it's thread-safe, performant, and clean</li>
+<li><strong>Consider Dependency Injection</strong> as a modern alternative for better testability and flexibility</li>
+<li><strong>Keep singletons stateless or immutable</strong> when possible</li>
+<li><strong>Implement proper error handling</strong> during initialization</li>
+</ol>
+<h3 id="best-practices"><strong>Best Practices:</strong></h3>
+<ul>
+<li>Prefer dependency injection over traditional singleton pattern</li>
+<li>Use interfaces to make singletons testable</li>
+<li>Avoid singleton for classes that might need multiple instances</li>
+<li>Consider thread safety from the beginning</li>
+<li>Document why you chose singleton pattern</li>
+</ul>
+<h3 id="modern-c-approach"><strong>Modern C# Approach:</strong></h3>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Traditional singleton</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">var config </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ConfigurationManager.Instance;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Modern DI approach (preferred)</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">MyService</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> IConfigurationService _config;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">MyService</span><span style="--0:#24292E;--1:#E1E4E8">(IConfigurationService config)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">_config </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> config;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Traditional singleton&#xA;var config = ConfigurationManager.Instance;&#xA;&#xA;// Modern DI approach (preferred)&#xA;public class MyService&#xA;{&#xA;    private readonly IConfigurationService _config;&#xA;&#xA;    public MyService(IConfigurationService config)&#xA;    {&#xA;        _config = config;&#xA;    }&#xA;}">Copy</button></figure>
+<p>The Singleton pattern remains relevant in C#, but modern dependency injection containers often provide better alternatives for managing object lifetimes while maintaining the benefits of single-instance objects with improved testability and flexibility.</p>
+<p>Remember: the goal is not just to implement a pattern, but to solve real problems in your application architecture effectively and maintainably.</p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
+</body>
+</html>

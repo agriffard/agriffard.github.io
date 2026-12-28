@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Developer and AI: The Willing Suspension of Disbelief — Antoine Griffard</title>
+  <meta name="description" content="When a developer starts using AI agents to code, they go through the same stages as a moviegoer: denial, doubt, then that voluntary acceptance that lets you get the most out of it — without ever losing your critical thinking." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/suspension-of-disbelief/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
+  <meta property="og:title" content="Developer and AI: The Willing Suspension of Disbelief" />
+  <meta property="og:description" content="When a developer starts using AI agents to code, they go through the same stages as a moviegoer: denial, doubt, then that voluntary acceptance that lets you get the most out of it — without ever losing your critical thinking." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/suspension-of-disbelief/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
+  <meta property="og:site_name" content="Antoine Griffard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>Developer and AI: The Willing Suspension of Disbelief</h1>
+    <p class="post-meta">
+      <time datetime="2026-03-22">22/03/2026</time>
+       · agriffard
+    </p>
+    <div class="post-tags">
+      <a href="/tags/ai/" class="tag">AI</a><a href="/tags/agents/" class="tag">Agents</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#act-i-denial-—-im-not-buying-it">Act I: Denial — &quot;I'm not buying it&quot;</a></li><li><a href="#act-ii-curiosity-—-lets-see">Act II: Curiosity — &quot;Let's see...&quot;</a></li><li><a href="#act-iii-negotiation-—-ok-but-on-my-terms">Act III: Negotiation — &quot;OK, but on my terms&quot;</a></li><li><a href="#act-iv-lucid-acceptance-—-i-know-its-a-machine-and-thats-ok">Act IV: Lucid acceptance — &quot;I know it's a machine, and that's OK&quot;</a></li><li><a href="#what-never-gets-suspended">What never gets suspended</a></li><li><a href="#the-right-balance">The right balance</a></li><li><a href="#conclusion">Conclusion</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>In cinema, there is a fundamental concept: the <strong>willing suspension of disbelief</strong>. It is the mental mechanism by which the viewer voluntarily accepts the impossible — a man who flies, time travel, a robot that feels emotions — in order to fully enjoy the story. They know it is not real. They choose to believe anyway, temporarily, because it is worth it.</p>
+<p>As a developer who uses AI agents daily, I find exactly the same mechanism at work. Accepting that a machine writes code on my behalf requires the same leap of faith. And just like at the movies, it is neither blind nor passive: it is a <strong>conscious choice</strong>, with boundaries, and a critical mind that never fully shuts off.</p>
+<h2 id="act-i-denial-—-im-not-buying-it">Act I: Denial — &quot;I'm not buying it&quot;</h2>
+<p>It all starts with skepticism. Like sitting in front of a movie whose trailer did not convince you.</p>
+<figure class="code code-code"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">&gt; &quot;Generate a notification service for me&quot;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&gt; &quot;Generate a notification service for me&quot;">Copy</button></figure>
+<p>The agent produces 80 lines of code. You read them. You frown. You notice a pattern you would not have chosen, a naming convention that does not fit, a dependency that is not used in the project. You think:</p>
+<ul>
+<li><em>&quot;That's not how we do things here.&quot;</em></li>
+<li><em>&quot;It doesn't know our architecture.&quot;</em></li>
+<li><em>&quot;I would have been faster writing it myself.&quot;</em></li>
+</ul>
+<p>And sometimes, that is true. Like a movie with glaring inconsistencies, you disengage. You close the suggestion panel and take back the keyboard.</p>
+<p><strong>That is healthy.</strong> This critical reflex is exactly what makes us developers, not prompt operators.</p>
+<h2 id="act-ii-curiosity-—-lets-see">Act II: Curiosity — &quot;Let's see...&quot;</h2>
+<p>Then one day, pressed by a deadline or tired of writing yet another DTO mapper, you let the agent have a go. Not because you believe in it, but because you have nothing to lose.</p>
+<figure class="code code-code"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">&gt; &quot;Implement the mapping between OrderRequest and OrderEntity</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&gt;  following the conventions in the /Mappers folder&quot;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&gt; &quot;Implement the mapping between OrderRequest and OrderEntity&#xA;&gt;  following the conventions in the /Mappers folder&quot;">Copy</button></figure>
+<p>And then, surprise. The generated code is... correct. Not perfect, but correct. The names match. The structure follows the existing pattern. There is even the <code>null</code> handling you would have forgotten.</p>
+<p>You start to understand that the quality of the result depends on <strong>the quality of the request</strong>. Like a director who has to brief their actors, you learn to:</p>
+<ul>
+<li><strong>Provide context</strong>: &quot;in this project, we use Mediator, not directly injected services.&quot;</li>
+<li><strong>Show by example</strong>: &quot;do it like <code>UserMapper.cs</code>.&quot;</li>
+<li><strong>Set constraints</strong>: &quot;no external library, no reflection, no runtime code generation.&quot;</li>
+</ul>
+<p>The suspension of disbelief begins here: you <strong>accept not being in full control</strong> to see what comes out.</p>
+<h2 id="act-iii-negotiation-—-ok-but-on-my-terms">Act III: Negotiation — &quot;OK, but on my terms&quot;</h2>
+<p>This is the most productive phase. You have found the rhythm. You know what the agent does well and what it does poorly. You do not trust it blindly, but you no longer reject it on principle.</p>
+<p>The workflow looks like a <strong>choreography</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Developer</th>
+<th>Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Intent</td>
+<td>Describes the need, context, constraints</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2. Generation</td>
+<td>—</td>
+<td>Proposes an implementation</td>
+</tr>
+<tr>
+<td>3. Review</td>
+<td>Reads, questions, identifies gaps</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4. Guidance</td>
+<td>&quot;Use <code>IAsyncEnumerable</code> instead&quot;, &quot;Separate the validation&quot;</td>
+<td>Adjusts</td>
+</tr>
+<tr>
+<td>5. Validation</td>
+<td>Checks tests, consistency, maintainability</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6. Acceptance</td>
+<td>Integrates the code into the project</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>You discover that <strong>prompting is a skill in its own right</strong>. It is not &quot;ask for something and see&quot;. It is:</p>
+<ul>
+<li><strong>Orchestrating</strong>: breaking a problem into subtasks the agent can handle.</li>
+<li><strong>Guiding</strong>: correcting the trajectory rather than rewriting from scratch.</li>
+<li><strong>Filtering</strong>: distinguishing what is acceptable, what needs adjustment, and what must be rejected.</li>
+</ul>
+<p>Like a director who gets the best out of their actors by giving the right cues, not by playing the scene themselves.</p>
+<h2 id="act-iv-lucid-acceptance-—-i-know-its-a-machine-and-thats-ok">Act IV: Lucid acceptance — &quot;I know it's a machine, and that's OK&quot;</h2>
+<p>The suspension of disbelief is now complete. You <strong>know</strong> the agent does not truly understand the code. You <strong>know</strong> it can hallucinate an API that does not exist, invent a parameter, or suggest an obsolete pattern. You know it — and you work with it anyway.</p>
+<p>Because you have learned to put <strong>guardrails</strong> in place:</p>
+<figure class="code code-code"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">✅ The code compiles       → automatic verification</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">✅ The tests pass          → safety net</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">✅ The diff is readable    → human review</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">✅ The architecture holds  → developer judgment</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">✅ No regressions          → CI/CD</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="✅ The code compiles       → automatic verification&#xA;✅ The tests pass          → safety net&#xA;✅ The diff is readable    → human review&#xA;✅ The architecture holds  → developer judgment&#xA;✅ No regressions          → CI/CD">Copy</button></figure>
+<p>You do not ask the agent to be infallible. You ask it to be <strong>useful</strong>. The difference is immense.</p>
+<p>It is exactly like at the movies: you do not ask the film to be realistic. You ask it to be <strong>consistent within its own rules</strong>. A superhero can fly, but they cannot forget they can fly in the middle of the movie without explanation.</p>
+<p>Likewise, an agent can propose code you would not have written yourself, but it cannot ignore the project's architecture, the team's conventions, or the performance constraints.</p>
+<h2 id="what-never-gets-suspended">What never gets suspended</h2>
+<p>The suspension of disbelief has its limits. At the movies, you accept dragons, not plot holes. In development, you accept generation, not the abandonment of your standards.</p>
+<p><strong>What remains non-negotiable:</strong></p>
+<ul>
+<li><strong>Maintainability</strong> — If the generated code is unreadable in six months, it does not pass. A human will have to maintain it, debug it, evolve it. The agent will not be there to explain its choices.</li>
+<li><strong>Understanding</strong> — Every line that enters the project must be understood by the developer who accepts it. &quot;The agent wrote it&quot; is not a justification in code review.</li>
+<li><strong>Responsibility</strong> — The bug in production is the developer's to fix, not the agent's. Accepting code you do not understand is signing a blank check.</li>
+<li><strong>Security</strong> — The agent does not think about SQL injections, exposed secrets, or deserialization vulnerabilities. It is the developer's role to track them down.</li>
+<li><strong>Intent</strong> — The agent does not know <em>why</em> you are building this feature. It knows neither the users, nor the business context, nor the past trade-offs. The &quot;why&quot; remains human.</li>
+</ul>
+<h2 id="the-right-balance">The right balance</h2>
+<p>After months of practice, here is the equilibrium I have found:</p>
+<p><strong>Let the agent handle:</strong></p>
+<ul>
+<li>Boilerplate, repetitive code, well-known patterns.</li>
+<li>The first draft of an implementation.</li>
+<li>Unit tests based on existing code.</li>
+<li>Technical documentation.</li>
+</ul>
+<p><strong>Keep control of:</strong></p>
+<ul>
+<li>Architecture decisions.</li>
+<li>Domain modeling.</li>
+<li>Trade-off choices (performance vs readability, flexibility vs simplicity).</li>
+<li>Naming — because naming things remains the hardest problem in computer science, and agents are no exception.</li>
+</ul>
+<p><strong>Collaborate on:</strong></p>
+<ul>
+<li>Refactoring: the agent proposes, the developer validates the direction.</li>
+<li>Debugging: the agent analyzes, the developer confirms the hypothesis.</li>
+<li>Exploration: the agent generates options, the developer chooses.</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>The willing suspension of disbelief is what separates the passive viewer from the engaged one. One endures the movie, the other actively participates while keeping their lucidity.</p>
+<p>In development, it is the same. The developer who effectively uses AI agents is neither the one who rejects everything outright (&quot;that's not real code&quot;), nor the one who accepts everything without reading (&quot;the AI knows better than me&quot;). It is the one who has learned to <strong>suspend their disbelief just enough</strong> — enough to extract value, not enough to lose control.</p>
+<p>Because in the end, what matters is not who wrote the code. It is <strong>who answers for it</strong>.</p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
+</body>
+</html>

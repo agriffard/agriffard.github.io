@@ -8,9 +8,8 @@ layout: base.html
       <time datetime="{{ date | date: "%Y-%m-%d" }}">{{ date | date: "%d/%m/%Y" }}</time>
       {% if author %} · {{ author }}{% endif %}
     </p>
-    {% assign post_tags = tags | terms: "tags" %}
     <div class="post-tags">
-      {% for tag in post_tags %}<a href="/tags/{{ tag.slug }}/" class="tag">{{ tag.label }}</a>{% endfor %}
+      {% for tag in tags %}<a href="/tags/{{ tag | slug }}/" class="tag">{{ tag }}</a>{% endfor %}
     </div>
   </header>
   <div class="post-layout">

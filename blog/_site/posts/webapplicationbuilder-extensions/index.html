@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Organizing ASP.NET Configuration with WebApplicationBuilder Extensions — Antoine Griffard</title>
+  <meta name="description" content="Learn how to organize your ASP.NET application configuration using extension methods for better maintainability and separation of concerns." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/webapplicationbuilder-extensions/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
+  <meta property="og:title" content="Organizing ASP.NET Configuration with WebApplicationBuilder Extensions" />
+  <meta property="og:description" content="Learn how to organize your ASP.NET application configuration using extension methods for better maintainability and separation of concerns." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/webapplicationbuilder-extensions/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
+  <meta property="og:site_name" content="Antoine Griffard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>Organizing ASP.NET Configuration with WebApplicationBuilder Extensions</h1>
+    <p class="post-meta">
+      <time datetime="2025-09-19">19/09/2025</time>
+       · agriffard
+    </p>
+    <div class="post-tags">
+      <a href="/tags/bestpractices/" class="tag">BestPractices</a><a href="/tags/extensionmethods/" class="tag">ExtensionMethods</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#table-of-contents">Table of Contents</a></li><li><a href="#the-problem-bloated-programcs">The Problem: Bloated Program.cs</a></li><li><a href="#the-solution-webapplicationbuilder-extensions">The Solution: WebApplicationBuilder Extensions</a><ul><li><a href="#step-1-create-the-extension-class">Step 1: Create the Extension Class</a></li><li><a href="#step-2-implement-individual-configuration-methods">Step 2: Implement Individual Configuration Methods</a></li><li><a href="#step-3-clean-programcs">Step 3: Clean Program.cs</a></li></ul></li><li><a href="#benefits-of-this-approach">Benefits of This Approach</a><ul><li><a href="#1-separation-of-concerns">1. Separation of Concerns</a></li><li><a href="#2-improved-readability">2. Improved Readability</a></li><li><a href="#3-reusability">3. Reusability</a></li><li><a href="#4-testability">4. Testability</a></li><li><a href="#5-modularity">5. Modularity</a></li><li><a href="#6-environment-specific-configuration">6. Environment-Specific Configuration</a></li></ul></li><li><a href="#advanced-patterns">Advanced Patterns</a><ul><li><a href="#conditional-configuration">Conditional Configuration</a></li><li><a href="#configuration-validation">Configuration Validation</a></li><li><a href="#feature-flags-integration">Feature Flags Integration</a></li></ul></li><li><a href="#best-practices">Best Practices</a></li><li><a href="#real-world-example-structure">Real-World Example Structure</a></li><li><a href="#conclusion">Conclusion</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>When building ASP.NET Core applications, the <code>Program.cs</code> file can quickly become overwhelming as your application grows. Service registrations, middleware configuration, authentication setup, and database connections all pile up, making the main entry point difficult to read and maintain.</p>
+<p>The solution? <strong>WebApplicationBuilder extension methods</strong>. This architectural pattern helps you organize configuration into logical, reusable modules while keeping your <code>Program.cs</code> clean and focused.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h2 id="the-problem-bloated-programcs">The Problem: Bloated Program.cs</h2>
+<p>In a typical ASP.NET Core application, your <code>Program.cs</code> might look like this:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">var builder </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplication.CreateBuilder(args);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Database configuration</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">var connectionString </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> builder.Configuration.GetConnectionString(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;DefaultConnection&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddDbContext</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">AppDbContext</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(options =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.UseSqlServer(connectionString));</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Authentication</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddIdentity</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">User, Role</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.AddEntityFrameworkStores</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">AppDbContext</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.AddJwtBearer(options =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> {</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// JWT configuration...</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// CORS</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddCors(options =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// CORS configuration...</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Controllers and API</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddControllers();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddSwaggerGen();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Business services</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddScoped</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IUserService, UserService</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddScoped</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IEmailService, EmailService</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Validation</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddFluentValidation();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Logging</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Host.UseSerilog();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">var app </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> builder.Build();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Configure middleware pipeline...</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="var builder = WebApplication.CreateBuilder(args);&#xA;&#xA;// Database configuration&#xA;var connectionString = builder.Configuration.GetConnectionString(&quot;DefaultConnection&quot;);&#xA;builder.Services.AddDbContext&lt;AppDbContext&gt;(options =&gt;&#xA;    options.UseSqlServer(connectionString));&#xA;&#xA;// Authentication&#xA;builder.Services.AddIdentity&lt;User, Role&gt;()&#xA;    .AddEntityFrameworkStores&lt;AppDbContext&gt;();&#xA;&#xA;builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)&#xA;    .AddJwtBearer(options =&gt; {&#xA;        // JWT configuration...&#xA;    });&#xA;&#xA;// CORS&#xA;builder.Services.AddCors(options =&gt; {&#xA;    // CORS configuration...&#xA;});&#xA;&#xA;// Controllers and API&#xA;builder.Services.AddControllers();&#xA;builder.Services.AddSwaggerGen();&#xA;&#xA;// Business services&#xA;builder.Services.AddScoped&lt;IUserService, UserService&gt;();&#xA;builder.Services.AddScoped&lt;IEmailService, EmailService&gt;();&#xA;&#xA;// Validation&#xA;builder.Services.AddFluentValidation();&#xA;&#xA;// Logging&#xA;builder.Host.UseSerilog();&#xA;&#xA;var app = builder.Build();&#xA;&#xA;// Configure middleware pipeline...">Copy</button></figure>
+<p>As your application grows, this file becomes increasingly difficult to maintain, test, and understand.</p>
+<h2 id="the-solution-webapplicationbuilder-extensions">The Solution: WebApplicationBuilder Extensions</h2>
+<p>The elegant solution is to create extension methods that encapsulate related configuration concerns. Here's how you can transform the above code:</p>
+<h3 id="step-1-create-the-extension-class">Step 1: Create the Extension Class</h3>
+<p>Create a <code>WebApplicationBuilderExtensions.cs</code> file:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">namespace</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">YourApp</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Extensions</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">WebApplicationBuilderExtensions</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder </span><span style="--0:#6F42C1;--1:#B392F0">ConfigureAllFeatures</span><span style="--0:#24292E;--1:#E1E4E8">(this WebApplicationBuilder builder)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> builder</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureApi()</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureAuthentication()</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureBusiness()</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureCorsPolicy()</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureData()</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureErrorHandling()</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureLogging()</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureSettings()</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureValidation();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="namespace YourApp.Extensions;&#xA;&#xA;public static class WebApplicationBuilderExtensions&#xA;{&#xA;    public static WebApplicationBuilder ConfigureAllFeatures(this WebApplicationBuilder builder)&#xA;    {&#xA;        return builder&#xA;            .ConfigureApi()&#xA;            .ConfigureAuthentication()&#xA;            .ConfigureBusiness()&#xA;            .ConfigureCorsPolicy()&#xA;            .ConfigureData()&#xA;            .ConfigureErrorHandling()&#xA;            .ConfigureLogging()&#xA;            .ConfigureSettings()&#xA;            .ConfigureValidation();&#xA;    }&#xA;}">Copy</button></figure>
+<h3 id="step-2-implement-individual-configuration-methods">Step 2: Implement Individual Configuration Methods</h3>
+<p>Each method handles a specific concern:</p>
+<h4 id="data-configuration">Data Configuration</h4>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder ConfigureData(</span><span style="--0:#005CC5;--1:#79B8FF">this</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder builder)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var connectionString </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> builder.Configuration.GetConnectionString(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;DefaultConnection&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">??</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">throw</span><span style="--0:#24292E;--1:#E1E4E8"> new InvalidOperationException(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Connection string 'DefaultConnection' not found.&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddDbContextFactory</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ApplicationDbContext</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(options =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">#</span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DEBUG</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.UseSqlServer(connectionString).EnableSensitiveDataLogging();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">#</span><span style="--0:#BF3441;--1:#F97583">else</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.UseSqlServer(connectionString);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">#</span><span style="--0:#BF3441;--1:#F97583">endif</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.ConfigureWarnings(warnings =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">warnings.Ignore(RelationalEventId.BoolWithDefaultWarning));</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}, ServiceLifetime.Transient);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddDataRepositories();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> builder;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public static WebApplicationBuilder ConfigureData(this WebApplicationBuilder builder)&#xA;{&#xA;    var connectionString = builder.Configuration.GetConnectionString(&quot;DefaultConnection&quot;)&#xA;        ?? throw new InvalidOperationException(&quot;Connection string 'DefaultConnection' not found.&quot;);&#xA;&#xA;    builder.Services.AddDbContextFactory&lt;ApplicationDbContext&gt;(options =&gt;&#xA;    {&#xA;#if DEBUG&#xA;        options.UseSqlServer(connectionString).EnableSensitiveDataLogging();&#xA;#else&#xA;        options.UseSqlServer(connectionString);&#xA;#endif&#xA;        options.ConfigureWarnings(warnings =&gt;&#xA;            warnings.Ignore(RelationalEventId.BoolWithDefaultWarning));&#xA;    }, ServiceLifetime.Transient);&#xA;&#xA;    builder.Services.AddDataRepositories();&#xA;&#xA;    return builder;&#xA;}">Copy</button></figure>
+<h4 id="api-configuration">API Configuration</h4>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder ConfigureApi(</span><span style="--0:#005CC5;--1:#79B8FF">this</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder builder)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddControllers().AddJsonOptions(opts =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">var enumConverter </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new JsonStringEnumConverter();</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">opts.JsonSerializerOptions.Converters.Add(enumConverter);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">opts.JsonSerializerOptions.ReferenceHandler </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ReferenceHandler.IgnoreCycles;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddSwaggerGen();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.ConfigureOptions</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ConfigureSwaggerGenOptions</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.ConfigureOptions</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ConfigureSwaggerUIOptions</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> builder;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public static WebApplicationBuilder ConfigureApi(this WebApplicationBuilder builder)&#xA;{&#xA;    builder.Services.AddControllers().AddJsonOptions(opts =&gt;&#xA;    {&#xA;        var enumConverter = new JsonStringEnumConverter();&#xA;        opts.JsonSerializerOptions.Converters.Add(enumConverter);&#xA;        opts.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;&#xA;    });&#xA;&#xA;    builder.Services.AddSwaggerGen();&#xA;    builder.Services.ConfigureOptions&lt;ConfigureSwaggerGenOptions&gt;();&#xA;    builder.Services.ConfigureOptions&lt;ConfigureSwaggerUIOptions&gt;();&#xA;&#xA;    return builder;&#xA;}">Copy</button></figure>
+<h4 id="authentication-configuration">Authentication Configuration</h4>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder ConfigureAuthentication(</span><span style="--0:#005CC5;--1:#79B8FF">this</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder builder)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddIdentityCore</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ApplicationUser</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(options =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.SignIn.RequireConfirmedAccount </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.User.RequireUniqueEmail </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.User.AllowedUserNameCharacters </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#032F62;--1:#9ECBFF">&quot;abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">})</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.AddRoles</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ApplicationRole</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.AddEntityFrameworkStores</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ApplicationDbContext</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.Configure</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">JwtAuthOptions</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">builder.Configuration.GetSection(JwtAuthOptions.SectionName));</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var jwtAuthOptions </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> builder.Configuration</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.GetSection(JwtAuthOptions.SectionName).Get</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">JwtAuthOptions</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">()</span><span style="--0:#BF3441;--1:#F97583">!</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.AddAuthentication(options =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">options.DefaultAuthenticateScheme </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> JwtBearerDefaults.AuthenticationScheme;</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">options.DefaultChallengeScheme </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> JwtBearerDefaults.AuthenticationScheme;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">})</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.AddJwtBearer(options =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">options.TokenValidationParameters </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new TokenValidationParameters</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">ValidIssuer </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> jwtAuthOptions.Issuer,</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">ValidAudiences </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> jwtAuthOptions.Audiences,</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">IssuerSigningKey </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> new SymmetricSecurityKey(</span></span>
+<span class="line"><span class="indent">                    </span><span style="--0:#24292E;--1:#E1E4E8">Encoding.UTF8.GetBytes(jwtAuthOptions.Key)),</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">};</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddAuthorization();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> builder;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public static WebApplicationBuilder ConfigureAuthentication(this WebApplicationBuilder builder)&#xA;{&#xA;    builder.Services.AddIdentityCore&lt;ApplicationUser&gt;(options =&gt;&#xA;    {&#xA;        options.SignIn.RequireConfirmedAccount = true;&#xA;        options.User.RequireUniqueEmail = true;&#xA;        options.User.AllowedUserNameCharacters =&#xA;            &quot;abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+&quot;;&#xA;    })&#xA;    .AddRoles&lt;ApplicationRole&gt;()&#xA;    .AddEntityFrameworkStores&lt;ApplicationDbContext&gt;();&#xA;&#xA;    builder.Services.Configure&lt;JwtAuthOptions&gt;(&#xA;        builder.Configuration.GetSection(JwtAuthOptions.SectionName));&#xA;&#xA;    var jwtAuthOptions = builder.Configuration&#xA;        .GetSection(JwtAuthOptions.SectionName).Get&lt;JwtAuthOptions&gt;()!;&#xA;&#xA;    builder.Services&#xA;        .AddAuthentication(options =&gt;&#xA;        {&#xA;            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;&#xA;            options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;&#xA;        })&#xA;        .AddJwtBearer(options =&gt;&#xA;        {&#xA;            options.TokenValidationParameters = new TokenValidationParameters&#xA;            {&#xA;                ValidIssuer = jwtAuthOptions.Issuer,&#xA;                ValidAudiences = jwtAuthOptions.Audiences,&#xA;                IssuerSigningKey = new SymmetricSecurityKey(&#xA;                    Encoding.UTF8.GetBytes(jwtAuthOptions.Key)),&#xA;            };&#xA;        });&#xA;&#xA;    builder.Services.AddAuthorization();&#xA;&#xA;    return builder;&#xA;}">Copy</button></figure>
+<h4 id="business-services-configuration">Business Services Configuration</h4>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder ConfigureBusiness(</span><span style="--0:#005CC5;--1:#79B8FF">this</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder builder)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddHttpContextAccessor();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddTransient</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">TokenProvider</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddScoped</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">UserContext</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddBusinessServices();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddLocalization();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddMemoryCacheProvider();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddEventHandlerProvider();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> builder;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public static WebApplicationBuilder ConfigureBusiness(this WebApplicationBuilder builder)&#xA;{&#xA;    builder.Services.AddHttpContextAccessor();&#xA;    builder.Services.AddTransient&lt;TokenProvider&gt;();&#xA;    builder.Services.AddScoped&lt;UserContext&gt;();&#xA;    builder.Services.AddBusinessServices();&#xA;    builder.Services.AddLocalization();&#xA;    builder.Services.AddMemoryCacheProvider();&#xA;    builder.Services.AddEventHandlerProvider();&#xA;&#xA;    return builder;&#xA;}">Copy</button></figure>
+<h4 id="error-handling-configuration">Error Handling Configuration</h4>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder ConfigureErrorHandling(</span><span style="--0:#005CC5;--1:#79B8FF">this</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder builder)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddProblemDetails(options =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.CustomizeProblemDetails </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> context =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">context.ProblemDetails.Extensions.TryAdd(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;requestId&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">context.HttpContext.TraceIdentifier);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">};</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddExceptionHandler</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ValidationExceptionHandler</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddExceptionHandler</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">GlobalExceptionHandler</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> builder;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public static WebApplicationBuilder ConfigureErrorHandling(this WebApplicationBuilder builder)&#xA;{&#xA;    builder.Services.AddProblemDetails(options =&gt;&#xA;    {&#xA;        options.CustomizeProblemDetails = context =&gt;&#xA;        {&#xA;            context.ProblemDetails.Extensions.TryAdd(&quot;requestId&quot;,&#xA;                context.HttpContext.TraceIdentifier);&#xA;        };&#xA;    });&#xA;&#xA;    builder.Services.AddExceptionHandler&lt;ValidationExceptionHandler&gt;();&#xA;    builder.Services.AddExceptionHandler&lt;GlobalExceptionHandler&gt;();&#xA;&#xA;    return builder;&#xA;}">Copy</button></figure>
+<h3 id="step-3-clean-programcs">Step 3: Clean Program.cs</h3>
+<p>Now your <code>Program.cs</code> becomes beautifully simple:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">using</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">YourApp</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Extensions</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">var builder </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplication.CreateBuilder(args);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Configure all features with a single method call</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.ConfigureAllFeatures();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">var app </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> builder.Build();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Configure middleware pipeline</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.UseExceptionHandler();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.UseCors(CorsOptions.PolicyName);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.UseAuthentication();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.UseAuthorization();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.MapControllers();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.Run();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="using YourApp.Extensions;&#xA;&#xA;var builder = WebApplication.CreateBuilder(args);&#xA;&#xA;// Configure all features with a single method call&#xA;builder.ConfigureAllFeatures();&#xA;&#xA;var app = builder.Build();&#xA;&#xA;// Configure middleware pipeline&#xA;app.UseExceptionHandler();&#xA;app.UseCors(CorsOptions.PolicyName);&#xA;app.UseAuthentication();&#xA;app.UseAuthorization();&#xA;app.MapControllers();&#xA;&#xA;app.Run();">Copy</button></figure>
+<h2 id="benefits-of-this-approach">Benefits of This Approach</h2>
+<h3 id="1-separation-of-concerns">1. <strong>Separation of Concerns</strong></h3>
+<p>Each extension method handles a specific aspect of configuration, making the codebase more organized and maintainable.</p>
+<h3 id="2-improved-readability">2. <strong>Improved Readability</strong></h3>
+<p>Your <code>Program.cs</code> becomes a high-level overview of your application's architecture, making it easier for new team members to understand.</p>
+<h3 id="3-reusability">3. <strong>Reusability</strong></h3>
+<p>Extension methods can be reused across different projects or environments with minimal changes.</p>
+<h3 id="4-testability">4. <strong>Testability</strong></h3>
+<p>Individual configuration methods can be unit tested in isolation, improving your test coverage.</p>
+<h3 id="5-modularity">5. <strong>Modularity</strong></h3>
+<p>You can easily enable or disable features by commenting out a single line in <code>ConfigureAllFeatures()</code>.</p>
+<h3 id="6-environment-specific-configuration">6. <strong>Environment-Specific Configuration</strong></h3>
+<p>Each method can include environment-specific logic without cluttering the main entry point.</p>
+<h2 id="advanced-patterns">Advanced Patterns</h2>
+<h3 id="conditional-configuration">Conditional Configuration</h3>
+<p>You can make configuration conditional based on environment or feature flags:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder ConfigureAllFeatures(</span><span style="--0:#005CC5;--1:#79B8FF">this</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder builder)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> builder</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureApi()</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureAuthentication()</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureBusiness()</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureData()</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureConditionally(builder.Environment.IsDevelopment(),</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">b =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> b.ConfigureDevelopmentFeatures())</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureConditionally(builder.Configuration.GetValue</span><span style="--0:#BF3441;--1:#F97583">&lt;bool&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Features:EnableCaching&quot;</span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">b =</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> b.ConfigureCaching());</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder ConfigureConditionally(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">this</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder builder,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">bool</span><span style="--0:#24292E;--1:#E1E4E8"> condition,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Func</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">WebApplicationBuilder, WebApplicationBuilder</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> configure)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> condition </span><span style="--0:#BF3441;--1:#F97583">?</span><span style="--0:#24292E;--1:#E1E4E8"> configure(builder) </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> builder;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public static WebApplicationBuilder ConfigureAllFeatures(this WebApplicationBuilder builder)&#xA;{&#xA;    return builder&#xA;        .ConfigureApi()&#xA;        .ConfigureAuthentication()&#xA;        .ConfigureBusiness()&#xA;        .ConfigureData()&#xA;        .ConfigureConditionally(builder.Environment.IsDevelopment(),&#xA;            b =&gt; b.ConfigureDevelopmentFeatures())&#xA;        .ConfigureConditionally(builder.Configuration.GetValue&lt;bool&gt;(&quot;Features:EnableCaching&quot;),&#xA;            b =&gt; b.ConfigureCaching());&#xA;}&#xA;&#xA;private static WebApplicationBuilder ConfigureConditionally(&#xA;    this WebApplicationBuilder builder,&#xA;    bool condition,&#xA;    Func&lt;WebApplicationBuilder, WebApplicationBuilder&gt; configure)&#xA;{&#xA;    return condition ? configure(builder) : builder;&#xA;}">Copy</button></figure>
+<h3 id="configuration-validation">Configuration Validation</h3>
+<p>Add validation to ensure required configuration is present:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder ConfigureData(</span><span style="--0:#005CC5;--1:#79B8FF">this</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder builder)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">var connectionString </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> builder.Configuration.GetConnectionString(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;DefaultConnection&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8">.IsNullOrEmpty(connectionString))</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">throw</span><span style="--0:#24292E;--1:#E1E4E8"> new InvalidOperationException(</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Connection string 'DefaultConnection' not found. &quot;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">+</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Please check your appsettings.json configuration.&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Rest of configuration...</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> builder;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public static WebApplicationBuilder ConfigureData(this WebApplicationBuilder builder)&#xA;{&#xA;    var connectionString = builder.Configuration.GetConnectionString(&quot;DefaultConnection&quot;);&#xA;&#xA;    if (string.IsNullOrEmpty(connectionString))&#xA;    {&#xA;        throw new InvalidOperationException(&#xA;            &quot;Connection string 'DefaultConnection' not found. &quot; +&#xA;            &quot;Please check your appsettings.json configuration.&quot;);&#xA;    }&#xA;&#xA;    // Rest of configuration...&#xA;    return builder;&#xA;}">Copy</button></figure>
+<h3 id="feature-flags-integration">Feature Flags Integration</h3>
+<p>Integrate with feature management libraries:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder ConfigureFeatures(</span><span style="--0:#005CC5;--1:#79B8FF">this</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder builder)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Services.AddFeatureManagement();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Conditionally register services based on feature flags</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (builder.Configuration.GetValue</span><span style="--0:#BF3441;--1:#F97583">&lt;bool&gt;</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Features:EnableAdvancedLogging&quot;</span><span style="--0:#24292E;--1:#E1E4E8">))</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">builder.ConfigureAdvancedLogging();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> builder;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public static WebApplicationBuilder ConfigureFeatures(this WebApplicationBuilder builder)&#xA;{&#xA;    builder.Services.AddFeatureManagement();&#xA;&#xA;    // Conditionally register services based on feature flags&#xA;    if (builder.Configuration.GetValue&lt;bool&gt;(&quot;Features:EnableAdvancedLogging&quot;))&#xA;    {&#xA;        builder.ConfigureAdvancedLogging();&#xA;    }&#xA;&#xA;    return builder;&#xA;}">Copy</button></figure>
+<h2 id="best-practices">Best Practices</h2>
+<ol>
+<li><p><strong>Keep methods focused</strong>: Each extension method should handle one logical area of configuration.</p>
+</li>
+<li><p><strong>Use meaningful names</strong>: Method names should clearly indicate what they configure.</p>
+</li>
+<li><p><strong>Return the builder</strong>: Always return the <code>WebApplicationBuilder</code> to enable method chaining.</p>
+</li>
+<li><p><strong>Handle errors gracefully</strong>: Include proper error handling and validation.</p>
+</li>
+<li><p><strong>Document dependencies</strong>: Use XML comments to document any configuration dependencies.</p>
+</li>
+<li><p><strong>Consider order</strong>: Some configurations depend on others, so order matters in <code>ConfigureAllFeatures()</code>.</p>
+</li>
+<li><p><strong>Use the Options pattern</strong>: Leverage ASP.NET Core's configuration and options patterns for type-safe configuration.</p>
+</li>
+</ol>
+<h2 id="real-world-example-structure">Real-World Example Structure</h2>
+<p>Here's how you might organize a complex application:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">WebApplicationBuilderExtensions</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplicationBuilder </span><span style="--0:#6F42C1;--1:#B392F0">ConfigureAllFeatures</span><span style="--0:#24292E;--1:#E1E4E8">(this WebApplicationBuilder builder)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> builder</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureLogging()          </span><span style="--0:#616972;--1:#99A0A6">// Logging</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureSettings()         </span><span style="--0:#616972;--1:#99A0A6">// Load and validate configuration</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureData()             </span><span style="--0:#616972;--1:#99A0A6">// Database and data access</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureAuthentication()   </span><span style="--0:#616972;--1:#99A0A6">// Identity and JWT</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureAuthorization()    </span><span style="--0:#616972;--1:#99A0A6">// Policies and permissions</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureCorsPolicy()       </span><span style="--0:#616972;--1:#99A0A6">// Cross-origin requests</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureApi()              </span><span style="--0:#616972;--1:#99A0A6">// Controllers and Swagger</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureBusiness()         </span><span style="--0:#616972;--1:#99A0A6">// Business logic services</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureValidation()       </span><span style="--0:#616972;--1:#99A0A6">// Input validation</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureErrorHandling()    </span><span style="--0:#616972;--1:#99A0A6">// Exception handling</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureCaching()          </span><span style="--0:#616972;--1:#99A0A6">// Caching strategies</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureHealthChecks()     </span><span style="--0:#616972;--1:#99A0A6">// Health monitoring</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.ConfigureBackgroundServices(); </span><span style="--0:#616972;--1:#99A0A6">// Hosted services</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public static class WebApplicationBuilderExtensions&#xA;{&#xA;    public static WebApplicationBuilder ConfigureAllFeatures(this WebApplicationBuilder builder)&#xA;    {&#xA;        return builder&#xA;            .ConfigureLogging()          // Logging&#xA;            .ConfigureSettings()         // Load and validate configuration&#xA;            .ConfigureData()             // Database and data access&#xA;            .ConfigureAuthentication()   // Identity and JWT&#xA;            .ConfigureAuthorization()    // Policies and permissions&#xA;            .ConfigureCorsPolicy()       // Cross-origin requests&#xA;            .ConfigureApi()              // Controllers and Swagger&#xA;            .ConfigureBusiness()         // Business logic services&#xA;            .ConfigureValidation()       // Input validation&#xA;            .ConfigureErrorHandling()    // Exception handling&#xA;            .ConfigureCaching()          // Caching strategies&#xA;            .ConfigureHealthChecks()     // Health monitoring&#xA;            .ConfigureBackgroundServices(); // Hosted services&#xA;    }&#xA;}">Copy</button></figure>
+<h2 id="conclusion">Conclusion</h2>
+<p>Using WebApplicationBuilder extension methods is a simple yet powerful pattern that brings significant benefits to your ASP.NET Core applications. It promotes clean architecture, improves maintainability, and makes your applications more modular and testable.</p>
+<p>By organizing your configuration into logical, focused extension methods, you create a more professional and maintainable codebase that scales well as your application grows. Your future self (and your teammates) will thank you for the improved clarity and organization.</p>
+<p>Start refactoring your <code>Program.cs</code> today, and experience the benefits of this clean architectural pattern!</p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
+</body>
+</html>

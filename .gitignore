@@ -31,14 +31,8 @@ coverage/
 *.nupkg
 *.snupkg
 
-# Douze output and cache
+# Static site generator output and cache
 /_site/
 /publish/
 /draft-check/
 /blog/.douze/
-/blog/data/manifest.json
-/blog/data/search-index.json
-/blog/rss.xml
-/blog/og/
-/blog/posts/
-/blog/content/**/*.html

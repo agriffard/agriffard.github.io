@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orchard Harvest 2012 Theming — Antoine Griffard</title>
+  <meta name="description" content="Theming" />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/orchard-harvest-2012-theming/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
+  <meta property="og:title" content="Orchard Harvest 2012 Theming" />
+  <meta property="og:description" content="Theming" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/orchard-harvest-2012-theming/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
+  <meta property="og:site_name" content="Antoine Griffard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>Orchard Harvest 2012 Theming</h1>
+    <p class="post-meta">
+      <time datetime="2012-09-19">19/09/2012</time>
+       · agriffard
+    </p>
+    <div class="post-tags">
+      <a href="/tags/harvest/" class="tag">Harvest</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#successful-web-sites--design--content--performance">Successful web sites = Design + Content + Performance</a></li><li><a href="#thèmes-orchard">Thèmes Orchard</a></li><li><a href="#shape-tracing">Shape tracing</a></li><li><a href="#shapes">Shapes</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>Dimanche 9 Septembre, 10:00 am - 10:45 am</p>
+<p>Speaker : Sébastien Ros (<a href="https://twitter.com/sebastienros">@sebastienros</a>)</p>
+<p>Cette session avait pour objectif de présenter les bases de la création de thèmes pour <a href="http://orchardproject.fr/">Orchard</a>.</p>
+<h2 id="successful-web-sites--design--content--performance">Successful web sites = Design + Content + Performance</h2>
+<p>Le premier principe a avoir à l'esprit est qu'un site efficace repose sur 3 ingrédients :</p>
+<ul>
+<li>Un Design convivial et ergonomique.</li>
+<li>Des Contenus pertinents et bien structurés.</li>
+<li>Des Performances qui permettent de supporter la charge des visites.</li>
+</ul>
+<p>La philosophie de développement dans Orchard est d'essayer de respecter le plus possible ces prérogatives, notamment lorsqu'il s'agit de la gestion des thèmes et de l'interface utilisateur.</p>
+<p>Des captures d'écran de sites existants nous ont rappelé à quel point une interface graphique inadaptée (couleurs criardes, surcharge des contenus, gifs animés, …) peut desservir le contenu du site.</p>
+<p>Plusieurs sites se sont ainsi déjà lancés dans la création de thèmes Orchard, parmi lesquels :</p>
+<ul>
+<li><a href="http://tuning.bind.pt/Orchard-Themes.aspx">Bind Tuning</a> (qui a été un des premiers à proposer des thèmes personnalisés pour Orchard)</li>
+<li><a href="http://www.orchardprime.com/">Orchard Prime</a> (qui a réalisé le design du site <a href="http://harvest.orchardproject.net/">http://harvest.orchardproject.net/</a>)</li>
+</ul>
+<h2 id="thèmes-orchard">Thèmes Orchard</h2>
+<p>Parmi les avantages des thèmes développés pour Orchard, on peut voir qu'ils sont :</p>
+<ul>
+<li>Tailored (adaptés sur mesure aux contenus)</li>
+<li>Framework based (reposent sur une plateforme solide)</li>
+<li>Platform oriented (utilisent de nombreux outils et aides pour personnaliser au mieux le design)</li>
+</ul>
+<p>Pour rappel, un thème se compose des éléments suivants :</p>
+<ul>
+<li>Un fichier Manifest qui décrit ses informations globales.</li>
+<li>Des ressources graphiques (css, images, scripts)</li>
+<li>Un fichier placement.info qui spécifie le positionnement des shapes.</li>
+</ul>
+<p>Il peut également hériter d'un thème parent pour bénéficier des éléments de base, tout en permettant de le personnaliser.</p>
+<h2 id="shape-tracing">Shape tracing</h2>
+<p>Concernant les aides à la personnalisation, le module de ‘Shape Tracing' active une fenêtre en bas de pages similaire à l'outil de développement Web de votre navigateur et vous permet de sélectionner les éléments dans la hiérarchie des contenus, qu'il s'agisse de zones, de listes de contenus ou même de pièces ou de champs.</p>
+<p>Il est très utile pour comprendre le fonctionnement des Shapes et la façon dont sont reliés les modèles de données et leur templates d'affichages.</p>
+<h2 id="shapes">Shapes</h2>
+<p>La définition d'une shape est la suivante :</p>
+<blockquote>
+<p>A dynamic object which carries a hierarchy of data representing what will be rendered on the targeted medium.</p>
+</blockquote>
+<p>Une traduction simpliste pourrait être : Un objet dynamic (au sens C# du terme) qui transporte une hiérarchie de données représentant ce qui sera affiché sur le média cible.</p>
+<p>Durant le reste de la présentation, des exemples de code ont ensuite été mis en oeuvre afin d'expliquer le fonctionnement des Shapes dans les Views et les différentes façons de les afficher et de tirer parti des nombreuses classes et méthodes d'aide à l'affichage des shapes.</p>
+<p>Il y aurait beaucoup de choses à expliquer à propos des Shapes. ça fera peut-être l'objet d'un futur article.</p>
+<p>Les choix que vous faîtes en choisissant un thème graphique pour votre site sont très importants pour sa réussite.</p>
+<p>La création de thèmes dans un CMS doit être à la fois flexible et performante.</p>
+<p>Dans Orchard, ils vous permettent de réaliser des designs très avancés et de les personnaliser de manière simple et efficace.</p>
+<p>Si vous avez des questions sur les thèmes dans Orchard, n'hésitez pas à poster un commentaire.</p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
+</body>
+</html>

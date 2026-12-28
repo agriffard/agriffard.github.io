@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pangrams - When Every Letter Counts — Antoine Griffard</title>
+  <meta name="description" content="Explore the fascinating world of pangrams - sentences that contain every letter of the alphabet, from the classic &quot;quick brown fox&quot; to modern variations." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/pangrams/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
+  <meta property="og:title" content="Pangrams - When Every Letter Counts" />
+  <meta property="og:description" content="Explore the fascinating world of pangrams - sentences that contain every letter of the alphabet, from the classic &quot;quick brown fox&quot; to modern variations." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/pangrams/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
+  <meta property="og:site_name" content="Antoine Griffard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>Pangrams - When Every Letter Counts</h1>
+    <p class="post-meta">
+      <time datetime="2015-03-21">21/03/2015</time>
+       · agriffard
+    </p>
+    <div class="post-tags">
+      <a href="/tags/language/" class="tag">Language</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#the-classic-example">The Classic Example</a></li><li><a href="#what-makes-a-good-pangram">What Makes a Good Pangram?</a></li><li><a href="#perfect-pangrams">Perfect Pangrams</a></li><li><a href="#practical-pangrams">Practical Pangrams</a></li><li><a href="#modern-variations">Modern Variations</a></li><li><a href="#pangrams-in-other-languages">Pangrams in Other Languages</a><ul><li><a href="#french">French</a></li><li><a href="#german">German</a></li><li><a href="#spanish">Spanish</a></li></ul></li><li><a href="#uses-in-technology">Uses in Technology</a><ul><li><a href="#typography-and-design">Typography and Design</a></li><li><a href="#software-development">Software Development</a></li><li><a href="#education">Education</a></li></ul></li><li><a href="#creating-your-own-pangram">Creating Your Own Pangram</a></li><li><a href="#famous-pangram-applications">Famous Pangram Applications</a><ul><li><a href="#technology-companies">Technology Companies</a></li><li><a href="#publishing-industry">Publishing Industry</a></li></ul></li><li><a href="#beyond-english">Beyond English</a></li><li><a href="#the-future-of-pangrams">The Future of Pangrams</a></li><li><a href="#conclusion">Conclusion</a></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>A <strong>pangram</strong> is a sentence that contains every letter of the alphabet at least once. These linguistic puzzles serve both practical and artistic purposes, from testing fonts and keyboards to creating memorable phrases for education and entertainment.</p>
+<h2 id="the-classic-example">The Classic Example</h2>
+<p>The most famous English pangram is undoubtedly:</p>
+<blockquote>
+<p><strong>The quick brown fox jumps over the lazy dog.</strong></p>
+</blockquote>
+<p>This 35-letter sentence (excluding spaces) has been the gold standard for pangrams since the early 20th century. It's been used extensively in:</p>
+<ul>
+<li>Font testing and typography samples.</li>
+<li>Keyboard testing and typing practice.</li>
+<li>Telecommunications equipment testing.</li>
+<li>Computer programming examples.</li>
+</ul>
+<h2 id="what-makes-a-good-pangram">What Makes a Good Pangram?</h2>
+<p>The ideal pangram should be:</p>
+<ol>
+<li><strong>Short</strong> - Using as few letters as possible.</li>
+<li><strong>Meaningful</strong> - Making grammatical sense.</li>
+<li><strong>Memorable</strong> - Easy to remember and type.</li>
+<li><strong>Complete</strong> - Including every letter A-Z.</li>
+</ol>
+<p>The challenge lies in balancing these criteria, as shorter pangrams often sacrifice readability or meaning.</p>
+<h2 id="perfect-pangrams">Perfect Pangrams</h2>
+<p>A &quot;perfect pangram&quot; uses each letter exactly once (26 letters total). These are extremely rare and often require obscure words or proper nouns:</p>
+<ul>
+<li><strong>&quot;Mr. Jock, TV quiz PhD., bags few lynx.&quot;</strong> (26 letters)</li>
+<li><strong>&quot;Cwm fjord bank glyphs vext quiz.&quot;</strong> (26 letters)</li>
+</ul>
+<p>While technically perfect, these examples sacrifice readability for brevity.</p>
+<h2 id="practical-pangrams">Practical Pangrams</h2>
+<p>More practical pangrams prioritize readability while keeping length reasonable:</p>
+<ul>
+<li><strong>&quot;Pack my box with five dozen liquor jugs.&quot;</strong> (32 letters)</li>
+<li><strong>&quot;Waltz, bad nymph, for quick jigs vex.&quot;</strong> (28 letters)</li>
+<li><strong>&quot;Sphinx of black quartz, judge my vow.&quot;</strong> (29 letters)</li>
+</ul>
+<h2 id="modern-variations">Modern Variations</h2>
+<p>Contemporary pangrams often reflect modern life:</p>
+<ul>
+<li><strong>&quot;The five boxing wizards jump quickly.&quot;</strong> (31 letters)</li>
+<li><strong>&quot;How vexingly quick daft zebras jump!&quot;</strong> (30 letters)</li>
+<li><strong>&quot;Bright vixens jump; dozy fowl quack.&quot;</strong> (31 letters)</li>
+</ul>
+<h2 id="pangrams-in-other-languages">Pangrams in Other Languages</h2>
+<p>Different languages create unique challenges:</p>
+<h3 id="french">French</h3>
+<p><strong>&quot;Portez ce vieux whisky au juge blond qui fume.&quot;</strong>
+(Bring this old whiskey to the blonde judge who smokes.)</p>
+<h3 id="german">German</h3>
+<p><strong>&quot;Franz jagt im komplett verwahrlosten Taxi quer durch Bayern.&quot;</strong>
+(Franz chases through Bavaria in a completely neglected taxi.)</p>
+<h3 id="spanish">Spanish</h3>
+<p><strong>&quot;El pingüino Wenceslao hizo kilómetros bajo exhaustiva lluvia y frío, añoraba a su querido cachorro.&quot;</strong></p>
+<h2 id="uses-in-technology">Uses in Technology</h2>
+<p>Pangrams play crucial roles in:</p>
+<h3 id="typography-and-design">Typography and Design</h3>
+<ul>
+<li><strong>Font Testing</strong>: Displaying all characters in a typeface</li>
+<li><strong>Layout Testing</strong>: Checking letter spacing and kerning</li>
+<li><strong>Print Testing</strong>: Ensuring all letters print correctly</li>
+</ul>
+<h3 id="software-development">Software Development</h3>
+<ul>
+<li><strong>Lorem Ipsum Alternative</strong>: More engaging than placeholder text</li>
+<li><strong>Character Encoding</strong>: Testing Unicode and ASCII support</li>
+<li><strong>Input Validation</strong>: Ensuring all letters are accepted</li>
+</ul>
+<h3 id="education">Education</h3>
+<ul>
+<li><strong>Typing Practice</strong>: Teaching touch typing skills</li>
+<li><strong>Alphabet Learning</strong>: Helping children recognize all letters</li>
+<li><strong>Spelling Exercises</strong>: Comprehensive letter practice</li>
+</ul>
+<h2 id="creating-your-own-pangram">Creating Your Own Pangram</h2>
+<p>Tips for crafting pangrams:</p>
+<ol>
+<li><strong>Start with difficult letters</strong> (J, Q, X, Z).</li>
+<li><strong>Use common words</strong> when possible.</li>
+<li><strong>Think thematically</strong> (animals, professions, actions).</li>
+<li><strong>Test for completeness</strong> - verify all 26 letters are present.</li>
+<li><strong>Optimize for your purpose</strong> (brevity vs. readability).</li>
+</ol>
+<h2 id="famous-pangram-applications">Famous Pangram Applications</h2>
+<h3 id="technology-companies">Technology Companies</h3>
+<ul>
+<li><strong>Google</strong> uses pangrams in font samples.</li>
+<li><strong>Microsoft</strong> includes them in Windows font viewers.</li>
+<li><strong>Adobe</strong> features them in typography software.</li>
+</ul>
+<h3 id="publishing-industry">Publishing Industry</h3>
+<ul>
+<li><strong>Newspapers</strong> use pangrams for print quality testing.</li>
+<li><strong>Book publishers</strong> employ them for font selection.</li>
+<li><strong>Magazines</strong> use them in design layouts.</li>
+</ul>
+<h2 id="beyond-english">Beyond English</h2>
+<p>Pangrams exist in virtually every alphabetic language, each with unique characteristics based on:</p>
+<ul>
+<li>Alphabet size and complexity.</li>
+<li>Letter frequency patterns.</li>
+<li>Grammar rules and word formation.</li>
+<li>Cultural and linguistic preferences.</li>
+</ul>
+<h2 id="the-future-of-pangrams">The Future of Pangrams</h2>
+<p>As digital communication evolves, pangrams continue adapting:</p>
+<ul>
+<li><strong>Emoji pangrams</strong> for testing symbol support.</li>
+<li><strong>Multilingual pangrams</strong> for international applications.</li>
+<li><strong>Extended character sets</strong> including accents and special symbols.</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>From the humble &quot;quick brown fox&quot; to sophisticated modern variations, pangrams remain valuable tools in typography, education, and technology. They represent the perfect intersection of linguistic creativity and practical utility.</p>
+<p>Whether you're a designer testing fonts, a teacher helping students learn the alphabet, or simply someone who appreciates wordplay, pangrams offer a fascinating glimpse into the relationship between language and visual communication.</p>
+<p>The next time you see &quot;The quick brown fox jumps over the lazy dog,&quot; you'll know you're witnessing a carefully crafted linguistic tool that has served countless purposes across decades of technological advancement.</p>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
+</body>
+</html>

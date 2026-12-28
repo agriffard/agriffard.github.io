@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mastering Mermaid.js: The Complete Guide to Creating Stunning Diagrams with Code — Antoine Griffard</title>
+  <meta name="description" content="Master the art of creating beautiful diagrams with Mermaid.js! From flowcharts to sequence diagrams, learn how to visualize complex concepts using simple text-based syntax that integrates seamlessly into your documentation workflow." />
+  <link rel="canonical" href="https://antoinegriffard.com/posts/mermaid-js-comprehensive-guide/" />
+  <link rel="icon" type="image/svg+xml" href="https://antoinegriffard.com/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/highlight.css" />
+  <link rel="alternate" type="application/rss+xml" title="Antoine Griffard" href="/rss.xml" />
+  <meta property="og:title" content="Mastering Mermaid.js: The Complete Guide to Creating Stunning Diagrams with Code" />
+  <meta property="og:description" content="Master the art of creating beautiful diagrams with Mermaid.js! From flowcharts to sequence diagrams, learn how to visualize complex concepts using simple text-based syntax that integrates seamlessly into your documentation workflow." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://antoinegriffard.com/posts/mermaid-js-comprehensive-guide/" />
+  <meta property="og:image" content="https://antoinegriffard.com/assets/og_default_antoinegriffard.svg" />
+  <meta property="og:site_name" content="Antoine Griffard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+  <nav class="nav-container">
+    <a href="/" class="site-title">Antoine Griffard</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      
+      <li><a href="/">Articles</a></li>
+      
+      <li><a href="/archives/">Archives</a></li>
+      
+      <li><a href="/tags/">Tags</a></li>
+      
+      <li><a href="/categories/">Categories</a></li>
+      
+      <li><a href="/skills/">Skills</a></li>
+      
+      <li><a href="/projects/">Projects</a></li>
+      
+      <li><a href="/pages/about/">About</a></li>
+      
+      <li>
+        <a href="/search/" class="nav-icon" aria-label="Recherche" title="Recherche">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml" class="nav-icon" aria-label="RSS Feed" title="RSS Feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1"/></svg>
+        </a>
+      </li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="main-content"><article class="post">
+  <header class="post-header">
+    <h1>Mastering Mermaid.js: The Complete Guide to Creating Stunning Diagrams with Code</h1>
+    <p class="post-meta">
+      <time datetime="2025-09-06">06/09/2025</time>
+       · agriffard
+    </p>
+    <div class="post-tags">
+      <a href="/tags/ai/" class="tag">AI</a><a href="/tags/mermaid/" class="tag">Mermaid</a><a href="/tags/diagrams/" class="tag">Diagrams</a>
+    </div>
+  </header>
+  <div class="post-layout">
+    
+    <nav class="toc" aria-label="Table des matières">
+      <details open>
+        <summary>Table des matières</summary>
+        <ul><li><a href="#table-of-contents">Table of Contents</a></li><li><a href="#what-is-mermaidjs">What is Mermaid.js?</a><ul><li><a href="#why-choose-mermaidjs">Why Choose Mermaid.js?</a></li></ul></li><li><a href="#getting-started-with-mermaidjs">Getting Started with Mermaid.js</a><ul><li><a href="#basic-setup">Basic Setup</a></li><li><a href="#using-in-markdown">Using in Markdown</a></li></ul></li><li><a href="#online-tools-and-editors">Online Tools and Editors</a><ul><li><a href="#mermaid-live-editor">Mermaid Live Editor</a></li><li><a href="#alternative-online-tools">Alternative Online Tools</a></li><li><a href="#quick-testing-tools">Quick Testing Tools</a></li><li><a href="#developer-tools-and-extensions">Developer Tools and Extensions</a></li><li><a href="#browser-extensions">Browser Extensions</a></li></ul></li><li><a href="#comprehensive-diagram-types-guide">Comprehensive Diagram Types Guide</a><ul><li><a href="#1-flowcharts---the-foundation-of-process-visualization">1. Flowcharts - The Foundation of Process Visualization</a></li><li><a href="#2-sequence-diagrams---visualizing-interactions">2. Sequence Diagrams - Visualizing Interactions</a></li><li><a href="#3-class-diagrams---object-oriented-design">3. Class Diagrams - Object-Oriented Design</a></li><li><a href="#4-entity-relationship-diagrams-erd---database-design">4. Entity Relationship Diagrams (ERD) - Database Design</a></li><li><a href="#5-state-diagrams---process-and-system-states">5. State Diagrams - Process and System States</a></li><li><a href="#6-git-graphs---version-control-visualization">6. Git Graphs - Version Control Visualization</a></li><li><a href="#7-gantt-charts---project-management">7. Gantt Charts - Project Management</a></li><li><a href="#8-pie-charts---data-visualization">8. Pie Charts - Data Visualization</a></li><li><a href="#9-user-journey---ux-documentation">9. User Journey - UX Documentation</a></li></ul></li><li><a href="#advanced-mermaid-features">Advanced Mermaid Features</a><ul><li><a href="#custom-styling-and-themes">Custom Styling and Themes</a></li><li><a href="#interactive-features">Interactive Features</a></li><li><a href="#configuration-options">Configuration Options</a></li></ul></li><li><a href="#best-practices-for-effective-diagrams">Best Practices for Effective Diagrams</a><ul><li><a href="#1-keep-it-simple">1. Keep It Simple</a></li><li><a href="#2-use-meaningful-labels">2. Use Meaningful Labels</a></li><li><a href="#3-leverage-visual-hierarchy">3. Leverage Visual Hierarchy</a></li><li><a href="#4-document-your-diagrams">4. Document Your Diagrams</a></li><li><a href="#5-version-control-integration">5. Version Control Integration</a></li></ul></li></ul>
+      </details>
+    </nav>
+    
+    <div class="post-content prose"><p>In the world of software development and technical documentation, a picture is worth a thousand words—and a diagram is worth a thousand lines of code. Enter <strong>Mermaid.js</strong>, a revolutionary diagramming tool that allows you to create complex visualizations using simple, text-based syntax. Whether you're documenting software architecture, planning workflows, or explaining database relationships, Mermaid.js transforms your ideas into professional diagrams with minimal effort.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h2 id="what-is-mermaidjs">What is Mermaid.js?</h2>
+<p>Mermaid.js is a JavaScript-based diagramming and charting library that renders Markdown-inspired text definitions to create and modify diagrams dynamically. Think of it as &quot;diagrams as code&quot;—you write simple text, and Mermaid generates beautiful, interactive diagrams.</p>
+<h3 id="why-choose-mermaidjs">Why Choose Mermaid.js?</h3>
+<p><strong>🚀 Text-Based Simplicity</strong></p>
+<ul>
+<li>No need for complex drawing tools.</li>
+<li>Version control friendly (diff-able text).</li>
+<li>Easy to maintain and update.</li>
+</ul>
+<p><strong>📚 Integration Friendly</strong></p>
+<ul>
+<li>Works with GitHub, GitLab, and most documentation platforms.</li>
+<li>Supports Markdown files.</li>
+<li>Integrates with popular tools like Notion, Obsidian, and VS Code.</li>
+</ul>
+<p><strong>🎨 Professional Output</strong></p>
+<ul>
+<li>Clean, modern design.</li>
+<li>Customizable themes and styling.</li>
+<li>SVG output for crisp scaling.</li>
+</ul>
+<p><strong>⚡ Zero Dependencies</strong></p>
+<ul>
+<li>Runs entirely in the browser.</li>
+<li>No server-side rendering required.</li>
+<li>Lightweight and fast.</li>
+</ul>
+<h2 id="getting-started-with-mermaidjs">Getting Started with Mermaid.js</h2>
+<h3 id="basic-setup">Basic Setup</h3>
+<p>The simplest way to use Mermaid is through a CDN in your HTML:</p>
+<figure class="code code-code" data-language="html"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;!</span><span style="--0:#1E7734;--1:#85E89D">DOCTYPE</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">html</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">html</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">head</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">script</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">src</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js&quot;</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&lt;/</span><span style="--0:#1E7734;--1:#85E89D">script</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">head</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">body</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">div</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">class</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;mermaid&quot;</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">graph TD</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">A[Start] --&gt; B[Process]</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">B --&gt; C[End]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">div</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">script</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">mermaid.initialize({ startOnLoad: true });</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">script</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">body</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">html</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&lt;!DOCTYPE html&gt;&#xA;&lt;html&gt;&#xA;&lt;head&gt;&#xA;    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js&quot;&gt;&lt;/script&gt;&#xA;&lt;/head&gt;&#xA;&lt;body&gt;&#xA;    &lt;div class=&quot;mermaid&quot;&gt;&#xA;        graph TD&#xA;            A[Start] --&gt; B[Process]&#xA;            B --&gt; C[End]&#xA;    &lt;/div&gt;&#xA;&#xA;    &lt;script&gt;&#xA;        mermaid.initialize({ startOnLoad: true });&#xA;    &lt;/script&gt;&#xA;&lt;/body&gt;&#xA;&lt;/html&gt;">Copy</button></figure>
+<h3 id="using-in-markdown">Using in Markdown</h3>
+<p>Most platforms that support Mermaid use code blocks with the <code>mermaid</code> language identifier:</p>
+<figure class="code code-code" data-language="markdown"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">```mermaid</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">graph TD</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">A[Start] --&gt; B[Process]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">B --&gt; C[End]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">```</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="```mermaid&#xA;graph TD&#xA;    A[Start] --&gt; B[Process]&#xA;    B --&gt; C[End]&#xA;```">Copy</button></figure>
+<h2 id="online-tools-and-editors">Online Tools and Editors</h2>
+<h3 id="mermaid-live-editor">Mermaid Live Editor</h3>
+<p>The fastest way to get started with Mermaid.js is using the official online editor:</p>
+<p><strong>🌐 <a href="https://mermaid.live/">Mermaid Live Editor</a></strong> - The official online editor where you can:</p>
+<ul>
+<li>Create and edit diagrams in real-time.</li>
+<li>Export as SVG, PNG, or shareable links.</li>
+<li>Test syntax and see instant previews.</li>
+<li>Share diagrams with colleagues.</li>
+<li>No registration required.</li>
+</ul>
+<h3 id="alternative-online-tools">Alternative Online Tools</h3>
+<p><strong>🌐 <a href="https://app.diagrams.net/">Draw.io (now diagrams.net)</a></strong></p>
+<ul>
+<li>Supports importing Mermaid syntax.</li>
+<li>Rich diagram editor with Mermaid integration.</li>
+<li>Multiple export formats and cloud storage options.</li>
+</ul>
+<p><strong>🌐 <a href="https://kroki.io/">Kroki</a></strong></p>
+<ul>
+<li>Multi-format diagram service that supports Mermaid.</li>
+<li>REST API for automated diagram generation.</li>
+<li>Self-hostable for enterprise use.</li>
+</ul>
+<h3 id="quick-testing-tools">Quick Testing Tools</h3>
+<p><strong>Browser Console Testing:</strong>
+You can quickly test Mermaid syntax in any browser's developer console:</p>
+<figure class="code code-code" data-language="javascript"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Open browser console and run:</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">const</span><span style="--0:#24292E;--1:#E1E4E8"> m</span><span style="--0:#005CC5;--1:#79B8FF">ermaidCode</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">`</span></span>
+<span class="line"><span style="--0:#032F62;--1:#9ECBFF">graph TD</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">A[Test] --&gt; B[Success]</span></span>
+<span class="line"><span style="--0:#032F62;--1:#9ECBFF">`</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">console.</span><span style="--0:#6F42C1;--1:#B392F0">log</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Mermaid syntax is valid!&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Open browser console and run:&#xA;const mermaidCode = `&#xA;graph TD&#xA;    A[Test] --&gt; B[Success]&#xA;`;&#xA;console.log(&quot;Mermaid syntax is valid!&quot;);">Copy</button></figure>
+<p><strong>Online Validators:</strong></p>
+<ul>
+<li><strong><a href="https://mermaid.js.org/intro/n00b-syntaxReference.html">Mermaid.js Playground</a></strong> - Official syntax reference with examples</li>
+<li><strong><a href="https://github.com/mermaid-js/mermaid/discussions">JSON to Mermaid Converters</a></strong> - Community tools for data conversion</li>
+</ul>
+<h3 id="developer-tools-and-extensions">Developer Tools and Extensions</h3>
+<h4 id="visual-studio-code-extensions">Visual Studio Code Extensions</h4>
+<p><strong>Primary Extension:</strong></p>
+<ul>
+<li><strong><a href="https://marketplace.visualstudio.com/items?itemName=bpruitt-goddard.mermaid-markdown-syntax-highlighting">Mermaid Markdown Syntax Highlighting</a></strong> - Syntax highlighting for Mermaid code blocks in Markdown files</li>
+</ul>
+<p><strong>Additional VS Code Extensions:</strong></p>
+<ul>
+<li><strong><a href="https://marketplace.visualstudio.com/items?itemName=bierner.markdown-mermaid">Markdown Preview Mermaid Support</a></strong> - Preview Mermaid diagrams directly in VS Code's Markdown preview</li>
+<li><strong><a href="https://marketplace.visualstudio.com/items?itemName=vstirbu.vscode-mermaid-preview">Mermaid Preview</a></strong> - Dedicated Mermaid preview pane</li>
+<li><strong><a href="https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio">Draw.io Integration</a></strong> - While not Mermaid-specific, supports importing Mermaid diagrams</li>
+</ul>
+<h4 id="visual-studio-extensions">Visual Studio Extensions</h4>
+<p><strong>For Visual Studio (Windows):</strong></p>
+<ul>
+<li><strong><a href="https://marketplace.visualstudio.com/items?itemName=MadsKristensen.MarkdownEditor">Markdown Editor</a></strong> - Markdown editor with Mermaid diagram support</li>
+</ul>
+<h4 id="other-popular-editors">Other Popular Editors</h4>
+<p><strong>JetBrains IDEs (IntelliJ, WebStorm, PyCharm):</strong></p>
+<ul>
+<li><strong><a href="https://plugins.jetbrains.com/plugin/20146-mermaid">Mermaid Plugin</a></strong> - Native Mermaid support with live preview</li>
+</ul>
+<p><strong>Obsidian:</strong></p>
+<ul>
+<li>Native Mermaid support built-in for note-taking and knowledge management</li>
+</ul>
+<p><strong>Notion:</strong></p>
+<ul>
+<li>Native Mermaid code block support</li>
+</ul>
+<h3 id="browser-extensions">Browser Extensions</h3>
+<ul>
+<li><strong><a href="https://chrome.google.com/webstore/detail/mermaid-diagrams/phfcghedmopjadpojhmmaffjmfiakfil">Mermaid Diagrams</a></strong> (Chrome) - Render Mermaid diagrams on any webpage</li>
+</ul>
+<h2 id="comprehensive-diagram-types-guide">Comprehensive Diagram Types Guide</h2>
+<h3 id="1-flowcharts---the-foundation-of-process-visualization">1. Flowcharts - The Foundation of Process Visualization</h3>
+<p>Flowcharts are perfect for representing processes, decision trees, and algorithms.</p>
+<p><strong>Basic Syntax:</strong></p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">flowchart</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">TD</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">A</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">Start</span><span style="--0:#BF3441;--1:#F97583">]</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">B</span><span style="--0:#BF3441;--1:#F97583">{</span><span style="--0:#032F62;--1:#9ECBFF">Decision?</span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">B </span><span style="--0:#BF3441;--1:#F97583">--&gt;|</span><span style="--0:#032F62;--1:#9ECBFF">Yes</span><span style="--0:#BF3441;--1:#F97583">|</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">C</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">Action 1</span><span style="--0:#BF3441;--1:#F97583">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">B </span><span style="--0:#BF3441;--1:#F97583">--&gt;|</span><span style="--0:#032F62;--1:#9ECBFF">No</span><span style="--0:#BF3441;--1:#F97583">|</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">D</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">Action 2</span><span style="--0:#BF3441;--1:#F97583">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">C </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">E</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">End</span><span style="--0:#BF3441;--1:#F97583">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">D </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">E</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="flowchart TD&#xA;    A[Start] --&gt; B{Decision?}&#xA;    B --&gt;|Yes| C[Action 1]&#xA;    B --&gt;|No| D[Action 2]&#xA;    C --&gt; E[End]&#xA;    D --&gt; E">Copy</button></figure>
+<p><strong>Advanced Flowchart Example:</strong></p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">flowchart</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">LR</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">subgraph </span><span style="--0:#24292E;--1:#E1E4E8">&quot;</span><span style="--0:#AE4B07;--1:#FFAB70">User Authentication</span><span style="--0:#24292E;--1:#E1E4E8">&quot;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#AE4B07;--1:#FFAB70">A</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">User Login</span><span style="--0:#BF3441;--1:#F97583">]</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">B</span><span style="--0:#BF3441;--1:#F97583">{</span><span style="--0:#032F62;--1:#9ECBFF">Valid Credentials?</span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#AE4B07;--1:#FFAB70">B </span><span style="--0:#BF3441;--1:#F97583">--&gt;|</span><span style="--0:#032F62;--1:#9ECBFF">Yes</span><span style="--0:#BF3441;--1:#F97583">|</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">C</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">Generate JWT</span><span style="--0:#BF3441;--1:#F97583">]</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#AE4B07;--1:#FFAB70">B </span><span style="--0:#BF3441;--1:#F97583">--&gt;|</span><span style="--0:#032F62;--1:#9ECBFF">No</span><span style="--0:#BF3441;--1:#F97583">|</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">D</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">Show Error</span><span style="--0:#BF3441;--1:#F97583">]</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#AE4B07;--1:#FFAB70">C </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">E</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">Redirect to Dashboard</span><span style="--0:#BF3441;--1:#F97583">]</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#AE4B07;--1:#FFAB70">D </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">A</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">end</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">subgraph </span><span style="--0:#24292E;--1:#E1E4E8">&quot;</span><span style="--0:#AE4B07;--1:#FFAB70">Dashboard</span><span style="--0:#24292E;--1:#E1E4E8">&quot;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#AE4B07;--1:#FFAB70">E </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">F</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">Load User Data</span><span style="--0:#BF3441;--1:#F97583">]</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#AE4B07;--1:#FFAB70">F </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">G</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">Display Dashboard</span><span style="--0:#BF3441;--1:#F97583">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">end</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">style A fill</span><span style="--0:#24292E;--1:#E1E4E8">:#</span><span style="--0:#AE4B07;--1:#FFAB70">e1f5fe</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">style E fill</span><span style="--0:#24292E;--1:#E1E4E8">:#</span><span style="--0:#AE4B07;--1:#FFAB70">c8e6c9</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">style D fill</span><span style="--0:#24292E;--1:#E1E4E8">:#</span><span style="--0:#AE4B07;--1:#FFAB70">ffcdd2</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="flowchart LR&#xA;    subgraph &quot;User Authentication&quot;&#xA;        A[User Login] --&gt; B{Valid Credentials?}&#xA;        B --&gt;|Yes| C[Generate JWT]&#xA;        B --&gt;|No| D[Show Error]&#xA;        C --&gt; E[Redirect to Dashboard]&#xA;        D --&gt; A&#xA;    end&#xA;&#xA;    subgraph &quot;Dashboard&quot;&#xA;        E --&gt; F[Load User Data]&#xA;        F --&gt; G[Display Dashboard]&#xA;    end&#xA;&#xA;    style A fill:#e1f5fe&#xA;    style E fill:#c8e6c9&#xA;    style D fill:#ffcdd2">Copy</button></figure>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li><strong>Direction Control</strong>: <code>TD</code> (top-down), <code>LR</code> (left-right), <code>BT</code> (bottom-top), <code>RL</code> (right-left)</li>
+<li><strong>Node Shapes</strong>: Rectangles <code>[]</code>, Circles <code>()</code>, Diamonds <code>{}</code>, and more</li>
+<li><strong>Subgraphs</strong>: Group related elements</li>
+<li><strong>Styling</strong>: Custom colors and themes</li>
+</ul>
+<h3 id="2-sequence-diagrams---visualizing-interactions">2. Sequence Diagrams - Visualizing Interactions</h3>
+<p>Perfect for API documentation, system interactions, and communication flows.</p>
+<p><strong>Basic Example:</strong></p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">sequenceDiagram</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">participant</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">U</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">as</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">User</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">participant</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">A</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">as</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">API</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">participant</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">D</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">as</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Database</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">U</span><span style="--0:#BF3441;--1:#F97583">-&gt;&gt;</span><span style="--0:#AE4B07;--1:#FFAB70">A</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">POST /login</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">A</span><span style="--0:#BF3441;--1:#F97583">-&gt;&gt;</span><span style="--0:#AE4B07;--1:#FFAB70">D</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Validate credentials</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">D</span><span style="--0:#BF3441;--1:#F97583">--&gt;&gt;</span><span style="--0:#AE4B07;--1:#FFAB70">A</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">User data</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">A</span><span style="--0:#BF3441;--1:#F97583">--&gt;&gt;</span><span style="--0:#AE4B07;--1:#FFAB70">U</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">JWT token</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">Note</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">over</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">U</span><span style="--0:#BF3441;--1:#F97583">,</span><span style="--0:#AE4B07;--1:#FFAB70">A</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Authentication complete</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="sequenceDiagram&#xA;    participant U as User&#xA;    participant A as API&#xA;    participant D as Database&#xA;&#xA;    U-&gt;&gt;A: POST /login&#xA;    A-&gt;&gt;D: Validate credentials&#xA;    D--&gt;&gt;A: User data&#xA;    A--&gt;&gt;U: JWT token&#xA;&#xA;    Note over U,A: Authentication complete">Copy</button></figure>
+<p><strong>Advanced Features:</strong></p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">sequenceDiagram</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">participant</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Client</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">participant</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Auth</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">as</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Auth Service</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">participant</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">API</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">as</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">User API</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">participant</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">DB</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">as</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Database</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">Client</span><span style="--0:#BF3441;--1:#F97583">-&gt;&gt;+</span><span style="--0:#AE4B07;--1:#FFAB70">Auth</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Login Request</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">Auth</span><span style="--0:#BF3441;--1:#F97583">-&gt;&gt;+</span><span style="--0:#AE4B07;--1:#FFAB70">DB</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Validate User</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">DB</span><span style="--0:#BF3441;--1:#F97583">--&gt;&gt;-</span><span style="--0:#AE4B07;--1:#FFAB70">Auth</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">User Valid</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">Auth</span><span style="--0:#BF3441;--1:#F97583">--&gt;&gt;-</span><span style="--0:#AE4B07;--1:#FFAB70">Client</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">JWT Token</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">loop</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Every API Call</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#AE4B07;--1:#FFAB70">Client</span><span style="--0:#BF3441;--1:#F97583">-&gt;&gt;+</span><span style="--0:#AE4B07;--1:#FFAB70">API</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">API Request + JWT</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#AE4B07;--1:#FFAB70">API</span><span style="--0:#BF3441;--1:#F97583">-&gt;&gt;</span><span style="--0:#AE4B07;--1:#FFAB70">API</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Validate JWT</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">alt</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Valid Token</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#AE4B07;--1:#FFAB70">API</span><span style="--0:#BF3441;--1:#F97583">-&gt;&gt;+</span><span style="--0:#AE4B07;--1:#FFAB70">DB</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Fetch Data</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#AE4B07;--1:#FFAB70">DB</span><span style="--0:#BF3441;--1:#F97583">--&gt;&gt;-</span><span style="--0:#AE4B07;--1:#FFAB70">API</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Return Data</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#AE4B07;--1:#FFAB70">API</span><span style="--0:#BF3441;--1:#F97583">--&gt;&gt;</span><span style="--0:#AE4B07;--1:#FFAB70">Client</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Success Response</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">else</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Invalid Token</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#AE4B07;--1:#FFAB70">API</span><span style="--0:#BF3441;--1:#F97583">--&gt;&gt;</span><span style="--0:#AE4B07;--1:#FFAB70">Client</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">401 Unauthorized</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">end</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">end</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="sequenceDiagram&#xA;    participant Client&#xA;    participant Auth as Auth Service&#xA;    participant API as User API&#xA;    participant DB as Database&#xA;&#xA;    Client-&gt;&gt;+Auth: Login Request&#xA;    Auth-&gt;&gt;+DB: Validate User&#xA;    DB--&gt;&gt;-Auth: User Valid&#xA;    Auth--&gt;&gt;-Client: JWT Token&#xA;&#xA;    loop Every API Call&#xA;        Client-&gt;&gt;+API: API Request + JWT&#xA;        API-&gt;&gt;API: Validate JWT&#xA;        alt Valid Token&#xA;            API-&gt;&gt;+DB: Fetch Data&#xA;            DB--&gt;&gt;-API: Return Data&#xA;            API--&gt;&gt;Client: Success Response&#xA;        else Invalid Token&#xA;            API--&gt;&gt;Client: 401 Unauthorized&#xA;        end&#xA;    end">Copy</button></figure>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li><strong>Activations</strong>: Show when objects are active with <code>+</code> and <code>-</code></li>
+<li><strong>Loops</strong>: Represent repetitive actions</li>
+<li><strong>Alt/Else</strong>: Handle conditional logic</li>
+<li><strong>Notes</strong>: Add explanatory comments</li>
+</ul>
+<h3 id="3-class-diagrams---object-oriented-design">3. Class Diagrams - Object-Oriented Design</h3>
+<p>Essential for software architecture and database design documentation.</p>
+<p><strong>Basic Example:</strong></p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">classDiagram</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">User</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+String</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">username</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+String</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">email</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">-String</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">password</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#6F42C1;--1:#B392F0">login</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#6F42C1;--1:#B392F0">logout</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#6F42C1;--1:#B392F0">resetPassword</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Order</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">orderId</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+Date</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">orderDate</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+float</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">totalAmount</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#6F42C1;--1:#B392F0">createOrder</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#6F42C1;--1:#B392F0">updateStatus</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">User &quot;1&quot; --&gt; &quot;0..*&quot; </span><span style="--0:#6F42C1;--1:#B392F0">Order</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">places</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="classDiagram&#xA;    class User {&#xA;        +String username&#xA;        +String email&#xA;        -String password&#xA;        +login()&#xA;        +logout()&#xA;        +resetPassword()&#xA;    }&#xA;&#xA;    class Order {&#xA;        +int orderId&#xA;        +Date orderDate&#xA;        +float totalAmount&#xA;        +createOrder()&#xA;        +updateStatus()&#xA;    }&#xA;&#xA;    User &quot;1&quot; --&gt; &quot;0..*&quot; Order : places">Copy</button></figure>
+<p><strong>Advanced Class Diagram:</strong></p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">classDiagram</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Animal</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">&lt;&lt;</span><span style="--0:#1E7734;--1:#85E89D">abstract</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">#String</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">name</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">#int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">age</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#6F42C1;--1:#B392F0">getName</span><span style="--0:#24292E;--1:#E1E4E8">() </span><span style="--0:#BF3441;--1:#F97583">String</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#6F42C1;--1:#B392F0">getAge</span><span style="--0:#24292E;--1:#E1E4E8">() </span><span style="--0:#BF3441;--1:#F97583">int</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#6F42C1;--1:#B392F0">makeSound</span><span style="--0:#24292E;--1:#E1E4E8">()</span><span style="--0:#BF3441;--1:#F97583">*</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">void</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Dog</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+String</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">breed</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#6F42C1;--1:#B392F0">makeSound</span><span style="--0:#24292E;--1:#E1E4E8">() </span><span style="--0:#BF3441;--1:#F97583">void</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#6F42C1;--1:#B392F0">fetch</span><span style="--0:#24292E;--1:#E1E4E8">() </span><span style="--0:#BF3441;--1:#F97583">void</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Cat</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+boolean</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">isIndoor</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#6F42C1;--1:#B392F0">makeSound</span><span style="--0:#24292E;--1:#E1E4E8">() </span><span style="--0:#BF3441;--1:#F97583">void</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#6F42C1;--1:#B392F0">climb</span><span style="--0:#24292E;--1:#E1E4E8">() </span><span style="--0:#BF3441;--1:#F97583">void</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Owner</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+String</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">name</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+String</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">address</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#6F42C1;--1:#B392F0">adoptPet</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">Animal</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">pet</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">Animal</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">&lt;|--</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Dog</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">Animal</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">&lt;|--</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Cat</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">Owner</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">&quot;1&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">&quot;1..*&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Animal</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">owns</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">style Animal fill:#f9f,stroke:#333,stroke-width:2px</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">style Dog fill:#bbf,stroke:#333,stroke-width:2px</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">style Cat fill:#fbf,stroke:#333,stroke-width:2px</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="classDiagram&#xA;    class Animal {&#xA;        &lt;&lt;abstract&gt;&gt;&#xA;        #String name&#xA;        #int age&#xA;        +getName() String&#xA;        +getAge() int&#xA;        +makeSound()* void&#xA;    }&#xA;&#xA;    class Dog {&#xA;        +String breed&#xA;        +makeSound() void&#xA;        +fetch() void&#xA;    }&#xA;&#xA;    class Cat {&#xA;        +boolean isIndoor&#xA;        +makeSound() void&#xA;        +climb() void&#xA;    }&#xA;&#xA;    class Owner {&#xA;        +String name&#xA;        +String address&#xA;        +adoptPet(Animal pet)&#xA;    }&#xA;&#xA;    Animal &lt;|-- Dog&#xA;    Animal &lt;|-- Cat&#xA;    Owner &quot;1&quot; --&gt; &quot;1..*&quot; Animal : owns&#xA;&#xA;    style Animal fill:#f9f,stroke:#333,stroke-width:2px&#xA;    style Dog fill:#bbf,stroke:#333,stroke-width:2px&#xA;    style Cat fill:#fbf,stroke:#333,stroke-width:2px">Copy</button></figure>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li><strong>Visibility</strong>: <code>+</code> public, <code>-</code> private, <code>#</code> protected</li>
+<li><strong>Relationships</strong>: Inheritance <code>&lt;|--</code>, Composition <code>*--</code>, Association <code>--&gt;</code></li>
+<li><strong>Stereotypes</strong>: <code>&lt;&lt;interface&gt;&gt;</code>, <code>&lt;&lt;abstract&gt;&gt;</code></li>
+<li><strong>Multiplicity</strong>: Define cardinality relationships</li>
+</ul>
+<h3 id="4-entity-relationship-diagrams-erd---database-design">4. Entity Relationship Diagrams (ERD) - Database Design</h3>
+<p>Perfect for database schema documentation and data modeling.</p>
+<p><strong>E-commerce Database Example:</strong></p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">erDiagram</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">CUSTOMER</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">||--o{</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">ORDER</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">places</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">CUSTOMER</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">customer_id</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">PK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">first_name</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">last_name</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">email</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">UK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">phone</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">date</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">created_at</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">ORDER</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">||--|{</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">ORDER_ITEM</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">contains</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">ORDER</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">order_id</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">PK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">customer_id</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">FK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">date</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">order_date</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">decimal</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">total_amount</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">status</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">PRODUCT</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">||--o{</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">ORDER_ITEM</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;ordered in&quot;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">PRODUCT</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">product_id</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">PK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">name</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">description</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">decimal</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">price</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">stock_quantity</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">category_id</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">FK</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">CATEGORY</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">||--o{</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">PRODUCT</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">categorizes</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">CATEGORY</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">category_id</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">PK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">name</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">description</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">ORDER_ITEM</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">order_id</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">PK, FK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">product_id</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">PK, FK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">quantity</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">decimal</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">unit_price</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="erDiagram&#xA;    CUSTOMER ||--o{ ORDER : places&#xA;    CUSTOMER {&#xA;        int customer_id PK&#xA;        string first_name&#xA;        string last_name&#xA;        string email UK&#xA;        string phone&#xA;        date created_at&#xA;    }&#xA;&#xA;    ORDER ||--|{ ORDER_ITEM : contains&#xA;    ORDER {&#xA;        int order_id PK&#xA;        int customer_id FK&#xA;        date order_date&#xA;        decimal total_amount&#xA;        string status&#xA;    }&#xA;&#xA;    PRODUCT ||--o{ ORDER_ITEM : &quot;ordered in&quot;&#xA;    PRODUCT {&#xA;        int product_id PK&#xA;        string name&#xA;        string description&#xA;        decimal price&#xA;        int stock_quantity&#xA;        int category_id FK&#xA;    }&#xA;&#xA;    CATEGORY ||--o{ PRODUCT : categorizes&#xA;    CATEGORY {&#xA;        int category_id PK&#xA;        string name&#xA;        string description&#xA;    }&#xA;&#xA;    ORDER_ITEM {&#xA;        int order_id PK, FK&#xA;        int product_id PK, FK&#xA;        int quantity&#xA;        decimal unit_price&#xA;    }">Copy</button></figure>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li><strong>Cardinality</strong>: <code>||--||</code> one-to-one, <code>||--o{</code> one-to-many</li>
+<li><strong>Attributes</strong>: Define data types and constraints</li>
+<li><strong>Keys</strong>: <code>PK</code> primary key, <code>FK</code> foreign key, <code>UK</code> unique key</li>
+</ul>
+<h3 id="5-state-diagrams---process-and-system-states">5. State Diagrams - Process and System States</h3>
+<p>Ideal for documenting application states, user workflows, and system behavior.</p>
+<p><strong>User Authentication State Machine:</strong></p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">stateDiagram-v2</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">[*]</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">LoggedOut</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">LoggedOut</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Authenticating</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">login()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">Authenticating</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">LoggedIn</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">success</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">Authenticating</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">LoggedOut</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">failure</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">LoggedIn</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">ChangingPassword</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">changePassword()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">ChangingPassword</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">LoggedIn</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">success</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">ChangingPassword</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">LoggedIn</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">cancel</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">LoggedIn</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">LoggedOut</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">logout()</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">state</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">LoggedIn</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">[*]</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Idle</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#AE4B07;--1:#FFAB70">Idle</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Loading</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">action</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#AE4B07;--1:#FFAB70">Loading</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Idle</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">complete</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#AE4B07;--1:#FFAB70">Loading</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Error</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">error</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#AE4B07;--1:#FFAB70">Error</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Idle</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">retry</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="stateDiagram-v2&#xA;    [*] --&gt; LoggedOut&#xA;&#xA;    LoggedOut --&gt; Authenticating : login()&#xA;    Authenticating --&gt; LoggedIn : success&#xA;    Authenticating --&gt; LoggedOut : failure&#xA;&#xA;    LoggedIn --&gt; ChangingPassword : changePassword()&#xA;    ChangingPassword --&gt; LoggedIn : success&#xA;    ChangingPassword --&gt; LoggedIn : cancel&#xA;&#xA;    LoggedIn --&gt; LoggedOut : logout()&#xA;&#xA;    state LoggedIn {&#xA;        [*] --&gt; Idle&#xA;        Idle --&gt; Loading : action&#xA;        Loading --&gt; Idle : complete&#xA;        Loading --&gt; Error : error&#xA;        Error --&gt; Idle : retry&#xA;    }">Copy</button></figure>
+<h3 id="6-git-graphs---version-control-visualization">6. Git Graphs - Version Control Visualization</h3>
+<p>Perfect for documenting branching strategies and release workflows.</p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">gitgraph</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">commit id: &quot;Initial commit&quot;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">commit id: &quot;Add user authentication&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">branch feature/user-profile</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">checkout feature/user-profile</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">commit id: &quot;Create user model&quot;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">commit id: &quot;Add profile endpoints&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">checkout main</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">commit id: &quot;Fix security issue&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">checkout feature/user-profile</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">merge main</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">commit id: &quot;Update profile UI&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">checkout main</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">merge feature/user-profile</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">commit id: &quot;Release v1.0&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">branch hotfix/critical-bug</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">checkout hotfix/critical-bug</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">commit id: &quot;Fix critical bug&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">checkout main</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">merge hotfix/critical-bug</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">commit id: &quot;Release v1.0.1&quot;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="gitgraph&#xA;    commit id: &quot;Initial commit&quot;&#xA;    commit id: &quot;Add user authentication&quot;&#xA;&#xA;    branch feature/user-profile&#xA;    checkout feature/user-profile&#xA;    commit id: &quot;Create user model&quot;&#xA;    commit id: &quot;Add profile endpoints&quot;&#xA;&#xA;    checkout main&#xA;    commit id: &quot;Fix security issue&quot;&#xA;&#xA;    checkout feature/user-profile&#xA;    merge main&#xA;    commit id: &quot;Update profile UI&quot;&#xA;&#xA;    checkout main&#xA;    merge feature/user-profile&#xA;    commit id: &quot;Release v1.0&quot;&#xA;&#xA;    branch hotfix/critical-bug&#xA;    checkout hotfix/critical-bug&#xA;    commit id: &quot;Fix critical bug&quot;&#xA;&#xA;    checkout main&#xA;    merge hotfix/critical-bug&#xA;    commit id: &quot;Release v1.0.1&quot;">Copy</button></figure>
+<h3 id="7-gantt-charts---project-management">7. Gantt Charts - Project Management</h3>
+<p>Excellent for project timelines and milestone tracking.</p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">gantt</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">title</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Web Application Development</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">dateFormat</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">YYYY-MM-DD</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">section</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Planning</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">Requirements Analysis    </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#6F42C1;--1:#B392F0">done</span><span style="--0:#24292E;--1:#E1E4E8">, req, 2024-01-01, 2024-01-15</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">System Design          </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#6F42C1;--1:#B392F0">done</span><span style="--0:#24292E;--1:#E1E4E8">, design, </span><span style="--0:#6F42C1;--1:#B392F0">after</span><span style="--0:#24292E;--1:#E1E4E8"> req, 15d</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">section</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Development</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">Backend API            </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#6F42C1;--1:#B392F0">active</span><span style="--0:#24292E;--1:#E1E4E8">, backend, 2024-02-01, 45d</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">Frontend Development   </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">frontend, </span><span style="--0:#6F42C1;--1:#B392F0">after</span><span style="--0:#24292E;--1:#E1E4E8"> backend, 30d</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">Database Setup         </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">db, 2024-02-01, 20d</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">section</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Testing</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">Unit Testing          </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">testing, </span><span style="--0:#6F42C1;--1:#B392F0">after</span><span style="--0:#24292E;--1:#E1E4E8"> frontend, 15d</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">Integration Testing   </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">integration, </span><span style="--0:#6F42C1;--1:#B392F0">after</span><span style="--0:#24292E;--1:#E1E4E8"> testing, 10d</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">User Acceptance       </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">uat, </span><span style="--0:#6F42C1;--1:#B392F0">after</span><span style="--0:#24292E;--1:#E1E4E8"> integration, 10d</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">section</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Deployment</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">Production Setup      </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">prod, </span><span style="--0:#6F42C1;--1:#B392F0">after</span><span style="--0:#24292E;--1:#E1E4E8"> uat, 5d</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">Go Live              </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">milestone, </span><span style="--0:#6F42C1;--1:#B392F0">after</span><span style="--0:#24292E;--1:#E1E4E8"> prod, 1d</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="gantt&#xA;    title Web Application Development&#xA;    dateFormat YYYY-MM-DD&#xA;    section Planning&#xA;    Requirements Analysis    :done, req, 2024-01-01, 2024-01-15&#xA;    System Design          :done, design, after req, 15d&#xA;&#xA;    section Development&#xA;    Backend API            :active, backend, 2024-02-01, 45d&#xA;    Frontend Development   :frontend, after backend, 30d&#xA;    Database Setup         :db, 2024-02-01, 20d&#xA;&#xA;    section Testing&#xA;    Unit Testing          :testing, after frontend, 15d&#xA;    Integration Testing   :integration, after testing, 10d&#xA;    User Acceptance       :uat, after integration, 10d&#xA;&#xA;    section Deployment&#xA;    Production Setup      :prod, after uat, 5d&#xA;    Go Live              :milestone, after prod, 1d">Copy</button></figure>
+<h3 id="8-pie-charts---data-visualization">8. Pie Charts - Data Visualization</h3>
+<p>Simple and effective for showing proportions and percentages.</p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">pie</span><span style="--0:#24292E;--1:#E1E4E8"> title Technology Stack Usage</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">&quot;JavaScript&quot; </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> 35</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Python&quot; </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> 25</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Java&quot; </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> 20</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">&quot;C#&quot; </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> 12</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Others&quot; </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> 8</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="pie title Technology Stack Usage&#xA;    &quot;JavaScript&quot; : 35&#xA;    &quot;Python&quot; : 25&#xA;    &quot;Java&quot; : 20&#xA;    &quot;C#&quot; : 12&#xA;    &quot;Others&quot; : 8">Copy</button></figure>
+<h3 id="9-user-journey---ux-documentation">9. User Journey - UX Documentation</h3>
+<p>Perfect for documenting user experience flows and touchpoints.</p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">journey</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">title</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">User Shopping Experience</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">section</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Discovery</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#032F62;--1:#9ECBFF">Search for product    </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">5</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Customer</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#032F62;--1:#9ECBFF">View product details  </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Customer</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#032F62;--1:#9ECBFF">Compare prices       </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Customer</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">section</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Purchase</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#032F62;--1:#9ECBFF">Add to cart          </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">5</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Customer</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#032F62;--1:#9ECBFF">Review cart          </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Customer</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#032F62;--1:#9ECBFF">Checkout             </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Customer</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#032F62;--1:#9ECBFF">Payment              </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Customer</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">section</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Post-Purchase</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#032F62;--1:#9ECBFF">Order confirmation   </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">5</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Customer</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#032F62;--1:#9ECBFF">Track shipment       </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Customer</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#032F62;--1:#9ECBFF">Receive product      </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">5</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Customer</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#032F62;--1:#9ECBFF">Leave review         </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">Customer</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="journey&#xA;    title User Shopping Experience&#xA;    section Discovery&#xA;      Search for product    : 5: Customer&#xA;      View product details  : 4: Customer&#xA;      Compare prices       : 3: Customer&#xA;    section Purchase&#xA;      Add to cart          : 5: Customer&#xA;      Review cart          : 4: Customer&#xA;      Checkout             : 2: Customer&#xA;      Payment              : 1: Customer&#xA;    section Post-Purchase&#xA;      Order confirmation   : 5: Customer&#xA;      Track shipment       : 4: Customer&#xA;      Receive product      : 5: Customer&#xA;      Leave review         : 3: Customer">Copy</button></figure>
+<h2 id="advanced-mermaid-features">Advanced Mermaid Features</h2>
+<h3 id="custom-styling-and-themes">Custom Styling and Themes</h3>
+<p><strong>Built-in Themes:</strong></p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">%%{init: {'theme':'dark'}}%%</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">flowchart</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">LR</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">A</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">Dark Theme</span><span style="--0:#BF3441;--1:#F97583">]</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">B</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">Looks Great!</span><span style="--0:#BF3441;--1:#F97583">]</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="%%{init: {'theme':'dark'}}%%&#xA;flowchart LR&#xA;    A[Dark Theme] --&gt; B[Looks Great!]">Copy</button></figure>
+<p><strong>Custom Styling:</strong></p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">flowchart</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">TD</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">A</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">Custom Styled</span><span style="--0:#BF3441;--1:#F97583">]</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">B</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">Node</span><span style="--0:#BF3441;--1:#F97583">]</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">style A fill</span><span style="--0:#24292E;--1:#E1E4E8">:#</span><span style="--0:#AE4B07;--1:#FFAB70">ff9999</span><span style="--0:#24292E;--1:#E1E4E8">,</span><span style="--0:#AE4B07;--1:#FFAB70">stroke</span><span style="--0:#24292E;--1:#E1E4E8">:#</span><span style="--0:#AE4B07;--1:#FFAB70">333</span><span style="--0:#24292E;--1:#E1E4E8">,</span><span style="--0:#AE4B07;--1:#FFAB70">stroke-width</span><span style="--0:#24292E;--1:#E1E4E8">:</span><span style="--0:#AE4B07;--1:#FFAB70">4px</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">style B fill</span><span style="--0:#24292E;--1:#E1E4E8">:#</span><span style="--0:#AE4B07;--1:#FFAB70">99ccff</span><span style="--0:#24292E;--1:#E1E4E8">,</span><span style="--0:#AE4B07;--1:#FFAB70">stroke</span><span style="--0:#24292E;--1:#E1E4E8">:#</span><span style="--0:#AE4B07;--1:#FFAB70">333</span><span style="--0:#24292E;--1:#E1E4E8">,</span><span style="--0:#AE4B07;--1:#FFAB70">stroke-width</span><span style="--0:#24292E;--1:#E1E4E8">:</span><span style="--0:#AE4B07;--1:#FFAB70">2px</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">classDef</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">important</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">fill:#ffcc99,stroke:#ff6666,stroke-width:3px</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">A</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">important</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="flowchart TD&#xA;    A[Custom Styled] --&gt; B[Node]&#xA;&#xA;    style A fill:#ff9999,stroke:#333,stroke-width:4px&#xA;    style B fill:#99ccff,stroke:#333,stroke-width:2px&#xA;&#xA;    classDef important fill:#ffcc99,stroke:#ff6666,stroke-width:3px&#xA;    class A important">Copy</button></figure>
+<h3 id="interactive-features">Interactive Features</h3>
+<p><strong>Clickable Links:</strong></p>
+<figure class="code code-code" data-language="mermaid"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">flowchart</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">LR</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#AE4B07;--1:#FFAB70">A</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">Documentation</span><span style="--0:#BF3441;--1:#F97583">]</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">--&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">B</span><span style="--0:#BF3441;--1:#F97583">[</span><span style="--0:#032F62;--1:#9ECBFF">GitHub Repo</span><span style="--0:#BF3441;--1:#F97583">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">click</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">A</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;https://mermaid.js.org/&quot; &quot;Open Mermaid docs&quot;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">click</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#AE4B07;--1:#FFAB70">B</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;https://github.com/mermaid-js/mermaid&quot; &quot;Open GitHub&quot;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="flowchart LR&#xA;    A[Documentation] --&gt; B[GitHub Repo]&#xA;    click A &quot;https://mermaid.js.org/&quot; &quot;Open Mermaid docs&quot;&#xA;    click B &quot;https://github.com/mermaid-js/mermaid&quot; &quot;Open GitHub&quot;">Copy</button></figure>
+<h3 id="configuration-options">Configuration Options</h3>
+<figure class="code code-code" data-language="html"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">script</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">mermaid.initialize({</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">startOnLoad: true,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">theme: 'default',</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">themeVariables: {</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">primaryColor: '#ff6b6b',</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">primaryTextColor: '#333',</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">primaryBorderColor: '#ff6b6b'</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">},</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">flowchart: {</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">curve: 'linear',</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">nodeSpacing: 100,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">rankSpacing: 100</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">script</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&lt;script&gt;&#xA;mermaid.initialize({&#xA;    startOnLoad: true,&#xA;    theme: 'default',&#xA;    themeVariables: {&#xA;        primaryColor: '#ff6b6b',&#xA;        primaryTextColor: '#333',&#xA;        primaryBorderColor: '#ff6b6b'&#xA;    },&#xA;    flowchart: {&#xA;        curve: 'linear',&#xA;        nodeSpacing: 100,&#xA;        rankSpacing: 100&#xA;    }&#xA;});&#xA;&lt;/script&gt;">Copy</button></figure>
+<h2 id="best-practices-for-effective-diagrams">Best Practices for Effective Diagrams</h2>
+<h3 id="1-keep-it-simple">1. Keep It Simple</h3>
+<ul>
+<li>Start with the essential elements.</li>
+<li>Avoid information overload.</li>
+<li>Use consistent naming conventions.</li>
+</ul>
+<h3 id="2-use-meaningful-labels">2. Use Meaningful Labels</h3>
+<ul>
+<li>Clear, descriptive node names.</li>
+<li>Consistent terminology.</li>
+<li>Avoid technical jargon when unnecessary.</li>
+</ul>
+<h3 id="3-leverage-visual-hierarchy">3. Leverage Visual Hierarchy</h3>
+<ul>
+<li>Use colors strategically.</li>
+<li>Group related elements.</li>
+<li>Highlight critical paths.</li>
+</ul>
+<h3 id="4-document-your-diagrams">4. Document Your Diagrams</h3>
+<ul>
+<li>Add context with titles and descriptions.</li>
+<li>Include legends when necessary.</li>
+<li>Provide links to detailed documentation.</li>
+</ul>
+<h3 id="5-version-control-integration">5. Version Control Integration</h3>
+<figure class="code code-code" data-language="markdown"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">&lt;!-- In your README.</span><span style="--0:#6F42C1;--1:#B392F0">md</span><span style="--0:#616972;--1:#99A0A6"> --&gt;</span></span>
+<span class="line"><span style="--0:#005CC5;--0fw:bold;--1:#79B8FF;--1fw:bold">## System Architecture</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">```mermaid</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">flowchart TD</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">User --&gt; API[REST API]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">API --&gt; Auth[Authentication Service]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">API --&gt; DB[(Database)]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Auth --&gt; LDAP[LDAP Server]</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&lt;!-- In your README.md --&gt;&#xA;## System Architecture&#xA;&#xA;```mermaid&#xA;flowchart TD&#xA;    User --&gt; API[REST API]&#xA;    API --&gt; Auth[Authentication Service]&#xA;    API --&gt; DB[(Database)]&#xA;    Auth --&gt; LDAP[LDAP Server]">Copy</button></figure>
+<figure class="code code-code"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">## Integration Examples</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">### GitHub Integration</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">GitHub natively supports Mermaid diagrams in Markdown files, issues, and pull requests:</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">````markdown</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">```mermaid</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">sequenceDiagram</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Developer-&gt;&gt;GitHub: Push code</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">GitHub-&gt;&gt;CI: Trigger build</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">CI--&gt;&gt;GitHub: Build status</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">GitHub--&gt;&gt;Developer: Notification</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="## Integration Examples&#xA;&#xA;### GitHub Integration&#xA;&#xA;GitHub natively supports Mermaid diagrams in Markdown files, issues, and pull requests:&#xA;&#xA;````markdown&#xA;```mermaid&#xA;sequenceDiagram&#xA;    Developer-&gt;&gt;GitHub: Push code&#xA;    GitHub-&gt;&gt;CI: Trigger build&#xA;    CI--&gt;&gt;GitHub: Build status&#xA;    GitHub--&gt;&gt;Developer: Notification">Copy</button></figure>
+<figure class="code code-code"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">### Documentation Platforms</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**GitBook, Notion, and Others:**</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Most modern documentation platforms support Mermaid through plugins or native integration.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">### Development Environment Setup</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">#### VS Code - Complete Setup Guide</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">VS Code offers the best Mermaid.js development experience with multiple extensions:</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**Essential Extensions:**</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">1. **[Markdown Preview Mermaid Support](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-mermaid)**</span></span>
+<span class="line"><span class="indent">   </span><span style="--0:#24292E;--1:#E1E4E8">- Adds Mermaid rendering to the built-in Markdown preview</span></span>
+<span class="line"><span class="indent">   </span><span style="--0:#24292E;--1:#E1E4E8">- Install: `ext install bierner.markdown-mermaid`</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">2. **[Mermaid Markdown Syntax Highlighting](https://marketplace.visualstudio.com/items?itemName=bpruitt-goddard.mermaid-markdown-syntax-highlighting)**</span></span>
+<span class="line"><span class="indent">   </span><span style="--0:#24292E;--1:#E1E4E8">- Syntax highlighting for Mermaid code blocks</span></span>
+<span class="line"><span class="indent">   </span><span style="--0:#24292E;--1:#E1E4E8">- Install: `ext install bpruitt-goddard.mermaid-markdown-syntax-highlighting`</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**Pro Tips for VS Code:**</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Use `Ctrl+Shift+V` (Windows/Linux) or `Cmd+Shift+V` (Mac) to open Markdown preview</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Split the editor to see code and preview side-by-side</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Use snippets for common diagram patterns</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">#### Visual Studio (Windows)</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**Recommended Extensions:**</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- **[Markdown Editor](https://marketplace.visualstudio.com/items?itemName=MadsKristensen.MarkdownEditor)** - Full-featured Markdown editor with Mermaid support</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- **[Web Essentials](https://marketplace.visualstudio.com/items?itemName=MadsKristensen.WebEssentials2019)** - Includes various web development tools including diagram support</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">#### JetBrains IDEs Integration</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">For **IntelliJ IDEA, WebStorm, PyCharm, and other JetBrains IDEs:**</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- **[Mermaid Plugin](https://plugins.jetbrains.com/plugin/20146-mermaid)** - Provides syntax highlighting and live preview</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- Enable through: Settings → Plugins → Marketplace → Search &quot;Mermaid&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">#### Command Line Tools</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**Mermaid CLI:**</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">```bash</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8"># Install globally</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">npm install -g @mermaid-js/mermaid-cli</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8"># Generate PNG from Mermaid file</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">mmdc -i diagram.mmd -o output.png</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8"># Generate SVG</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">mmdc -i diagram.mmd -o output.svg</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8"># Batch processing</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">mmdc -i docs/ -o output/ --recursive</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">```</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">### Custom Implementations</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">```javascript</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">// Dynamic diagram generation</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">const generateDiagram = (data) =&gt; {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">const mermaidCode = `</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">flowchart TD</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">${data.map((item, index) =&gt;</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">`${index}[${item.name}]`</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">).join('\n')}</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">${data.map((item, index) =&gt;</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">item.dependencies?.map(dep =&gt;</span></span>
+<span class="line"><span class="indent">                    </span><span style="--0:#24292E;--1:#E1E4E8">`${dep} --&gt; ${index}`</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">).join('\n')</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">).filter(Boolean).join('\n')}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">`;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">return mermaidCode;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">};</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">```</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">## Common Pitfalls and Solutions</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">### 1. Syntax Errors</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**Problem:** Diagram doesn't render</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**Solution:** Check for typos, missing spaces, and proper syntax</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">### 2. Performance Issues</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**Problem:** Slow rendering with large diagrams</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**Solution:** Break complex diagrams into smaller components</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">### 3. Browser Compatibility</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**Problem:** Diagrams don't display in older browsers</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**Solution:** Use polyfills or provide fallback images</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">### 4. Accessibility</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**Problem:** Diagrams not accessible to screen readers</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**Solution:** Provide text alternatives and proper descriptions</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">## Real-World Use Cases</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">### Software Architecture Documentation</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">```mermaid</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">flowchart TB</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">subgraph &quot;Frontend&quot;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">React[React App]</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Redux[Redux Store]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">end</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">subgraph &quot;Backend&quot;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">API[Express API]</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Auth[Auth Service]</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">DB[(PostgreSQL)]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">end</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">subgraph &quot;Infrastructure&quot;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">CDN[CloudFront CDN]</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">LB[Load Balancer]</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Cache[(Redis Cache)]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">end</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">React --&gt; Redux</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">React --&gt; CDN</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">CDN --&gt; LB</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">LB --&gt; API</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">API --&gt; Auth</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">API --&gt; Cache</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Cache --&gt; DB</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">```</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">### API Documentation</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">```mermaid</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">sequenceDiagram</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">participant C as Client</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">participant A as API Gateway</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">participant U as User Service</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">participant O as Order Service</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">participant D as Database</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">C-&gt;&gt;A: GET /user/123/orders</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">A-&gt;&gt;U: Validate user access</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">U--&gt;&gt;A: User authorized</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">A-&gt;&gt;O: Get user orders</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">O-&gt;&gt;D: Query orders</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">D--&gt;&gt;O: Order data</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">O--&gt;&gt;A: Formatted response</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">A--&gt;&gt;C: JSON response</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">```</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">### Database Schema Design</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">```mermaid</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">erDiagram</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">USER ||--o{ POST : creates</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">USER ||--o{ COMMENT : writes</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">POST ||--o{ COMMENT : has</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">POST }o--|| CATEGORY : belongs_to</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">USER {</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">uuid id PK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">string username UK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">string email UK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">timestamp created_at</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">POST {</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">uuid id PK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">uuid user_id FK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">uuid category_id FK</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">string title</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">text content</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">timestamp created_at</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">```</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">## Future of Mermaid.js</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Mermaid.js continues to evolve with exciting features on the horizon:</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- **Enhanced Themes**: More built-in themes and better customization</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- **Interactive Elements**: Improved click handlers and animations</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- **Performance Improvements**: Faster rendering for complex diagrams</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- **New Diagram Types**: Additional visualization options</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- **AI Integration**: Automated diagram generation from descriptions</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">## Conclusion</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Mermaid.js revolutionizes how we create and maintain technical diagrams by treating them as code. This approach brings numerous benefits:</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- **Version Control**: Track changes and collaborate effectively</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- **Maintenance**: Easy updates without complex design tools</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- **Integration**: Seamless integration with development workflows</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- **Accessibility**: Text-based format is searchable and screen-reader friendly</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">- **Consistency**: Standardized styling across all diagrams</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Whether you're documenting APIs, designing databases, planning projects, or explaining complex systems, Mermaid.js provides the tools to create professional, maintainable diagrams that enhance understanding and communication.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Start small, experiment with different diagram types, and gradually build your Mermaid.js expertise. Your future self (and your team) will thank you for choosing diagrams as code!</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">**Ready to get started?** Visit the [official Mermaid.js documentation](https://mermaid.js.org/) and begin transforming your ideas into beautiful, maintainable diagrams today.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">---</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">*Have you used Mermaid.js in your projects? Share your favorite diagram types and use cases in the comments below! And don't forget to check out my other articles on [developer tools](../tags/development) and [documentation best practices](../tags/documentation).*</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="### Documentation Platforms&#xA;&#xA;**GitBook, Notion, and Others:**&#xA;Most modern documentation platforms support Mermaid through plugins or native integration.&#xA;&#xA;### Development Environment Setup&#xA;&#xA;#### VS Code - Complete Setup Guide&#xA;&#xA;VS Code offers the best Mermaid.js development experience with multiple extensions:&#xA;&#xA;**Essential Extensions:**&#xA;1. **[Markdown Preview Mermaid Support](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-mermaid)**&#xA;   - Adds Mermaid rendering to the built-in Markdown preview&#xA;   - Install: `ext install bierner.markdown-mermaid`&#xA;&#xA;2. **[Mermaid Markdown Syntax Highlighting](https://marketplace.visualstudio.com/items?itemName=bpruitt-goddard.mermaid-markdown-syntax-highlighting)**&#xA;   - Syntax highlighting for Mermaid code blocks&#xA;   - Install: `ext install bpruitt-goddard.mermaid-markdown-syntax-highlighting`&#xA;&#xA;**Pro Tips for VS Code:**&#xA;- Use `Ctrl+Shift+V` (Windows/Linux) or `Cmd+Shift+V` (Mac) to open Markdown preview&#xA;- Split the editor to see code and preview side-by-side&#xA;- Use snippets for common diagram patterns&#xA;&#xA;#### Visual Studio (Windows)&#xA;&#xA;**Recommended Extensions:**&#xA;- **[Markdown Editor](https://marketplace.visualstudio.com/items?itemName=MadsKristensen.MarkdownEditor)** - Full-featured Markdown editor with Mermaid support&#xA;- **[Web Essentials](https://marketplace.visualstudio.com/items?itemName=MadsKristensen.WebEssentials2019)** - Includes various web development tools including diagram support&#xA;&#xA;#### JetBrains IDEs Integration&#xA;&#xA;For **IntelliJ IDEA, WebStorm, PyCharm, and other JetBrains IDEs:**&#xA;- **[Mermaid Plugin](https://plugins.jetbrains.com/plugin/20146-mermaid)** - Provides syntax highlighting and live preview&#xA;- Enable through: Settings → Plugins → Marketplace → Search &quot;Mermaid&quot;&#xA;&#xA;#### Command Line Tools&#xA;&#xA;**Mermaid CLI:**&#xA;```bash&#xA;# Install globally&#xA;npm install -g @mermaid-js/mermaid-cli&#xA;&#xA;# Generate PNG from Mermaid file&#xA;mmdc -i diagram.mmd -o output.png&#xA;&#xA;# Generate SVG&#xA;mmdc -i diagram.mmd -o output.svg&#xA;&#xA;# Batch processing&#xA;mmdc -i docs/ -o output/ --recursive&#xA;```&#xA;&#xA;### Custom Implementations&#xA;&#xA;```javascript&#xA;// Dynamic diagram generation&#xA;const generateDiagram = (data) =&gt; {&#xA;    const mermaidCode = `&#xA;        flowchart TD&#xA;            ${data.map((item, index) =&gt;&#xA;                `${index}[${item.name}]`&#xA;            ).join('\n')}&#xA;            ${data.map((item, index) =&gt;&#xA;                item.dependencies?.map(dep =&gt;&#xA;                    `${dep} --&gt; ${index}`&#xA;                ).join('\n')&#xA;            ).filter(Boolean).join('\n')}&#xA;    `;&#xA;&#xA;    return mermaidCode;&#xA;};&#xA;```&#xA;&#xA;## Common Pitfalls and Solutions&#xA;&#xA;### 1. Syntax Errors&#xA;**Problem:** Diagram doesn't render&#xA;**Solution:** Check for typos, missing spaces, and proper syntax&#xA;&#xA;### 2. Performance Issues&#xA;**Problem:** Slow rendering with large diagrams&#xA;**Solution:** Break complex diagrams into smaller components&#xA;&#xA;### 3. Browser Compatibility&#xA;**Problem:** Diagrams don't display in older browsers&#xA;**Solution:** Use polyfills or provide fallback images&#xA;&#xA;### 4. Accessibility&#xA;**Problem:** Diagrams not accessible to screen readers&#xA;**Solution:** Provide text alternatives and proper descriptions&#xA;&#xA;## Real-World Use Cases&#xA;&#xA;### Software Architecture Documentation&#xA;&#xA;```mermaid&#xA;flowchart TB&#xA;    subgraph &quot;Frontend&quot;&#xA;        React[React App]&#xA;        Redux[Redux Store]&#xA;    end&#xA;&#xA;    subgraph &quot;Backend&quot;&#xA;        API[Express API]&#xA;        Auth[Auth Service]&#xA;        DB[(PostgreSQL)]&#xA;    end&#xA;&#xA;    subgraph &quot;Infrastructure&quot;&#xA;        CDN[CloudFront CDN]&#xA;        LB[Load Balancer]&#xA;        Cache[(Redis Cache)]&#xA;    end&#xA;&#xA;    React --&gt; Redux&#xA;    React --&gt; CDN&#xA;    CDN --&gt; LB&#xA;    LB --&gt; API&#xA;    API --&gt; Auth&#xA;    API --&gt; Cache&#xA;    Cache --&gt; DB&#xA;```&#xA;&#xA;### API Documentation&#xA;&#xA;```mermaid&#xA;sequenceDiagram&#xA;    participant C as Client&#xA;    participant A as API Gateway&#xA;    participant U as User Service&#xA;    participant O as Order Service&#xA;    participant D as Database&#xA;&#xA;    C-&gt;&gt;A: GET /user/123/orders&#xA;    A-&gt;&gt;U: Validate user access&#xA;    U--&gt;&gt;A: User authorized&#xA;    A-&gt;&gt;O: Get user orders&#xA;    O-&gt;&gt;D: Query orders&#xA;    D--&gt;&gt;O: Order data&#xA;    O--&gt;&gt;A: Formatted response&#xA;    A--&gt;&gt;C: JSON response&#xA;```&#xA;&#xA;### Database Schema Design&#xA;&#xA;```mermaid&#xA;erDiagram&#xA;    USER ||--o{ POST : creates&#xA;    USER ||--o{ COMMENT : writes&#xA;    POST ||--o{ COMMENT : has&#xA;    POST }o--|| CATEGORY : belongs_to&#xA;&#xA;    USER {&#xA;        uuid id PK&#xA;        string username UK&#xA;        string email UK&#xA;        timestamp created_at&#xA;    }&#xA;&#xA;    POST {&#xA;        uuid id PK&#xA;        uuid user_id FK&#xA;        uuid category_id FK&#xA;        string title&#xA;        text content&#xA;        timestamp created_at&#xA;    }&#xA;```&#xA;&#xA;## Future of Mermaid.js&#xA;&#xA;Mermaid.js continues to evolve with exciting features on the horizon:&#xA;&#xA;- **Enhanced Themes**: More built-in themes and better customization&#xA;- **Interactive Elements**: Improved click handlers and animations&#xA;- **Performance Improvements**: Faster rendering for complex diagrams&#xA;- **New Diagram Types**: Additional visualization options&#xA;- **AI Integration**: Automated diagram generation from descriptions&#xA;&#xA;## Conclusion&#xA;&#xA;Mermaid.js revolutionizes how we create and maintain technical diagrams by treating them as code. This approach brings numerous benefits:&#xA;&#xA;- **Version Control**: Track changes and collaborate effectively&#xA;- **Maintenance**: Easy updates without complex design tools&#xA;- **Integration**: Seamless integration with development workflows&#xA;- **Accessibility**: Text-based format is searchable and screen-reader friendly&#xA;- **Consistency**: Standardized styling across all diagrams&#xA;&#xA;Whether you're documenting APIs, designing databases, planning projects, or explaining complex systems, Mermaid.js provides the tools to create professional, maintainable diagrams that enhance understanding and communication.&#xA;&#xA;Start small, experiment with different diagram types, and gradually build your Mermaid.js expertise. Your future self (and your team) will thank you for choosing diagrams as code!&#xA;&#xA;**Ready to get started?** Visit the [official Mermaid.js documentation](https://mermaid.js.org/) and begin transforming your ideas into beautiful, maintainable diagrams today.&#xA;&#xA;---&#xA;&#xA;*Have you used Mermaid.js in your projects? Share your favorite diagram types and use cases in the comments below! And don't forget to check out my other articles on [developer tools](../tags/development) and [documentation best practices](../tags/documentation).*">Copy</button></figure>
+</div>
+  </div>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="social-links">
+    <a href="https://github.com/agriffard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/agriffard" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://mvp.microsoft.com/en-US/MVP/profile/000ce4ed-409a-e411-b4b5-6c3be5a84f98" target="_blank" rel="noopener noreferrer" aria-label="Microsoft MVP" title="Microsoft MVP">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg>
+    </a>
+  </div>
+  <p>Antoine Griffard · .NET developer</p>
+</footer>
+
+  </div>
+  <script>
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest(".nav-toggle");
+      if (toggle) {
+        const links = document.querySelector(".nav-links");
+        links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
+      }
+
+      const themeButton = event.target.closest(".theme-toggle");
+      if (themeButton) {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.textContent = dark ? "☀️" : "🌙";
+      }
+
+      const copyButton = event.target.closest(".code-copy");
+      if (copyButton) navigator.clipboard.writeText(copyButton.dataset.code);
+    });
+    const themeButton = document.querySelector(".theme-toggle");
+    const dark = document.documentElement.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀️" : "🌙";
+  </script>
+</body>
+</html>
