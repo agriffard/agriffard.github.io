@@ -2,7 +2,7 @@
 title: "Turning Your ASP.NET Core API into an MCP Server"
 slug: turning-your-aspnet-core-api-into-an-mcp-server
 author: agriffard
-date: 2026-12-27T12:00:00Z
+date: 2026-12-12T12:00:00Z
 categories: [Development]
 tags: [MCP, ASP.NET Core, CSharp, AI, Security]
 description: "Learn what to expose when turning an ASP.NET Core API into an MCP server, which operations to keep private, and how to protect tools with authentication and authorization."
