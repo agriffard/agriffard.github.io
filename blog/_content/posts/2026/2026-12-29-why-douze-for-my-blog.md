@@ -2,7 +2,7 @@
 title: "Why I Chose Douze to Build My Blog"
 slug: why-douze-for-my-blog
 author: agriffard
-date: 2026-12-28T12:00:00Z
+date: 2026-12-29T12:00:00Z
 categories: [Development]
 tags: [.NET, Douze, Blog, Static site]
 description: "An introduction to Douze, the .NET static site generator, and why its simple workflow, fast builds, and Markdown support make it a great fit for my blog."
