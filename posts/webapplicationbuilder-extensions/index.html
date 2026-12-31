@@ -356,19 +356,26 @@
 </code></pre><button class="code-copy" type="button" title="Copy" data-code="public static WebApplicationBuilder ConfigureFeatures(this WebApplicationBuilder builder)&#xA;{&#xA;    builder.Services.AddFeatureManagement();&#xA;&#xA;    // Conditionally register services based on feature flags&#xA;    if (builder.Configuration.GetValue&lt;bool&gt;(&quot;Features:EnableAdvancedLogging&quot;))&#xA;    {&#xA;        builder.ConfigureAdvancedLogging();&#xA;    }&#xA;&#xA;    return builder;&#xA;}">Copy</button></figure>
 <h2 id="best-practices">Best Practices</h2>
 <ol>
-<li><p><strong>Keep methods focused</strong>: Each extension method should handle one logical area of configuration.</p>
+<li>
+<p><strong>Keep methods focused</strong>: Each extension method should handle one logical area of configuration.</p>
 </li>
-<li><p><strong>Use meaningful names</strong>: Method names should clearly indicate what they configure.</p>
+<li>
+<p><strong>Use meaningful names</strong>: Method names should clearly indicate what they configure.</p>
 </li>
-<li><p><strong>Return the builder</strong>: Always return the <code>WebApplicationBuilder</code> to enable method chaining.</p>
+<li>
+<p><strong>Return the builder</strong>: Always return the <code>WebApplicationBuilder</code> to enable method chaining.</p>
 </li>
-<li><p><strong>Handle errors gracefully</strong>: Include proper error handling and validation.</p>
+<li>
+<p><strong>Handle errors gracefully</strong>: Include proper error handling and validation.</p>
 </li>
-<li><p><strong>Document dependencies</strong>: Use XML comments to document any configuration dependencies.</p>
+<li>
+<p><strong>Document dependencies</strong>: Use XML comments to document any configuration dependencies.</p>
 </li>
-<li><p><strong>Consider order</strong>: Some configurations depend on others, so order matters in <code>ConfigureAllFeatures()</code>.</p>
+<li>
+<p><strong>Consider order</strong>: Some configurations depend on others, so order matters in <code>ConfigureAllFeatures()</code>.</p>
 </li>
-<li><p><strong>Use the Options pattern</strong>: Leverage ASP.NET Core's configuration and options patterns for type-safe configuration.</p>
+<li>
+<p><strong>Use the Options pattern</strong>: Leverage ASP.NET Core's configuration and options patterns for type-safe configuration.</p>
 </li>
 </ol>
 <h2 id="real-world-example-structure">Real-World Example Structure</h2>
