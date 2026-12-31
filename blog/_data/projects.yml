@@ -1,8 +1,26 @@
 repos:
-  - name: DocKit
-    description: GitHub Pages Blazor wasm docs app.
-    url: https://github.com/agriffard/DocKit
+  - name: BlazorChoices
+    description: Blazor component library that wraps Choices.js.
+    url: https://github.com/agriffard/BlazorChoices
+  - name: Dab.Days
+    description: Calcul des jours fériés et des jours ouvrés.
+    url: https://github.com/agriffard/Dab.Days
+  - name: FacetedFilter
+    description: Blazor component library to display faceted results.
+    url: https://github.com/agriffard/FacetedFilter
+  - name: ImageBox
+    description: Blazor component library that provides a responsive masonry grid and a zoomable, keyboard-navigable lightbox.
+    url: https://github.com/agriffard/ImageBox
+  - name: Carousel
+    description: that provides an accessible image carousel with touch/swipe support, autoplay, lazy slides, keyboard navigation, and ARIA semantics.
+    url: https://github.com/agriffard/Carousel
+  - name: Scheduler
+    description: Blazor component library that provides month, week and day calendar views.
+    url: https://antoinegriffard.com/Scheduler/
 nuget:
+  - name: AG.Kommand
+    description: Command palette in Blazor.
+    url: https://www.nuget.org/packages/AG.Kommand
   - name: ClaimsPolicyBuilder
     description: Fluent claims authorization policy builder.
     url: https://www.nuget.org/packages/ClaimsPolicyBuilder
@@ -37,10 +55,3 @@ orchardcore:
   - name: Prism.OrchardCore
     description: Prism syntax highlighting for Orchard Core.
     url: https://www.nuget.org/packages/Prism.OrchardCore
-  - name: SEO.OrchardCore
-    description: SEO module for Orchard Core.
-    url: https://www.nuget.org/packages/SEO.OrchardCore
-samples:
-  - name: Blistro Demo
-    description: Blazor Wasm restaurant site sample.
-    url: https://github.com/agriffard/Blistro
