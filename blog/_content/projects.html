@@ -4,8 +4,8 @@ permalink: /projects/
 ---
 <section class="projects-page">
   <h1 class="page-title">Projects</h1>
-  {% assign groups = "repos,nuget,orchardcore,samples" | split: "," %}
-  {% assign labels = "GitHub Repos,NuGet Packages,Orchard Core,Samples" | split: "," %}
+  {% assign groups = "repos,orchardcore" | split: "," %}
+  {% assign labels = "GitHub Repositories / Nuget packages,Orchard Core" | split: "," %}
   {% for group in groups %}
     {% assign items = projects[group] %}
     {% if items.size > 0 %}

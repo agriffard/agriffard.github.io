@@ -1,35 +1,34 @@
 repos:
+  - name: AG.Kommand
+    description: Command palette in Blazor.
+    url: https://github.com/agriffard/Kommand
   - name: BlazorChoices
     description: Blazor component library that wraps Choices.js.
     url: https://github.com/agriffard/BlazorChoices
+  - name: ClaimsPolicyBuilder
+    description: Fluent claims authorization policy builder.
+    url: https://www.nuget.org/packages/ClaimsPolicyBuilder
   - name: Dab.Days
     description: Calcul des jours fériés et des jours ouvrés.
     url: https://github.com/agriffard/Dab.Days
   - name: FacetedFilter
     description: Blazor component library to display faceted results.
     url: https://github.com/agriffard/FacetedFilter
+  - name: FormKit
+    description: Dynamic form rendering toolkit.
+    url: https://www.nuget.org/packages/FormKit
   - name: ImageBox
     description: Blazor component library that provides a responsive masonry grid and a zoomable, keyboard-navigable lightbox.
     url: https://github.com/agriffard/ImageBox
   - name: Carousel
     description: that provides an accessible image carousel with touch/swipe support, autoplay, lazy slides, keyboard navigation, and ARIA semantics.
     url: https://github.com/agriffard/Carousel
-  - name: Scheduler
-    description: Blazor component library that provides month, week and day calendar views.
-    url: https://antoinegriffard.com/Scheduler/
-nuget:
-  - name: AG.Kommand
-    description: Command palette in Blazor.
-    url: https://www.nuget.org/packages/AG.Kommand
-  - name: ClaimsPolicyBuilder
-    description: Fluent claims authorization policy builder.
-    url: https://www.nuget.org/packages/ClaimsPolicyBuilder
-  - name: FormKit
-    description: Dynamic form rendering toolkit.
-    url: https://www.nuget.org/packages/FormKit
   - name: PermissionGate
     description: Permission-based authorization.
     url: https://github.com/agriffard/PermissionGate
+  - name: Scheduler
+    description: Blazor component library that provides month, week and day calendar views.
+    url: https://antoinegriffard.com/Scheduler/
   - name: StringSlugify
     description: String slugify helper.
     url: https://www.nuget.org/packages/StringSlugify
