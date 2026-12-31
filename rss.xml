@@ -5,8 +5,19 @@
     <link>https://antoinegriffard.com/</link>
     <description>.NET developer</description>
     <language>fr</language>
-    <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://antoinegriffard.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Why I Chose Douze to Build My Blog</title>
+      <link>https://antoinegriffard.com/posts/why-douze-for-my-blog/</link>
+      <guid>https://antoinegriffard.com/posts/why-douze-for-my-blog/</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 +0000</pubDate>
+      <dc:creator>agriffard</dc:creator>
+      <category>.NET</category>
+      <category>Douze</category>
+      <category>Static site</category>
+      <description>&lt;p&gt;An introduction to Douze, the .NET static site generator, and why its simple workflow, fast builds, and Markdown support make it a great fit for my blog.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Orchard Core 3.0.2 Release</title>
       <link>https://antoinegriffard.com/posts/orchard-core-3.0.2/</link>
